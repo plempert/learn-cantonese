@@ -1,0 +1,13 @@
+# Learn Cantonese
+
+Hear a sentence, tap the matching picture, and the next one plays. No characters or translations are shown.
+
+- **Listening** (ear): tap the picture that matches.
+- **Speaking** (microphone): hear the sentence, tap the field, and repeat it with the microphone on a Cantonese keyboard. It marks each word your phone understood. This shows you were understood, not that every tone was right, because dictation guesses from context.
+- Open `index.html` in a browser. Your progress is kept in that browser.
+- `sentences.json` has each sentence's text, jyutping and meaning.
+- `python3 record.py` records any sentence without a clip in `audio/`, with Google's Kore voice at slow speed.
+- To add a sentence, add it to `sentences.json`, to `S` and `PICTURES` in `index.html` (new words also need `SAY`, `SOUNDS` and `ICONS`), then record it.
+- A new sentence joins once every sentence in play has been answered right twice in a row. A dot fills when a sentence has been right three times in a row.
+
+The Cantonese has not been checked by a fluent speaker yet.

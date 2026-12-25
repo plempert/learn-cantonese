@@ -1,0 +1,12 @@
+[
+ {"id":"cat-fish","words":["cat","eat","fish"],"text":"隻貓食緊魚。","jyutping":"zek3 maau1 sik6 gan2 jyu2","meaning":"The cat is eating fish."},
+ {"id":"dog-fish","words":["dog","eat","fish"],"text":"隻狗食緊魚。","jyutping":"zek3 gau2 sik6 gan2 jyu2","meaning":"The dog is eating fish."},
+ {"id":"cat-apple","words":["cat","eat","apple"],"text":"隻貓食緊蘋果。","jyutping":"zek3 maau1 sik6 gan2 ping4 gwo2","meaning":"The cat is eating an apple."},
+ {"id":"dog-apple","words":["dog","eat","apple"],"text":"隻狗食緊蘋果。","jyutping":"zek3 gau2 sik6 gan2 ping4 gwo2","meaning":"The dog is eating an apple."},
+ {"id":"cat-water","words":["cat","drink","water"],"text":"隻貓飲緊水。","jyutping":"zek3 maau1 jam2 gan2 seoi2","meaning":"The cat is drinking water."},
+ {"id":"dog-water","words":["dog","drink","water"],"text":"隻狗飲緊水。","jyutping":"zek3 gau2 jam2 gan2 seoi2","meaning":"The dog is drinking water."},
+ {"id":"cat-sleep","words":["cat","sleep"],"text":"隻貓瞓緊覺。","jyutping":"zek3 maau1 fan3 gan2 gaau3","meaning":"The cat is sleeping."},
+ {"id":"dog-sleep","words":["dog","sleep"],"text":"隻狗瞓緊覺。","jyutping":"zek3 gau2 fan3 gan2 gaau3","meaning":"The dog is sleeping."},
+ {"id":"girl-apple","words":["girl","eat","apple"],"text":"個女仔食緊蘋果。","jyutping":"go3 neoi5 zai2 sik6 gan2 ping4 gwo2","meaning":"The girl is eating an apple."},
+ {"id":"girl-water","words":["girl","drink","water"],"text":"個女仔飲緊水。","jyutping":"go3 neoi5 zai2 jam2 gan2 seoi2","meaning":"The girl is drinking water."}
+]

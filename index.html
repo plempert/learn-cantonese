@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Cantonese</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px;background:#fff;color:#17171c;font:18px/1.4 system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #2f7fd6;outline-offset:3px}
+header{width:100%;max-width:900px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#modes{display:flex;gap:4px}#modes button{width:46px;height:46px;padding:9px;border:0;border-radius:12px;background:none;color:#54595d}#modes button[aria-pressed=true]{background:#e4effa;color:#1d5fae}#modes svg{display:block;width:100%}
+#dots{display:flex;gap:5px}#dots i{width:11px;height:11px;border-radius:50%;border:2px solid #72777d}#dots i.on{background:#2f8f46;border-color:#2f8f46}
+#again{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:#2f7fd6;color:#fff;display:grid;place-items:center}
+#again svg{width:32px}
+#cards{flex:1;min-height:0;width:100%;max-width:min(900px,calc((100dvh - 110px)*1.2));display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+.card{position:relative;min-width:0;min-height:0;padding:6px;border:4px solid transparent;border-radius:16px;background:#e4effa}
+.card svg{display:block;width:100%;height:100%}
+.card.right{border-color:#2f8f46}.card.wrong{border-color:#d21f3c}.card.dim{opacity:.35}
+.card.right:after,.card.wrong:after{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;color:#fff;font-weight:700;line-height:36px;text-align:center}
+.card.right:after{content:"✓";background:#2f8f46}.card.wrong:after{content:"✕";background:#d21f3c}
+#start{position:fixed;inset:0;border:0;background:#fff;display:grid;place-content:center;justify-items:center;gap:20px}
+#start span{width:120px;height:120px;border-radius:50%;background:#2f7fd6;color:#fff;display:grid;place-items:center}#start span svg{width:56px;margin-left:8px}
+#speak{width:100%;max-width:460px;display:grid;gap:12px;justify-items:center}
+#scene{width:100%;height:min(210px,34dvh);padding:6px;border-radius:16px;background:#e4effa}#scene svg{display:block;width:100%;height:100%}
+#parts{display:flex;gap:10px}#parts span{position:relative;width:62px;height:62px;padding:8px;border:4px solid #c8ccd1;border-radius:14px}
+#parts svg{display:block;width:100%;height:100%}#parts .ok{border-color:#2f8f46}#parts .no{border-color:#d21f3c}
+#parts .ok:after,#parts .no:after{position:absolute;top:-12px;right:-12px;width:24px;height:24px;border-radius:50%;color:#fff;font:700 14px/24px system-ui;text-align:center}
+#parts .ok:after{content:"✓";background:#2f8f46}#parts .no:after{content:"✕";background:#d21f3c}
+#row{display:flex;gap:8px;width:100%}
+#field{flex:1;min-width:0;height:56px;padding:0 16px;border:3px solid #2f7fd6;border-radius:28px;background:#fff;color:transparent;caret-color:#2f7fd6;font:18px system-ui;text-align:center}
+#field::placeholder{color:#54595d;opacity:1}#field:focus{outline:4px solid #b9d6f2}
+#skip{width:56px;height:56px;flex:none;border:0;border-radius:50%;background:#e4effa;padding:16px}#skip svg{display:block;width:100%}
+#heard{font-size:15px;color:#54595d;text-align:center}#heard summary{cursor:pointer;padding:8px}
+[hidden]{display:none!important}
+@media(orientation:portrait){#cards{flex:none;margin:auto 0;grid-auto-rows:auto}.card{aspect-ratio:6/5}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="cat" viewBox="0 0 200 200"><path d="M138 172C190 180 200 130 178 96" fill="none" stroke="#17171c" stroke-width="15" stroke-linecap="round"></path><path d="M54 188C46 126 66 92 100 92C136 92 158 126 150 188Z" fill="#17171c"></path><path d="M120 96C146 108 156 144 150 188L128 188C134 150 132 118 120 96Z" fill="#33333d"></path><path d="M60 62L60 14L92 36Z M140 62L140 14L108 36Z" fill="#17171c"></path><path d="M67 44L67 27L80 37Z M133 44L133 27L120 37Z" fill="#f58a9b"></path><ellipse cx="100" cy="66" rx="44" ry="37" fill="#17171c"></ellipse><ellipse cx="82" cy="64" rx="11" ry="12" fill="#c9f04d"></ellipse><ellipse cx="118" cy="64" rx="11" ry="12" fill="#c9f04d"></ellipse><ellipse cx="83" cy="64" rx="3.5" ry="10" fill="#17171c"></ellipse><ellipse cx="117" cy="64" rx="3.5" ry="10" fill="#17171c"></ellipse><path d="M94 79L106 79L100 86Z" fill="#f58a9b"></path><path d="M72 82L38 76M72 87L40 92M128 82L162 76M128 87L160 92" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><ellipse cx="82" cy="186" rx="17" ry="9" fill="#ffffff"></ellipse><ellipse cx="118" cy="186" rx="17" ry="9" fill="#ffffff"></ellipse></symbol>
+<symbol id="dog" viewBox="0 0 220 190"><path d="M182 96Q212 82 206 50" fill="none" stroke="#c98a4b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><rect x="66" y="120" width="20" height="62" rx="8" fill="#b97838"/><rect x="162" y="120" width="20" height="62" rx="8" fill="#b97838"/><rect x="60" y="84" width="130" height="60" rx="28" fill="#c98a4b"/><rect x="84" y="124" width="20" height="60" rx="8" fill="#c98a4b"/><rect x="144" y="124" width="20" height="60" rx="8" fill="#c98a4b"/><circle cx="60" cy="62" r="40" fill="#c98a4b"/><ellipse cx="34" cy="76" rx="26" ry="18" fill="#e3b583"/><ellipse cx="14" cy="70" rx="9" ry="7" fill="#17171c"/><path d="M66 26C98 20 104 70 88 92C72 92 62 54 66 26Z" fill="#7a4a22"/><circle cx="50" cy="54" r="5" fill="#17171c"/><path d="M24 88Q34 94 44 88" fill="none" stroke="#17171c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="74" y="92" width="26" height="9" rx="4" fill="#d21f3c"/></symbol>
+<symbol id="catsleep" viewBox="0 0 240 130"><path d="M40 120C30 60 90 34 140 40C200 46 232 84 222 120Z" fill="#17171c"></path><path d="M222 112C190 126 130 126 96 114" fill="none" stroke="#33333d" stroke-width="16" stroke-linecap="round"></path><path d="M22 74L20 34L50 54Z M92 70L92 34L66 54Z" fill="#17171c"></path><ellipse cx="57" cy="86" rx="42" ry="33" fill="#17171c"></ellipse><path d="M32 84Q41 93 50 84M64 84Q73 93 82 84" fill="none" stroke="#c9f04d" stroke-width="4" stroke-linecap="round"></path><path d="M51 97L63 97L57 103Z" fill="#f58a9b"></path></symbol>
+<symbol id="fish" viewBox="0 0 180 110"><path d="M118 55L172 16C162 42 162 68 172 94Z" fill="#c93a1e"></path><path d="M8 58C34 14 94 10 130 55C94 98 34 100 8 58Z" fill="#ff6a3d"></path><path d="M60 24C72 44 72 70 60 90" fill="none" stroke="#c93a1e" stroke-width="4"></path><circle cx="38" cy="50" r="8" fill="#ffffff"></circle><circle cx="37" cy="50" r="4" fill="#17171c"></circle></symbol>
+<symbol id="glass" viewBox="0 0 100 140"><path d="M12 8H88L78 132H22Z" fill="#fff" stroke="#8fa9c4" stroke-width="5" stroke-linejoin="round"/><path d="M18 46Q34 38 50 46T82 46L75 127H25Z" fill="#4aa3e8"/></symbol>
+<symbol id="apple" viewBox="0 0 120 130"><path d="M60 38C38 20 6 34 8 72C10 104 36 130 60 118C84 130 110 104 112 72C114 34 82 20 60 38Z" fill="#d21f3c"/><path d="M60 38Q58 18 68 6" fill="none" stroke="#6b4423" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 22Q82 2 104 12Q92 32 66 22Z" fill="#2f8f46"/><path d="M118 46Q100 44 98 58Q84 62 92 76Q86 92 104 94L122 96Z" fill="#fff4d6"/></symbol>
+<symbol id="girl" viewBox="0 0 160 260"><path d="M36 48C30 -10 130 -10 124 48L132 116H28Z" fill="#17171c"/><path d="M48 112L30 158" fill="none" stroke="#a8643c" stroke-width="16" stroke-linecap="round"/><path d="M66 206V242M94 206V242" fill="none" stroke="#a8643c" stroke-width="20" stroke-linecap="round"/><ellipse cx="60" cy="249" rx="18" ry="9" fill="#d21f3c"/><ellipse cx="100" cy="249" rx="18" ry="9" fill="#d21f3c"/><path d="M48 102Q80 88 112 102L134 214H26Z" fill="#c2378f"/><circle cx="80" cy="52" r="38" fill="#a8643c"/><path d="M42 52C38 4 122 4 118 52Q104 28 84 26Q58 28 42 52Z" fill="#17171c"/><circle cx="66" cy="54" r="4.500" fill="#17171c"/><circle cx="94" cy="54" r="4.500" fill="#17171c"/><path d="M70 72Q80 80 90 72" fill="none" stroke="#17171c" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="dogsleep" viewBox="0 0 240 130"><path d="M44 122C40 62 92 38 142 42C200 46 232 84 224 122Z" fill="#c98a4b"/><path d="M222 112C190 128 140 126 108 116" fill="none" stroke="#b97838" stroke-width="15" stroke-linecap="round"/><ellipse cx="62" cy="86" rx="42" ry="34" fill="#c98a4b"/><ellipse cx="36" cy="100" rx="30" ry="18" fill="#e3b583"/><ellipse cx="12" cy="94" rx="9" ry="7" fill="#17171c"/><path d="M74 56C106 54 110 98 92 116C74 112 66 82 74 56Z" fill="#7a4a22"/><path d="M42 74Q51 83 60 74" fill="none" stroke="#17171c" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="w-eat" viewBox="0 0 100 100"><path d="M8 46Q50 0 92 46Q50 110 8 46Z" fill="#d21f3c"/><path d="M20 47Q50 22 80 47Q50 84 20 47Z" fill="#5a1220"/><path d="M27 42Q50 26 73 42L68 50H32Z" fill="#fff"/></symbol>
+<symbol id="w-drink" viewBox="0 0 100 100"><path d="M30 44H78L72 94H36Z" fill="#fff" stroke="#8fa9c4" stroke-width="5" stroke-linejoin="round"/><path d="M56 80L44 22L18 12" fill="none" stroke="#d21f3c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="w-water" viewBox="0 0 100 100"><path d="M50 6C70 36 82 50 82 66A32 30 0 0118 66C18 50 30 36 50 6Z" fill="#4aa3e8"/></symbol>
+<symbol id="w-sleep" viewBox="0 0 100 100"><g fill="none" stroke="#2f7fd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 56H46L14 90H46"/><path d="M56 12H86L56 44H86"/></g></symbol>
+</svg>
+<header>
+<div id="modes">
+<button id="listen-mode" aria-label="Listening" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0112 0c0 4-4 5-4 8.500a3.500 3.500 0 01-6.500 1.800M9.500 9.500a2.500 2.500 0 015 0c0 2-2 2-2 4"/></svg></button>
+<button id="speak-mode" aria-label="Speaking" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+</div>
+<div id="dots" role="img"></div>
+<button id="again" aria-label="Hear it again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/></svg></button>
+</header>
+<main id="cards"></main>
+<section id="speak" hidden>
+<div id="scene"></div>
+<div id="parts" aria-live="polite"></div>
+<div id="row"><input id="field" lang="yue-Hant-HK" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Tap here, then 🎤 and speak" aria-label="Say the sentence with your keyboard's microphone"><button id="skip" aria-label="Skip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<details id="heard" hidden><summary>What your phone heard</summary><span lang="yue-Hant-HK"></span></details>
+</section>
+<button id="start"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span>Listen, then tap the picture</button>
+<script>
+// Sentences in the order they are introduced. Text and meanings are in sentences.json.
+const S = [{"id": "cat-fish", "words": ["cat", "eat", "fish"]}, {"id": "dog-fish", "words": ["dog", "eat", "fish"]}, {"id": "cat-apple", "words": ["cat", "eat", "apple"]}, {"id": "dog-apple", "words": ["dog", "eat", "apple"]}, {"id": "cat-water", "words": ["cat", "drink", "water"]}, {"id": "dog-water", "words": ["dog", "drink", "water"]}, {"id": "cat-sleep", "words": ["cat", "sleep"]}, {"id": "dog-sleep", "words": ["dog", "sleep"]}, {"id": "girl-apple", "words": ["girl", "eat", "apple"]}, {"id": "girl-water", "words": ["girl", "drink", "water"]}];
+const PICTURES = {
+ "cat-fish": "<use href=\"#cat\" x=\"20\" y=\"6\" width=\"190\" height=\"190\"/><use href=\"#fish\" x=\"73\" y=\"86\" width=\"88\" height=\"54\"/>",
+ "dog-fish": "<use href=\"#dog\" x=\"46\" y=\"20\" width=\"187\" height=\"162\"/><use href=\"#fish\" x=\"2\" y=\"86\" width=\"84\" height=\"51\"/>",
+ "cat-apple": "<use href=\"#cat\" x=\"20\" y=\"6\" width=\"190\" height=\"190\"/><use href=\"#apple\" x=\"94\" y=\"84\" width=\"46\" height=\"50\"/>",
+ "dog-apple": "<use href=\"#dog\" x=\"46\" y=\"20\" width=\"187\" height=\"162\"/><use href=\"#apple\" x=\"28\" y=\"86\" width=\"46\" height=\"50\"/>",
+ "cat-water": "<use href=\"#cat\" x=\"20\" y=\"6\" width=\"190\" height=\"190\"/><use href=\"#glass\" x=\"184\" y=\"124\" width=\"48\" height=\"67\"/><path d=\"M210 140L190 92L120 92\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+ "dog-water": "<use href=\"#dog\" x=\"46\" y=\"20\" width=\"187\" height=\"162\"/><use href=\"#glass\" x=\"4\" y=\"118\" width=\"48\" height=\"67\"/><path d=\"M26 134L40 98L68 95\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+ "cat-sleep": "<use href=\"#catsleep\" x=\"10\" y=\"70\" width=\"220\" height=\"119\"/><g fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M96 58H112L96 76H112\"/><path d=\"M126 28H148L126 52H148\"/></g>",
+ "dog-sleep": "<use href=\"#dogsleep\" x=\"10\" y=\"70\" width=\"220\" height=\"119\"/><g fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M96 58H112L96 76H112\"/><path d=\"M126 28H148L126 52H148\"/></g>",
+ "girl-apple": "<use href=\"#girl\" x=\"58\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M138 84L160 104L128 76\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#apple\" x=\"98\" y=\"54\" width=\"36\" height=\"39\"/>",
+ "girl-water": "<use href=\"#girl\" x=\"58\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M138 84L168 104L176 92\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#glass\" x=\"160\" y=\"58\" width=\"34\" height=\"48\"/><path d=\"M176 68L166 50L118 61\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+};
+// Speaking: the sounds each word needs, and the characters dictation may write for each sound.
+// The classifiers 隻 and 個 are not checked. Same sound and tone only, so 買 would never pass for 賣.
+const SAY = { cat: "maau1", dog: "gau2", girl: "neoi5 zai2", eat: "sik6 gan2", drink: "jam2 gan2", sleep: "fan3 gan2 gaau3", fish: "jyu2", apple: "ping4 gwo2", water: "seoi2" };
+const SOUNDS = { maau1: "貓猫", gau2: "狗九久玖韭苟9", neoi5: "女", zai2: "仔", sik6: "食蝕蚀", gan2: "緊紧僅仅謹谨", jam2: "飲饮", fan3: "瞓訓训", gaau3: "覺觉教較较", jyu2: "魚鱼", ping4: "蘋苹平瓶評评屏萍", gwo2: "果裹", seoi2: "水" };
+const ICONS = { cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-drink", sleep: "w-sleep", fish: "fish", apple: "apple", water: "w-water" };
+const SAID = 2, PAUSE = 2000;
+const FIRST = 4, READY = 2, LEARNED = 3, KEY = "learn-cantonese";
+const $ = id => document.getElementById(id), byId = Object.fromEntries(S.map(s => [s.id, s]));
+
+// streak: right answers in a row for each sentence. open: how many sentences are in play.
+// said: how many times each sentence has been understood in speaking mode.
+let state = { open: FIRST, streak: {}, said: {} };
+try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+const streak = s => state.streak[s.id] || 0;
+
+// One player for every clip: iPhones only let a player start by itself after a tap has started it once.
+const voice = new Audio();
+let current, last, retry = [], answered = false, timer, mode = "listen", tries = 0;
+const said = s => state.said[s.id] || 0;
+
+function say(then) {
+  voice.onended = then || null;
+  voice.src = `audio/${current.id}.mp3`;
+  voice.play().catch(e => { if (then && e.name !== "AbortError") later(then, 1500); });
+}
+const later = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
+
+function pick() {
+  const open = S.slice(0, state.open);
+  if (state.open < S.length && open.every(s => streak(s) >= READY)) return S[state.open++];
+  retry.forEach(r => r.wait--);
+  const due = retry.findIndex(r => r.wait <= 0 && r.id !== last);
+  if (due >= 0) return byId[retry.splice(due, 1)[0].id];
+  const pool = open.filter(s => s.id !== last), weight = s => Math.max(0.15, 1 / (1 + streak(s)));
+  let n = Math.random() * pool.reduce((t, s) => t + weight(s), 0);
+  return pool.find(s => (n -= weight(s)) <= 0) || pool[0];
+}
+
+// Wrong pictures share as many words as possible with the right one, so every word matters.
+function choices(target) {
+  const near = s => s.words.filter(w => target.words.includes(w)).length + Math.random();
+  const others = S.slice(0, state.open).filter(s => s !== target).map(s => [near(s), s]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
+  const all = [target, ...others];
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  return all;
+}
+
+function dots() {
+  const done = S.filter(s => mode === "speak" ? said(s) >= SAID : streak(s) >= LEARNED).length;
+  $("dots").innerHTML = S.map((_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("");
+  $("dots").setAttribute("aria-label", `${done} of ${S.length} sentences ${mode === "speak" ? "said" : "learned"}`);
+}
+
+function next() {
+  clearTimeout(timer);
+  current = pick(); last = current.id; answered = false; save();
+  $("cards").replaceChildren(...choices(current).map((s, i) => {
+    const b = document.createElement("button");
+    b.className = "card"; b.dataset.id = s.id; b.setAttribute("aria-label", `Picture ${i + 1}`);
+    b.innerHTML = `<svg viewBox="0 0 240 200" aria-hidden="true">${PICTURES[s.id]}</svg>`;
+    b.onclick = () => answer(b);
+    return b;
+  }));
+  say();
+}
+
+function answer(b) {
+  if (answered) return;
+  answered = true;
+  const right = b.dataset.id === current.id;
+  state.streak[current.id] = right ? streak(current) + 1 : 0;
+  if (!right) {
+    state.streak[b.dataset.id] = Math.min(streak(byId[b.dataset.id]), 1);
+    retry = retry.filter(r => r.id !== current.id).concat({ id: current.id, wait: 2 });
+  }
+  save(); dots();
+  for (const c of $("cards").children) c.classList.add(c.dataset.id === current.id ? "right" : c === b ? "wrong" : "dim");
+  if (right) later(next, 900); else later(() => say(() => later(next, 900)), 400);
+}
+
+// Speaking mode. The keyboard's microphone types into the field; we compare what it typed.
+function match(text, words) {
+  let from = 0;
+  return words.map(w => {
+    const need = SAY[w].split(" ");
+    for (let i = from; i <= text.length - need.length; i++)
+      if (need.every((n, k) => SOUNDS[n].includes(text[i + k]))) { from = i + need.length; return true; }
+    return false;
+  });
+}
+const heard = () => [...$("field").value.replace(/[\s\p{P}]/gu, "")];
+
+function marks(ok, final) {
+  [...$("parts").children].forEach((p, i) => { p.className = ok[i] ? "ok" : final ? "no" : ""; });
+}
+
+function speakNext() {
+  clearTimeout(timer);
+  const pool = S.slice(0, state.open).filter(s => s.id !== last), least = Math.min(...pool.map(said));
+  const from = pool.filter(s => said(s) === least);
+  current = from[Math.floor(Math.random() * from.length)];
+  last = current.id; answered = false; tries = 0;
+  $("field").value = ""; $("heard").hidden = true; $("heard").open = false;
+  $("scene").innerHTML = `<svg viewBox="0 0 240 200" aria-hidden="true">${PICTURES[current.id]}</svg>`;
+  $("parts").innerHTML = current.words.map(w => `<span role="img" aria-label="${w}"><svg><use href="#${ICONS[w]}"/></svg></span>`).join("");
+  say();
+}
+
+function judge() {
+  clearTimeout(timer);
+  if (answered || !heard().length) return;
+  const ok = match(heard(), current.words), pass = ok.every(Boolean);
+  answered = true;
+  marks(ok, true);
+  $("heard").lastElementChild.textContent = $("field").value;
+  $("heard").hidden = pass;
+  $("field").value = "";
+  $("field").blur(); // stops dictation, so it can't hear Kore
+  if (pass) {
+    state.said[current.id] = said(current) + 1;
+    save(); dots(); later(speakNext, 1300);
+  } else { tries++; later(() => say(), 900); }
+}
+
+$("field").oninput = () => {
+  if (answered) return;
+  const ok = match(heard(), current.words);
+  marks(ok);
+  later(judge, ok.every(Boolean) ? 300 : PAUSE);
+};
+$("field").onfocus = () => {
+  clearTimeout(timer); voice.pause();
+  if (answered && tries && !$("heard").hidden) { answered = false; marks([]); }
+  $("field").value = "";
+};
+$("field").onblur = () => { if (!answered) judge(); };
+$("field").onkeydown = e => { if (e.key === "Enter") judge(); };
+$("skip").onclick = speakNext;
+
+function setMode(m) {
+  if (m === mode) return;
+  clearTimeout(timer); voice.onended = null; voice.pause(); mode = m;
+  $("cards").hidden = m !== "listen"; $("speak").hidden = m !== "speak";
+  $("listen-mode").setAttribute("aria-pressed", m === "listen"); $("speak-mode").setAttribute("aria-pressed", m === "speak");
+  dots(); m === "speak" ? speakNext() : next();
+}
+$("listen-mode").onclick = () => setMode("listen");
+$("speak-mode").onclick = () => setMode("speak");
+
+$("again").onclick = () => {
+  if (mode === "speak") { clearTimeout(timer); $("field").blur(); if (!answered || tries) say(); }
+  else if (!answered) say();
+};
+$("start").onclick = () => { $("start").hidden = true; next(); };
+addEventListener("keydown", e => {
+  if (!$("start").hidden || e.repeat || mode !== "listen") return;
+  if (e.key >= "1" && e.key <= "4") $("cards").children[e.key - 1]?.click();
+  if (e.key === "r") $("again").click();
+});
+dots();
+</script>
+</html>

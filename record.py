@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Record any sentence in sentences.json that has no clip yet: python3 record.py
+
+Uses Google's Kore voice at slow speed. The key comes from GOOGLE_TTS_KEY, .env here,
+or the .env of the language-learning project next door.
+"""
+import base64, json, os, sys, urllib.error, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+VOICE, RATE = "yue-HK-Chirp3-HD-Kore", 0.75
+
+
+def get_key():
+    if os.environ.get("GOOGLE_TTS_KEY"):
+        return os.environ["GOOGLE_TTS_KEY"]
+    for env in (ROOT / ".env", ROOT.parent / "language-learning" / ".env"):
+        if env.exists():
+            for line in env.read_text().splitlines():
+                if line.startswith("GOOGLE_TTS_KEY="):
+                    return line.split("=", 1)[1].strip()
+    sys.exit("No Google key found.")
+
+
+def main():
+    (ROOT / "audio").mkdir(exist_ok=True)
+    for s in json.loads((ROOT / "sentences.json").read_text()):
+        out = ROOT / "audio" / f"{s['id']}.mp3"
+        if out.exists():
+            continue
+        body = {"input": {"text": s["text"]}, "voice": {"languageCode": "yue-HK", "name": VOICE},
+                "audioConfig": {"audioEncoding": "MP3", "speakingRate": RATE}}
+        req = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", json.dumps(body).encode(),
+                                     {"Content-Type": "application/json", "x-goog-api-key": get_key()})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                out.write_bytes(base64.b64decode(json.load(r)["audioContent"]))
+        except urllib.error.HTTPError as e:
+            sys.exit(f"Google refused the request ({e.code}).")
+        print("recorded", s["id"])
+
+
+if __name__ == "__main__":
+    main()
