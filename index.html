@@ -2,6 +2,8 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn Cantonese</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Cantonese"><meta name="theme-color" content="#ffffff">
 <style>
 *{box-sizing:border-box}
 body{margin:0;height:100dvh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px;background:#fff;color:#17171c;font:18px/1.4 system-ui,sans-serif}
@@ -90,14 +92,16 @@ const $ = id => document.getElementById(id), byId = Object.fromEntries(S.map(s =
 
 // streak: right answers in a row for each sentence. open: how many sentences are in play.
 // said: how many times each sentence has been understood in speaking mode.
-let state = { open: FIRST, streak: {}, said: {} };
+// retry: missed sentences waiting to come back. mode: listen or speak.
+let state = { open: FIRST, streak: {}, said: {}, retry: [], mode: "listen" };
 try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 const streak = s => state.streak[s.id] || 0;
 
 // One player for every clip: iPhones only let a player start by itself after a tap has started it once.
 const voice = new Audio();
-let current, last, retry = [], answered = false, timer, mode = "listen", tries = 0;
+navigator.storage?.persist?.().catch(() => {}); // ask the browser not to clear saved progress
+let current, last, answered = false, timer, mode = "listen", tries = 0;
 const said = s => state.said[s.id] || 0;
 
 function say(then) {
@@ -110,9 +114,9 @@ const later = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
 function pick() {
   const open = S.slice(0, state.open);
   if (state.open < S.length && open.every(s => streak(s) >= READY)) return S[state.open++];
-  retry.forEach(r => r.wait--);
-  const due = retry.findIndex(r => r.wait <= 0 && r.id !== last);
-  if (due >= 0) return byId[retry.splice(due, 1)[0].id];
+  state.retry.forEach(r => r.wait--);
+  const due = state.retry.findIndex(r => r.wait <= 0 && r.id !== last);
+  if (due >= 0) return byId[state.retry.splice(due, 1)[0].id];
   const pool = open.filter(s => s.id !== last), weight = s => Math.max(0.15, 1 / (1 + streak(s)));
   let n = Math.random() * pool.reduce((t, s) => t + weight(s), 0);
   return pool.find(s => (n -= weight(s)) <= 0) || pool[0];
@@ -153,7 +157,7 @@ function answer(b) {
   state.streak[current.id] = right ? streak(current) + 1 : 0;
   if (!right) {
     state.streak[b.dataset.id] = Math.min(streak(byId[b.dataset.id]), 1);
-    retry = retry.filter(r => r.id !== current.id).concat({ id: current.id, wait: 2 });
+    state.retry = state.retry.filter(r => r.id !== current.id).concat({ id: current.id, wait: 2 });
   }
   save(); dots();
   for (const c of $("cards").children) c.classList.add(c.dataset.id === current.id ? "right" : c === b ? "wrong" : "dim");
@@ -224,6 +228,7 @@ function setMode(m) {
   clearTimeout(timer); voice.onended = null; voice.pause(); mode = m;
   $("cards").hidden = m !== "listen"; $("speak").hidden = m !== "speak";
   $("listen-mode").setAttribute("aria-pressed", m === "listen"); $("speak-mode").setAttribute("aria-pressed", m === "speak");
+  state.mode = m; save();
   dots(); m === "speak" ? speakNext() : next();
 }
 $("listen-mode").onclick = () => setMode("listen");
@@ -233,7 +238,7 @@ $("again").onclick = () => {
   if (mode === "speak") { clearTimeout(timer); $("field").blur(); if (!answered || tries) say(); }
   else if (!answered) say();
 };
-$("start").onclick = () => { $("start").hidden = true; next(); };
+$("start").onclick = () => { $("start").hidden = true; state.mode === "speak" ? setMode("speak") : next(); };
 addEventListener("keydown", e => {
   if (!$("start").hidden || e.repeat || mode !== "listen") return;
   if (e.key >= "1" && e.key <= "4") $("cards").children[e.key - 1]?.click();
