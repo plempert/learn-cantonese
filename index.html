@@ -12,11 +12,14 @@ button:focus-visible{outline:4px solid #2f7fd6;outline-offset:3px}
 header{width:100%;min-height:60px;max-width:900px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #modes{display:flex;gap:4px}#modes button{width:46px;height:46px;padding:9px;border:0;border-radius:12px;background:none;color:#54595d}#modes button[aria-pressed=true]{background:#e4effa;color:#1d5fae}#modes svg{display:block;width:100%}
 #list{flex:1;min-height:0;width:100%;max-width:560px;overflow-y:auto}
-#list h1{margin:0 0 12px;font-size:20px;text-align:center}
-#list button{width:100%;display:flex;align-items:center;gap:16px;margin-bottom:10px;padding:8px;border:0;border-radius:16px;background:#f1f3f5;text-align:left}
-#list button>svg{flex:none;width:108px;height:90px;border-radius:10px;background:#e4effa}
-#list button:disabled{opacity:.45;color:inherit;cursor:default}#list .playing{outline:3px solid #2f7fd6;outline-offset:-3px}
-#list span{display:block;padding:3px 0;font-size:16px;color:#3c4043}#list .done{color:#1f7a38;font-weight:600}
+#pack{flex:1;font-size:15px;line-height:1.25;text-align:center;color:#3c4043}
+#list section{margin-bottom:28px}#list h2{margin:0;font-size:22px}#list h2 .done{display:inline;font-size:16px}#list p{margin:4px 0 12px;font-size:16px;color:#3c4043}
+#list .go{min-height:48px;padding:0 22px;border:0;border-radius:24px;background:#2f7fd6;color:#fff;font-weight:600}
+#list summary{padding:14px 0;cursor:pointer;font-size:16px}
+#list .row{width:100%;display:flex;align-items:center;gap:16px;margin-bottom:10px;padding:8px;border:0;border-radius:16px;background:#f1f3f5;text-align:left}
+#list .row>svg{flex:none;width:108px;height:90px;border-radius:10px;background:#e4effa}
+#list .row:disabled{opacity:.45;color:inherit;cursor:default}#list .playing{outline:3px solid #2f7fd6;outline-offset:-3px}
+#list .row span{display:block;padding:3px 0;font-size:16px;color:#3c4043}#list .done,#list .row .done{color:#1f7a38;font-weight:600}
 #again{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:#2f7fd6;color:#fff;display:grid;place-items:center}
 #again svg{width:32px}
 #cards{flex:1;min-height:0;width:100%;max-width:min(900px,calc((100dvh - 170px)*1.2));display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
@@ -75,6 +78,7 @@ footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-r
 <button id="speak-mode" aria-label="Speaking" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
 <button id="list-mode" aria-label="Progress" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M3.500 6l1.200 1.200L7 5M3.500 12l1.200 1.200L7 11M3.500 18l1.200 1.200L7 17"/></svg></button>
 </div>
+<div id="pack"></div>
 <button id="again" aria-label="Hear it again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/></svg></button>
 </header>
 <main id="cards"></main>
@@ -88,41 +92,43 @@ footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-r
 <footer><button id="save">Save progress</button><button id="load">Load progress</button></footer>
 <input id="file" type="file" hidden>
 <div id="note" role="status" hidden></div>
-<button id="start"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span>Listen, then tap the picture</button>
+<button id="start"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span><b id="start-pack"></b>Listen, then tap the picture</button>
 <script>
 // Sentences in the order they are introduced. Text and meanings are in sentences.json.
 const S = [
- {"id": "cat-fish", "words": ["cat", "eat", "fish"]},
- {"id": "dog-fish", "words": ["dog", "eat", "fish"]},
- {"id": "cat-apple", "words": ["cat", "eat", "apple"]},
- {"id": "dog-apple", "words": ["dog", "eat", "apple"]},
- {"id": "cat-water", "words": ["cat", "drink", "water"]},
- {"id": "dog-water", "words": ["dog", "drink", "water"]},
- {"id": "cat-sleep", "words": ["cat", "sleep"]},
- {"id": "dog-sleep", "words": ["dog", "sleep"]},
- {"id": "girl-apple", "words": ["girl", "eat", "apple"]},
- {"id": "girl-water", "words": ["girl", "drink", "water"]},
- {"id": "boy-apple", "words": ["boy", "eat", "apple"]},
- {"id": "boy-water", "words": ["boy", "drink", "water"]},
- {"id": "girl-sleep", "words": ["girl", "sleep"]},
- {"id": "boy-sleep", "words": ["boy", "sleep"]},
- {"id": "cat-milk", "words": ["cat", "drink", "milk"]},
- {"id": "girl-milk", "words": ["girl", "drink", "milk"]},
- {"id": "boy-bread", "words": ["boy", "eat", "bread"]},
- {"id": "girl-bread", "words": ["girl", "eat", "bread"]},
- {"id": "girl-read", "words": ["girl", "read"]},
- {"id": "boy-read", "words": ["boy", "read"]},
- {"id": "woman-apple", "words": ["woman", "eat", "apple"]},
- {"id": "woman-read", "words": ["woman", "read"]},
- {"id": "man-bread", "words": ["man", "eat", "bread"]},
- {"id": "man-milk", "words": ["man", "drink", "milk"]},
- {"id": "dog-run", "words": ["dog", "run"]},
- {"id": "boy-run", "words": ["boy", "run"]},
- {"id": "man-run", "words": ["man", "run"]},
- {"id": "girl-banana", "words": ["girl", "eat", "banana"]},
- {"id": "man-banana", "words": ["man", "eat", "banana"]},
- {"id": "woman-banana", "words": ["woman", "eat", "banana"]}
+ {"id": "cat-fish", "pack": "starter", "words": ["cat", "eat", "fish"]},
+ {"id": "dog-fish", "pack": "starter", "words": ["dog", "eat", "fish"]},
+ {"id": "cat-apple", "pack": "starter", "words": ["cat", "eat", "apple"]},
+ {"id": "dog-apple", "pack": "starter", "words": ["dog", "eat", "apple"]},
+ {"id": "cat-water", "pack": "starter", "words": ["cat", "drink", "water"]},
+ {"id": "dog-water", "pack": "starter", "words": ["dog", "drink", "water"]},
+ {"id": "cat-sleep", "pack": "starter", "words": ["cat", "sleep"]},
+ {"id": "dog-sleep", "pack": "starter", "words": ["dog", "sleep"]},
+ {"id": "girl-apple", "pack": "starter", "words": ["girl", "eat", "apple"]},
+ {"id": "girl-water", "pack": "starter", "words": ["girl", "drink", "water"]},
+ {"id": "boy-apple", "pack": "people", "words": ["boy", "eat", "apple"]},
+ {"id": "boy-water", "pack": "people", "words": ["boy", "drink", "water"]},
+ {"id": "girl-sleep", "pack": "people", "words": ["girl", "sleep"]},
+ {"id": "boy-sleep", "pack": "people", "words": ["boy", "sleep"]},
+ {"id": "cat-milk", "pack": "people", "words": ["cat", "drink", "milk"]},
+ {"id": "girl-milk", "pack": "people", "words": ["girl", "drink", "milk"]},
+ {"id": "boy-bread", "pack": "people", "words": ["boy", "eat", "bread"]},
+ {"id": "girl-bread", "pack": "people", "words": ["girl", "eat", "bread"]},
+ {"id": "girl-read", "pack": "people", "words": ["girl", "read"]},
+ {"id": "boy-read", "pack": "people", "words": ["boy", "read"]},
+ {"id": "woman-apple", "pack": "people", "words": ["woman", "eat", "apple"]},
+ {"id": "woman-read", "pack": "people", "words": ["woman", "read"]},
+ {"id": "man-bread", "pack": "people", "words": ["man", "eat", "bread"]},
+ {"id": "man-milk", "pack": "people", "words": ["man", "drink", "milk"]},
+ {"id": "dog-run", "pack": "people", "words": ["dog", "run"]},
+ {"id": "boy-run", "pack": "people", "words": ["boy", "run"]},
+ {"id": "man-run", "pack": "people", "words": ["man", "run"]},
+ {"id": "girl-banana", "pack": "people", "words": ["girl", "eat", "banana"]},
+ {"id": "man-banana", "pack": "people", "words": ["man", "eat", "banana"]},
+ {"id": "woman-banana", "pack": "people", "words": ["woman", "eat", "banana"]}
 ];
+// Packs unlock in this order and build on each other: each may use its own words and any from the packs before it.
+const PACKS = [{ id: "starter", name: "First words" }, { id: "people", name: "People and food" }];
 const PICTURES = {
  "cat-fish": "<use href=\"#cat\" x=\"20\" y=\"6\" width=\"190\" height=\"190\"/><use href=\"#fish\" x=\"73\" y=\"86\" width=\"88\" height=\"54\"/>",
  "dog-fish": "<use href=\"#dog\" x=\"46\" y=\"20\" width=\"187\" height=\"162\"/><use href=\"#fish\" x=\"2\" y=\"86\" width=\"84\" height=\"51\"/>",
@@ -164,6 +170,7 @@ const SOUNDS = { maau1: "貓猫", gau2: "狗九久玖韭苟9", neoi5: "女", zai
 const ICONS = { cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-drink", sleep: "w-sleep", fish: "fish", apple: "apple", water: "w-water",
   boy: "boy", man: "man", woman: "woman", read: "book", run: "w-run", milk: "milk", bread: "bread", banana: "banana" };
 const SAID = 2, PAUSE = 2000;
+const REVIEW = 0.25; // share of questions that come from other packs
 const REMIND = 100; // right answers before Save shows an orange dot
 const FIRST = 4, READY = 2, LEARNED = 3, KEY = "learn-cantonese";
 const $ = id => document.getElementById(id), byId = Object.fromEntries(S.map(s => [s.id, s]));
@@ -172,10 +179,26 @@ const $ = id => document.getElementById(id), byId = Object.fromEntries(S.map(s =
 // said: how many times each sentence has been understood in speaking mode.
 // unsaved: right answers since the last backup.
 // retry: missed sentences waiting to come back. mode: listen or speak.
-let state = { open: FIRST, streak: {}, said: {}, retry: [], mode: "listen", unsaved: 0 };
+// opened: how many sentences of each pack are in play. done: finished packs. pack: the one being practiced.
+let state = { streak: {}, said: {}, retry: [], mode: "listen", unsaved: 0 };
 try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
+const inPack = id => S.filter(s => s.pack === id);
+const isOpen = s => inPack(s.pack).indexOf(s) < state.opened[s.pack];
+const opened = () => S.filter(isOpen);
+const learnedAll = p => inPack(p.id).every(s => isOpen(s) && streak(s) >= LEARNED);
+const before = p => PACKS[PACKS.indexOf(p) - 1];
+const available = p => !before(p) || state.done[before(p).id] || state.opened[p.id] > 0;
+const packName = () => PACKS.find(p => p.id === state.pack).name;
+// Before packs, progress held one number: how many sentences were open, counted from the start of the list.
+const fromOld = open => Object.fromEntries(PACKS.map(p => [p.id, S.slice(0, open).filter(s => s.pack === p.id).length]));
+const nextPack = () => PACKS.find(p => !state.done[p.id] && available(p)) || PACKS.find(p => p.id === state.pack) || PACKS[0];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 const streak = s => state.streak[s.id] || 0;
+state.opened = { ...fromOld(state.open || FIRST), ...state.opened };
+state.done ||= {};
+delete state.open;
+for (const p of PACKS) if (learnedAll(p)) state.done[p.id] = true;
+if (!PACKS.some(p => p.id === state.pack)) state.pack = nextPack().id;
 
 // One player for every clip: iPhones only let a player start by itself after a tap has started it once.
 const voice = new Audio();
@@ -190,23 +213,40 @@ function say(then) {
 }
 const later = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
 
+function weighted(list) {
+  const pool = list.filter(s => s.id !== last), weight = s => Math.max(0.15, 1 / (1 + streak(s)));
+  let n = Math.random() * pool.reduce((t, s) => t + weight(s), 0);
+  return pool.find(s => (n -= weight(s)) <= 0) || pool[0];
+}
+
 function pick() {
-  const open = S.slice(0, state.open);
-  // A new sentence joins once the newest is ready and at most one in five of the others still needs practice.
-  const shaky = open.filter(s => streak(s) < READY).length;
-  if (state.open < S.length && streak(open.at(-1)) >= READY && shaky <= Math.floor(open.length / 5)) return S[state.open++];
   state.retry.forEach(r => r.wait--);
   const due = state.retry.findIndex(r => r.wait <= 0 && r.id !== last);
   if (due >= 0) return byId[state.retry.splice(due, 1)[0].id];
-  const pool = open.filter(s => s.id !== last), weight = s => Math.max(0.15, 1 / (1 + streak(s)));
-  let n = Math.random() * pool.reduce((t, s) => t + weight(s), 0);
-  return pool.find(s => (n -= weight(s)) <= 0) || pool[0];
+  const all = opened();
+  if (state.done[state.pack]) return weighted(all); // finished: practice everything
+  const others = all.filter(s => s.pack !== state.pack);
+  if (others.length && Math.random() < REVIEW) return weighted(others) || weighted(all);
+  // A new sentence joins once the pack's newest is ready and at most one in five of the pack still needs practice.
+  const pack = inPack(state.pack), open = pack.filter(isOpen), shaky = open.filter(s => streak(s) < READY).length;
+  if (open.length < pack.length && (!open.length || streak(open.at(-1)) >= READY && shaky <= Math.floor(open.length / 5))) return pack[state.opened[state.pack]++];
+  return weighted(open) || weighted(all);
+}
+
+// Mark packs finished, and move on from the current one.
+function finishPacks() {
+  const finished = PACKS.filter(p => !state.done[p.id] && learnedAll(p));
+  if (!finished.length) return;
+  for (const p of finished) state.done[p.id] = true;
+  const was = state.pack;
+  if (state.done[was]) state.pack = nextPack().id;
+  note(`${finished.map(p => p.name).join(" and ")}: finished ✓ ${state.pack !== was ? `Next: ${packName()}` : state.done[was] ? "Now practicing everything" : ""}`);
 }
 
 // Wrong pictures share as many words as possible with the right one, so every word matters.
 function choices(target) {
   const near = s => s.words.filter(w => target.words.includes(w)).length + Math.random();
-  const others = S.slice(0, state.open).filter(s => s !== target).map(s => [near(s), s]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
+  const others = opened().filter(s => s !== target).map(s => [near(s), s]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
   const all = [target, ...others];
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   return all;
@@ -214,16 +254,24 @@ function choices(target) {
 
 function refresh() {
   $("save").classList.toggle("due", state.unsaved >= REMIND);
+  $("pack").textContent = state.done[state.pack] ? "All sentences" : packName();
+  $("start-pack").textContent = $("pack").textContent;
   if (mode !== "list") return;
   const status = (name, n, goal, done, unit) => n >= goal ? `<span class="done">${name}: ${done} ✓</span>` : `<span>${name}: ${n} of ${goal}${unit}</span>`;
-  $("list").innerHTML = `<h1>${summary()}</h1>` + S.map((s, i) =>
-    `<button data-id="${s.id}"${i < state.open ? "" : " disabled"}><svg viewBox="0 0 240 200" aria-hidden="true">${PICTURES[s.id]}</svg><div>${i < state.open
-      ? status("Listening", streak(s), LEARNED, "learned", " in a row") + status("Speaking", said(s), SAID, "said", "")
-      : "<span>Comes later</span>"}</div></button>`).join("");
+  const row = s => `<button class="row" data-id="${s.id}"${isOpen(s) ? "" : " disabled"}><svg viewBox="0 0 240 200" aria-hidden="true">${PICTURES[s.id]}</svg><div>${isOpen(s)
+    ? status("Listening", streak(s), LEARNED, "learned", " in a row") + status("Speaking", said(s), SAID, "said", "")
+    : "<span>Comes later</span>"}</div></button>`;
+  $("list").innerHTML = PACKS.map(p => {
+    const now = p.id === state.pack;
+    return `<section><h2>${p.name}${state.done[p.id] ? ' <span class="done">finished ✓</span>' : ""}</h2><p>${summary(inPack(p.id))}</p>${!available(p)
+      ? `<p>Finish “${before(p).name}” to unlock this pack.</p>`
+      : `<button class="go" data-pack="${p.id}">${now ? "Continue" : "Practice this pack"}</button>`}<details${now ? " open" : ""}><summary>Sentences</summary>${inPack(p.id).map(row).join("")}</details></section>`;
+  }).join("");
 }
 $("list").onclick = e => {
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.dataset.pack) { state.pack = b.dataset.pack; save(); return setMode("listen"); }
   const clear = () => $("list").querySelectorAll(".playing").forEach(x => x.classList.remove("playing"));
   clear(); b.classList.add("playing");
   voice.onended = clear; voice.src = `audio/${b.dataset.id}.mp3`; voice.play().catch(clear);
@@ -252,7 +300,7 @@ function answer(b) {
     state.streak[b.dataset.id] = Math.min(streak(byId[b.dataset.id]), 1);
     state.retry = state.retry.filter(r => r.id !== current.id).concat({ id: current.id, wait: 2 });
   }
-  save(); refresh();
+  finishPacks(); save(); refresh();
   for (const c of $("cards").children) c.classList.add(c.dataset.id === current.id ? "right" : c === b ? "wrong" : "dim");
   if (right) later(next, 900); else later(() => say(() => later(next, 900)), 400);
 }
@@ -275,7 +323,9 @@ function marks(ok, final) {
 
 function speakNext() {
   clearTimeout(timer);
-  const pool = S.slice(0, state.open).filter(s => s.id !== last), least = Math.min(...pool.map(said));
+  const all = opened().filter(s => s.id !== last), other = s => s.pack !== state.pack;
+  const some = state.done[state.pack] ? all : all.filter(Math.random() < REVIEW ? other : s => !other(s));
+  const pool = some.length ? some : all, least = Math.min(...pool.map(said));
   const from = pool.filter(s => said(s) === least);
   current = from[Math.floor(Math.random() * from.length)];
   last = current.id; answered = false; tries = 0;
@@ -319,7 +369,7 @@ $("skip").onclick = speakNext;
 function setMode(m) {
   if (m === mode) return;
   clearTimeout(timer); voice.onended = null; voice.pause(); mode = m;
-  $("list").hidden = m !== "list"; $("again").hidden = m === "list"; $("list-mode").setAttribute("aria-pressed", m === "list");
+  $("list").hidden = m !== "list"; $("again").hidden = m === "list"; $("pack").hidden = m === "list"; $("list-mode").setAttribute("aria-pressed", m === "list");
   $("cards").hidden = m !== "listen"; $("speak").hidden = m !== "speak";
   $("listen-mode").setAttribute("aria-pressed", m === "listen"); $("speak-mode").setAttribute("aria-pressed", m === "speak");
   refresh();
@@ -333,11 +383,11 @@ function note(text) {
   $("note").textContent = text; $("note").hidden = false;
   clearTimeout(noteTimer); noteTimer = setTimeout(() => $("note").hidden = true, 5000);
 }
-const summary = () => `${S.filter(s => streak(s) >= LEARNED).length} of ${S.length} learned, ${S.filter(s => said(s) >= SAID).length} of ${S.length} said`;
+const summary = (list = S) => `${list.filter(s => streak(s) >= LEARNED).length} of ${list.length} learned, ${list.filter(s => said(s) >= SAID).length} of ${list.length} said`;
 
 $("save").onclick = async () => {
-  const { open, streak: heardRight, said: spoken } = state;
-  const text = JSON.stringify({ app: KEY, saved: new Date().toISOString(), open, streak: heardRight, said: spoken });
+  const { opened, done, streak: heardRight, said: spoken } = state;
+  const text = JSON.stringify({ app: KEY, saved: new Date().toISOString(), opened, done, streak: heardRight, said: spoken });
   const file = new File([text], `cantonese-progress-${new Date().toISOString().slice(0, 10)}.txt`, { type: "text/plain" });
   if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); }
@@ -360,7 +410,12 @@ function restore(text) {
     state.streak[s.id] = Math.max(streak(s), count(b.streak?.[s.id]));
     state.said[s.id] = Math.max(said(s), count(b.said?.[s.id]));
   }
-  state.open = Math.min(S.length, Math.max(state.open, count(b.open)));
+  const theirs = b.opened || fromOld(count(b.open));
+  for (const p of PACKS) {
+    state.opened[p.id] = Math.min(inPack(p.id).length, Math.max(state.opened[p.id], count(theirs[p.id])));
+    if (b.done?.[p.id] === true || learnedAll(p)) state.done[p.id] = true;
+  }
+  if (state.done[state.pack]) state.pack = nextPack().id;
   save(); refresh();
 }
 $("load").onclick = () => $("file").click();
