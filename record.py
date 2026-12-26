@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Record any sentence in sentences.json that has no clip yet: python3 record.py
 
-Uses Google's Kore voice at slow speed. The key comes from GOOGLE_TTS_KEY, .env here,
+Uses the older Standard-A voice at slow speed: the newer Chirp voices add a vowel to 唔 and 五. The key comes from GOOGLE_TTS_KEY, .env here,
 or the .env of the language-learning project next door.
 """
 import base64, json, os, sys, urllib.error, urllib.request
@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-VOICE, RATE = "yue-HK-Chirp3-HD-Kore", 0.75
+VOICE, RATE = "yue-HK-Standard-A", 0.75
 
 
 def get_key():
