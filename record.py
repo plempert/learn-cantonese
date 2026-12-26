@@ -5,6 +5,7 @@ Uses Google's Kore voice at slow speed. The key comes from GOOGLE_TTS_KEY, .env 
 or the .env of the language-learning project next door.
 """
 import base64, json, os, sys, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -22,22 +23,27 @@ def get_key():
     sys.exit("No Google key found.")
 
 
+def record(s, key):
+    out = ROOT / "audio" / f"{s['id']}.mp3"
+    body = {"input": {"text": s["text"]}, "voice": {"languageCode": "yue-HK", "name": VOICE},
+            "audioConfig": {"audioEncoding": "MP3", "speakingRate": RATE}}
+    req = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", json.dumps(body).encode(),
+                                 {"Content-Type": "application/json", "x-goog-api-key": key})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out.write_bytes(base64.b64decode(json.load(r)["audioContent"]))
+    except urllib.error.HTTPError as e:
+        return f"{s['id']}: Google refused the request ({e.code})"
+    return f"{s['id']}: recorded"
+
+
 def main():
     (ROOT / "audio").mkdir(exist_ok=True)
-    for s in json.loads((ROOT / "sentences.json").read_text()):
-        out = ROOT / "audio" / f"{s['id']}.mp3"
-        if out.exists():
-            continue
-        body = {"input": {"text": s["text"]}, "voice": {"languageCode": "yue-HK", "name": VOICE},
-                "audioConfig": {"audioEncoding": "MP3", "speakingRate": RATE}}
-        req = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", json.dumps(body).encode(),
-                                     {"Content-Type": "application/json", "x-goog-api-key": get_key()})
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                out.write_bytes(base64.b64decode(json.load(r)["audioContent"]))
-        except urllib.error.HTTPError as e:
-            sys.exit(f"Google refused the request ({e.code}).")
-        print("recorded", s["id"])
+    todo = [s for s in json.loads((ROOT / "sentences.json").read_text()) if not (ROOT / "audio" / f"{s['id']}.mp3").exists()]
+    if todo:
+        key = get_key()
+        with ThreadPoolExecutor(4) as pool:
+            print("\n".join(pool.map(lambda s: record(s, key), todo)))
 
 
 if __name__ == "__main__":
