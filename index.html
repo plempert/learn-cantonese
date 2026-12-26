@@ -14,6 +14,7 @@ header{width:100%;min-height:60px;max-width:900px;display:flex;align-items:cente
 #list{flex:1;min-height:0;width:100%;max-width:560px;overflow-y:auto}
 #pack{flex:1;font-size:15px;line-height:1.25;text-align:center;color:#3c4043}
 #list section{margin-bottom:28px}#list h2{margin:0;font-size:22px}#list h2 .done{display:inline;font-size:16px}#list p{margin:4px 0 12px;font-size:16px;color:#3c4043}
+#list #today{margin:4px 0 24px;font-size:18px;color:#17171c}
 #list .go{min-height:48px;padding:0 22px;border:0;border-radius:24px;background:#2f7fd6;color:#fff;font-weight:600}
 #list summary{padding:14px 0;cursor:pointer;font-size:16px}
 #list .row{width:100%;display:flex;align-items:center;gap:16px;margin-bottom:10px;padding:8px;border:0;border-radius:16px;background:#f1f3f5;text-align:left}
@@ -29,6 +30,7 @@ header{width:100%;min-height:60px;max-width:900px;display:flex;align-items:cente
 .card.right:after,.card.wrong:after{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;color:#fff;font-weight:700;line-height:36px;text-align:center}
 .card.right:after{content:"✓";background:#2f8f46}.card.wrong:after{content:"✕";background:#d21f3c}
 #start{position:fixed;inset:0;border:0;background:#fff;display:grid;place-content:center;justify-items:center;gap:20px}
+#start-due{font-style:normal;color:#3c4043}
 #start span{width:120px;height:120px;border-radius:50%;background:#2f7fd6;color:#fff;display:grid;place-items:center}#start span svg{width:56px;margin-left:8px}
 #speak{width:100%;max-width:460px;display:grid;gap:12px;justify-items:center}
 #scene{width:100%;height:min(210px,34dvh);padding:6px;border-radius:16px;background:#e4effa}#scene svg{display:block;width:100%;height:100%}
@@ -100,7 +102,7 @@ footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-r
 <footer><button id="save">Save progress</button><button id="load">Load progress</button></footer>
 <input id="file" type="file" hidden>
 <div id="note" role="status" hidden></div>
-<button id="start"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span><b id="start-pack"></b>Listen, then tap the picture</button>
+<button id="start"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span><b id="start-pack"></b>Listen, then tap the picture<i id="start-due" hidden></i></button>
 <script>
 // Sentences in the order they are introduced. Text and meanings are in sentences.json.
 const S = [
@@ -222,6 +224,7 @@ const ICONS = { cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-dr
   I: "w-i", you: "w-you", he: "w-he", want: "w-want", like: "w-like", not: "w-not", have: "w-have", lack: "w-lack", eats: "w-eat", drinks: "w-drink", sleeps: "w-sleep", reads: "book", runs: "w-run" };
 const SAID = 2, PAUSE = 2000;
 const REVIEW = 0.25; // share of questions that come from other packs
+const GAPS = [1, 3, 7, 14, 30, 60, 120]; // days until a learned sentence comes back, longer after each review
 const REMIND = 100; // right answers before Save shows an orange dot
 const FIRST = 4, READY = 2, LEARNED = 3, KEY = "learn-cantonese";
 const $ = id => document.getElementById(id), byId = Object.fromEntries(S.map(s => [s.id, s]));
@@ -230,6 +233,7 @@ const $ = id => document.getElementById(id), byId = Object.fromEntries(S.map(s =
 // said: how many times each sentence has been understood in speaking mode.
 // unsaved: right answers since the last backup.
 // retry: missed sentences waiting to come back. mode: listen or speak.
+// review: for each learned sentence, its step in GAPS and the day it is due. No day while it is being learned again.
 // opened: how many sentences of each pack are in play. done: finished packs. pack: the one being practiced.
 let state = { streak: {}, said: {}, retry: [], mode: "listen", unsaved: 0 };
 try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
@@ -237,8 +241,24 @@ const inPack = id => S.filter(s => s.pack === id);
 const isOpen = s => inPack(s.pack).indexOf(s) < state.opened[s.pack];
 const opened = () => S.filter(isOpen);
 const learnedAll = p => inPack(p.id).every(s => isOpen(s) && state.learned[s.id]);
+// Days are counted by the clock on this device, so reviews come up at midnight.
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const isDue = s => streak(s) >= LEARNED && state.review[s.id]?.due <= today();
+const dueNow = () => opened().filter(isDue);
+// Only its own day changes the schedule, so extra practice can never set it back.
+// Right: the next gap is longer. Missed: it is learned again, then waits a shorter gap.
+function reviewed(s, right) {
+  if (!isDue(s)) return false;
+  const { step } = state.review[s.id], up = Math.min(step + 1, GAPS.length - 1);
+  state.review[s.id] = right ? { step: up, due: today() + GAPS[up] } : { step: Math.max(0, step - 2) };
+  return true;
+}
 // Once learned, a sentence keeps counting towards its pack, even if it is missed later.
-const noteLearned = () => { for (const s of S) if (streak(s) >= LEARNED) state.learned[s.id] = true; };
+const noteLearned = () => { for (const s of S) if (streak(s) >= LEARNED) {
+  state.learned[s.id] = true;
+  const r = state.review[s.id] ||= { step: 0 };
+  r.due ||= today() + GAPS[r.step];
+} };
 const before = p => PACKS[PACKS.indexOf(p) - 1];
 const available = p => !before(p) || state.done[before(p).id] || state.opened[p.id] > 0;
 const packName = () => PACKS.find(p => p.id === state.pack).name;
@@ -250,6 +270,7 @@ const streak = s => state.streak[s.id] || 0;
 state.opened = { ...fromOld(state.open || FIRST), ...state.opened };
 state.done ||= {};
 state.learned ||= {};
+state.review ||= {};
 noteLearned();
 delete state.open;
 for (const p of PACKS) if (learnedAll(p)) state.done[p.id] = true;
@@ -279,7 +300,9 @@ function pick() {
   state.retry.forEach(r => r.wait--);
   const due = state.retry.findIndex(r => r.wait <= 0 && r.id !== last);
   if (due >= 0) return byId[state.retry.splice(due, 1)[0].id];
-  const all = opened();
+  const all = opened(), reviews = dueNow().filter(s => s.id !== last);
+  // Reviews due today take every other question or so, and come first when there is nothing new to learn.
+  if (reviews.length && (state.done[state.pack] || Math.random() < 0.5)) return reviews[Math.floor(Math.random() * reviews.length)];
   if (state.done[state.pack]) return weighted(all); // finished: practice everything
   const others = all.filter(s => s.pack !== state.pack);
   if (others.length && Math.random() < REVIEW) return weighted(others) || weighted(all);
@@ -312,12 +335,21 @@ function refresh() {
   $("save").classList.toggle("due", state.unsaved >= REMIND);
   $("pack").textContent = state.done[state.pack] ? "All sentences" : packName();
   $("start-pack").textContent = $("pack").textContent;
+  const due = dueNow().length;
+  $("start-due").textContent = due ? `${due} to review today` : ""; $("start-due").hidden = !due;
   if (mode !== "list") return;
   const status = (name, n, goal, done, unit) => n >= goal ? `<span class="done">${name}: ${done} ✓</span>` : `<span>${name}: ${n} of ${goal}${unit}</span>`;
+  const when = s => {
+    const r = state.review[s.id], days = r?.due - today();
+    if (!(streak(s) >= LEARNED && r?.due)) return "";
+    return `<span>${days <= 0 ? "Review today" : days === 1 ? "Back tomorrow" : days < 14 ? `Back in ${days} days` : days < 60 ? `Back in ${Math.round(days / 7)} weeks` : `Back in ${Math.round(days / 30)} months`}</span>`;
+  };
+  const dates = opened().map(s => state.review[s.id]?.due).filter(d => d > today()), soon = Math.min(...dates), n = dates.filter(d => d === soon).length;
+  const upcoming = dates.length ? ` Next: ${n} ${soon - today() === 1 ? "tomorrow" : `in ${soon - today()} days`}.` : "";
   const row = s => `<button class="row" data-id="${s.id}"${isOpen(s) ? "" : " disabled"}><svg viewBox="0 0 240 200" aria-hidden="true">${PICTURES[s.id]}</svg><div>${isOpen(s)
-    ? status("Listening", streak(s), LEARNED, "learned", " in a row") + status("Speaking", said(s), SAID, "said", "")
+    ? status("Listening", streak(s), LEARNED, "learned", " in a row") + when(s) + status("Speaking", said(s), SAID, "said", "")
     : "<span>Comes later</span>"}</div></button>`;
-  $("list").innerHTML = PACKS.map(p => {
+  $("list").innerHTML = `<p id="today"><b>${due ? `${due} to review today.` : "Nothing to review today."}</b>${upcoming}</p>` + PACKS.map(p => {
     const now = p.id === state.pack;
     return `<section><h2>${p.name}${state.done[p.id] ? ' <span class="done">finished ✓</span>' : ""}</h2><p>${summary(inPack(p.id))}</p>${!available(p)
       ? `<p>Finish “${before(p).name}” to unlock this pack.</p>`
@@ -349,14 +381,16 @@ function next() {
 function answer(b) {
   if (answered) return;
   answered = true;
-  const right = b.dataset.id === current.id;
+  const right = b.dataset.id === current.id, wasDue = reviewed(current, right);
   state.streak[current.id] = right ? streak(current) + 1 : 0;
   if (right) state.unsaved++;
   else {
     state.streak[b.dataset.id] = Math.min(streak(byId[b.dataset.id]), 1);
     state.retry = state.retry.filter(r => r.id !== current.id).concat({ id: current.id, wait: 2 });
   }
-  noteLearned(); finishPacks(); save(); refresh();
+  noteLearned();
+  if (wasDue && !dueNow().length) note("Today's reviews are done ✓");
+  finishPacks(); save(); refresh();
   for (const c of $("cards").children) c.classList.add(c.dataset.id === current.id ? "right" : c === b ? "wrong" : "dim");
   if (right) later(next, 900); else later(() => say(() => later(next, 900)), 400);
 }
@@ -444,8 +478,8 @@ function note(text) {
 const summary = (list = S) => `${list.filter(s => streak(s) >= LEARNED).length} of ${list.length} learned, ${list.filter(s => said(s) >= SAID).length} of ${list.length} said`;
 
 $("save").onclick = async () => {
-  const { opened, done, learned, streak: heardRight, said: spoken } = state;
-  const text = JSON.stringify({ app: KEY, saved: new Date().toISOString(), opened, done, learned, streak: heardRight, said: spoken });
+  const { opened, done, learned, review, streak: heardRight, said: spoken } = state;
+  const text = JSON.stringify({ app: KEY, saved: new Date().toISOString(), opened, done, learned, review, streak: heardRight, said: spoken });
   const file = new File([text], `cantonese-progress-${new Date().toISOString().slice(0, 10)}.txt`, { type: "text/plain" });
   if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); }
@@ -468,6 +502,11 @@ function restore(text) {
     state.streak[s.id] = Math.max(streak(s), count(b.streak?.[s.id]));
     if (b.learned?.[s.id] === true) state.learned[s.id] = true;
     state.said[s.id] = Math.max(said(s), count(b.said?.[s.id]));
+    const theirs = b.review?.[s.id], mine = state.review[s.id] || { step: -1 };
+    if (theirs) {
+      const step = Math.min(count(theirs.step), GAPS.length - 1), due = Math.min(count(theirs.due), today() + GAPS[step]);
+      if (step > mine.step || step === mine.step && due > (mine.due || 0)) state.review[s.id] = due ? { step, due } : { step };
+    }
   }
   noteLearned();
   const theirs = b.opened || fromOld(count(b.open));
