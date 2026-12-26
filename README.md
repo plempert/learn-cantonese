@@ -4,11 +4,12 @@ Hear a sentence, tap the matching picture, and the next one plays. No characters
 
 - **Listening** (ear): tap the picture that matches.
 - **Speaking** (microphone): hear the sentence, tap the field, and repeat it with the microphone on a Cantonese keyboard. It marks each word your phone understood. This shows you were understood, not that every tone was right, because dictation guesses from context.
+- **Progress** (list): every sentence with its listening and speaking status. Tap one to hear it.
 - Open `index.html` in a browser. Your progress is kept on that device, in that browser. On an iPhone, add it to the Home Screen: Safari can clear a site's saved data after about a week without a visit.
 - **Save progress** makes a small backup file and **Load progress** reads one. Loading keeps the better result for each sentence, so it never lowers your progress.
 - `sentences.json` has each sentence's text, jyutping and meaning.
 - `python3 record.py` records any sentence without a clip in `audio/`, with Google's Kore voice at slow speed.
 - To add a sentence, add it to `sentences.json`, to `S` and `PICTURES` in `index.html` (new words also need `SAY`, `SOUNDS` and `ICONS`), then record it.
-- A new sentence joins once every sentence in play has been answered right twice in a row. A dot fills when a sentence has been right three times in a row.
+- A new sentence joins once every sentence in play has been answered right twice in a row. A sentence is learned once it has been right three times in a row, and said once it has been understood twice.
 
 The Cantonese has not been checked by a fluent speaker yet.
