@@ -13,4 +13,4 @@ Hear a sentence, tap the matching picture, and the next one plays. No characters
 - Sentences come in packs. Packs unlock in order and build on each other. A new sentence joins once the pack's newest one has been answered right twice in a row and at most one in five of the pack still needs practice. About one question in four comes from other packs, and finished packs keep coming back.
 - A new pack needs an entry in `PACKS`, and can use its own words and any from the packs before it. Add new sentences at the end of their pack. A sentence is learned once it has been right three times in a row, and said once it has been understood twice.
 
-The Cantonese has not been checked by a fluent speaker yet.
+The Cantonese has not been checked by a fluent speaker yet. `review.html` is a page for one: they hear each sentence, mark problems and send the results.

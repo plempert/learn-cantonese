@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Check these Cantonese sentences</title><link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:720px;padding:24px 16px 110px;background:#fff;color:#17171c;font:17px/1.5 system-ui,sans-serif}
+h1{font-size:28px;line-height:1.2;margin:0 0 12px}h2{margin:36px 0 12px;font-size:22px}
+button,textarea{font:inherit;color:inherit}button{min-height:46px;padding:0 16px;border:2px solid #c8ccd1;border-radius:23px;background:#fff;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:4px solid #b9d6f2}
+.item{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;padding:18px 0;border-top:1px solid #dadce0}
+.item>svg{width:150px;height:125px;border-radius:12px;background:#e4effa}
+.zh{font-size:27px;line-height:1.3}.jp{color:#3c4043}.en{color:#5f6368}
+.row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.play{background:#2f7fd6;border-color:#2f7fd6;color:#fff}
+.ok[aria-pressed=true]{background:#2f8f46;border-color:#2f8f46;color:#fff}.bad[aria-pressed=true]{background:#d21f3c;border-color:#d21f3c;color:#fff}
+textarea{grid-column:1/-1;width:100%;min-height:76px;margin-top:10px;padding:10px 14px;border:2px solid #c8ccd1;border-radius:12px;font-size:16px}
+footer{position:fixed;inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 16px;background:#fff;border-top:1px solid #dadce0}
+#send{background:#17171c;border-color:#17171c;color:#fff}
+[hidden]{display:none!important}
+@media(max-width:480px){.item{grid-template-columns:116px 1fr;gap:4px 14px}.item>svg{width:116px;height:97px}.zh{font-size:23px}.play,.ok,.bad{padding:0 13px}}
+</style>
+<h1>Can you check these Cantonese sentences?</h1>
+<p>They're for a beginner's listening game. AI wrote the sentences, and a computer voice reads them slowly on purpose. For each one:</p>
+<ol><li>Are the words and tones pronounced correctly?</li><li>Would people really say it this way?</li><li>Does it match the picture?</li></ol>
+<p>Your answers are saved on this device as you go. When you finish, tap <b>Send results</b>.</p>
+<main id="main"><p>Loading…</p></main>
+<h2>Anything else?</h2>
+<textarea id="general" aria-label="Anything else" placeholder="For example, a more natural word, or something that sounds odd"></textarea>
+<textarea id="out" readonly hidden aria-label="Results to copy"></textarea>
+<footer><span id="count" role="status"></span><button id="send">Send results</button></footer>
+<script>
+const KEY = "learn-cantonese-review", $ = id => document.getElementById(id), voice = new Audio();
+let marks = { items: {}, general: "" }, list = [];
+try { marks = { ...marks, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch {} };
+// A mark belongs to the exact text that was checked, so a changed sentence has to be checked again.
+const mark = s => { const m = marks.items[s.id]; return m?.text === s.text ? m : {}; };
+const checked = () => list.filter(s => mark(s).ok !== undefined);
+const count = () => { $("count").textContent = `${checked().length} of ${list.length} checked`; };
+
+function results() {
+  const bad = list.filter(s => mark(s).ok === false), left = list.filter(s => mark(s).ok === undefined);
+  return [`Cantonese review: ${checked().length} of ${list.length} checked, ${bad.length} with a problem.`,
+    ...bad.map(s => `\n✗ ${s.text} (${s.id})\n${s.jyutping}\nProblem: ${mark(s).note?.trim() || "no details given"}`),
+    ...(left.length ? [`\nNot checked: ${left.map(s => s.id).join(", ")}`] : []),
+    ...(marks.general.trim() ? [`\nAnything else: ${marks.general.trim()}`] : [])].join("\n");
+}
+
+function item(s, picture) {
+  const d = document.createElement("div");
+  d.className = "item";
+  d.innerHTML = `<svg viewBox="0 0 240 200" aria-hidden="true">${picture}</svg><div><div class="zh" lang="yue-Hant-HK"></div><div class="jp"></div><div class="en"></div></div>
+<div class="row"><button class="play">▶ Listen</button><button class="ok">Sounds right</button><button class="bad">Not right</button></div>
+<textarea class="note" placeholder="What's wrong, or how would you say it?" aria-label="What's wrong"></textarea>`;
+  const q = c => d.querySelector("." + c);
+  q("zh").textContent = s.text; q("jp").textContent = s.jyutping; q("en").textContent = s.meaning;
+  q("note").value = mark(s).note || "";
+  const show = () => {
+    q("ok").setAttribute("aria-pressed", mark(s).ok === true); q("bad").setAttribute("aria-pressed", mark(s).ok === false);
+    q("note").hidden = mark(s).ok !== false; count();
+  };
+  const set = ok => { marks.items[s.id] = { text: s.text, ok, note: q("note").value }; save(); show(); };
+  q("play").onclick = () => { voice.src = `audio/${s.id}.mp3`; voice.play().catch(() => {}); };
+  q("ok").onclick = () => set(true);
+  q("bad").onclick = () => { set(false); q("note").focus(); };
+  q("note").oninput = () => set(false);
+  show();
+  return d;
+}
+
+// Pictures and pack names come from the game itself, so this page always matches it.
+async function load() {
+  const [sentences, game] = await Promise.all([fetch("sentences.json").then(r => r.json()), fetch("./").then(r => r.text())]);
+  list = sentences;
+  const pictures = JSON.parse(game.match(/const PICTURES = (\{[\s\S]*?\n\});/)[1]);
+  document.body.append(new DOMParser().parseFromString(game, "text/html").querySelector("symbol").closest("svg"));
+  const names = Object.fromEntries([...game.matchAll(/\{ id: "(\w+)", name: "([^"]+)" \}/g)].map(m => [m[1], m[2]]));
+  $("main").replaceChildren(...[...new Set(list.map(s => s.pack))].flatMap(p => {
+    const h = document.createElement("h2");
+    h.textContent = names[p] || p;
+    return [h, ...list.filter(s => s.pack === p).map(s => item(s, pictures[s.id]))];
+  }));
+  count();
+}
+load().catch(() => { $("main").textContent = "The sentences didn't load. Please reload the page."; });
+
+$("general").value = marks.general;
+$("general").oninput = () => { marks.general = $("general").value; save(); };
+$("send").onclick = async () => {
+  const text = results();
+  if (matchMedia("(pointer: coarse)").matches && navigator.share) {
+    try { return await navigator.share({ text }); } catch (e) { if (e.name === "AbortError") return; }
+  }
+  $("out").value = text; $("out").hidden = false; $("out").style.minHeight = "220px";
+  try { await navigator.clipboard.writeText(text); $("count").textContent = "Copied. Paste it in a message."; }
+  catch { $("out").scrollIntoView({ block: "center" }); $("out").select(); $("count").textContent = "Copy the text above."; }
+};
+</script>
+</html>
