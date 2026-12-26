@@ -14,7 +14,7 @@ header{width:100%;max-width:900px;display:flex;align-items:center;justify-conten
 #dots{display:flex;gap:5px}#dots i{width:11px;height:11px;border-radius:50%;border:2px solid #72777d}#dots i.on{background:#2f8f46;border-color:#2f8f46}
 #again{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:#2f7fd6;color:#fff;display:grid;place-items:center}
 #again svg{width:32px}
-#cards{flex:1;min-height:0;width:100%;max-width:min(900px,calc((100dvh - 110px)*1.2));display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+#cards{flex:1;min-height:0;width:100%;max-width:min(900px,calc((100dvh - 170px)*1.2));display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
 .card{position:relative;min-width:0;min-height:0;padding:6px;border:4px solid transparent;border-radius:16px;background:#e4effa}
 .card svg{display:block;width:100%;height:100%}
 .card.right{border-color:#2f8f46}.card.wrong{border-color:#d21f3c}.card.dim{opacity:.35}
@@ -33,6 +33,10 @@ header{width:100%;max-width:900px;display:flex;align-items:center;justify-conten
 #field::placeholder{color:#54595d;opacity:1}#field:focus{outline:4px solid #b9d6f2}
 #skip{width:56px;height:56px;flex:none;border:0;border-radius:50%;background:#e4effa;padding:16px}#skip svg{display:block;width:100%}
 #heard{font-size:15px;color:#54595d;text-align:center}#heard summary{cursor:pointer;padding:8px}
+footer{position:relative;z-index:1;margin-top:auto;display:flex;gap:8px}
+footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#f1f3f5;color:#3c4043;font-size:16px}
+#save.due:after{content:"";position:absolute;top:2px;right:4px;width:12px;height:12px;border-radius:50%;background:#e07b00}
+#note{position:fixed;z-index:2;left:16px;right:16px;bottom:76px;width:fit-content;max-width:420px;margin:0 auto;padding:12px 18px;border-radius:14px;background:#17171c;color:#fff;font-size:16px;text-align:center}
 [hidden]{display:none!important}
 @media(orientation:portrait){#cards{flex:none;margin:auto 0;grid-auto-rows:auto}.card{aspect-ratio:6/5}}
 </style>
@@ -65,6 +69,9 @@ header{width:100%;max-width:900px;display:flex;align-items:center;justify-conten
 <div id="row"><input id="field" lang="yue-Hant-HK" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Tap here, then 🎤 and speak" aria-label="Say the sentence with your keyboard's microphone"><button id="skip" aria-label="Skip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 <details id="heard" hidden><summary>What your phone heard</summary><span lang="yue-Hant-HK"></span></details>
 </section>
+<footer><button id="save">Save progress</button><button id="load">Load progress</button></footer>
+<input id="file" type="file" hidden>
+<div id="note" role="status" hidden></div>
 <button id="start"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span>Listen, then tap the picture</button>
 <script>
 // Sentences in the order they are introduced. Text and meanings are in sentences.json.
@@ -87,13 +94,15 @@ const SAY = { cat: "maau1", dog: "gau2", girl: "neoi5 zai2", eat: "sik6 gan2", d
 const SOUNDS = { maau1: "貓猫", gau2: "狗九久玖韭苟9", neoi5: "女", zai2: "仔", sik6: "食蝕蚀", gan2: "緊紧僅仅謹谨", jam2: "飲饮", fan3: "瞓訓训", gaau3: "覺觉教較较", jyu2: "魚鱼", ping4: "蘋苹平瓶評评屏萍", gwo2: "果裹", seoi2: "水" };
 const ICONS = { cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-drink", sleep: "w-sleep", fish: "fish", apple: "apple", water: "w-water" };
 const SAID = 2, PAUSE = 2000;
+const REMIND = 100; // right answers before Save shows an orange dot
 const FIRST = 4, READY = 2, LEARNED = 3, KEY = "learn-cantonese";
 const $ = id => document.getElementById(id), byId = Object.fromEntries(S.map(s => [s.id, s]));
 
 // streak: right answers in a row for each sentence. open: how many sentences are in play.
 // said: how many times each sentence has been understood in speaking mode.
+// unsaved: right answers since the last backup.
 // retry: missed sentences waiting to come back. mode: listen or speak.
-let state = { open: FIRST, streak: {}, said: {}, retry: [], mode: "listen" };
+let state = { open: FIRST, streak: {}, said: {}, retry: [], mode: "listen", unsaved: 0 };
 try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 const streak = s => state.streak[s.id] || 0;
@@ -134,6 +143,7 @@ function choices(target) {
 function dots() {
   const done = S.filter(s => mode === "speak" ? said(s) >= SAID : streak(s) >= LEARNED).length;
   $("dots").innerHTML = S.map((_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("");
+  $("save").classList.toggle("due", state.unsaved >= REMIND);
   $("dots").setAttribute("aria-label", `${done} of ${S.length} sentences ${mode === "speak" ? "said" : "learned"}`);
 }
 
@@ -155,7 +165,8 @@ function answer(b) {
   answered = true;
   const right = b.dataset.id === current.id;
   state.streak[current.id] = right ? streak(current) + 1 : 0;
-  if (!right) {
+  if (right) state.unsaved++;
+  else {
     state.streak[b.dataset.id] = Math.min(streak(byId[b.dataset.id]), 1);
     state.retry = state.retry.filter(r => r.id !== current.id).concat({ id: current.id, wait: 2 });
   }
@@ -203,7 +214,7 @@ function judge() {
   $("field").value = "";
   $("field").blur(); // stops dictation, so it can't hear Kore
   if (pass) {
-    state.said[current.id] = said(current) + 1;
+    state.said[current.id] = said(current) + 1; state.unsaved++;
     save(); dots(); later(speakNext, 1300);
   } else { tries++; later(() => say(), 900); }
 }
@@ -231,6 +242,51 @@ function setMode(m) {
   state.mode = m; save();
   dots(); m === "speak" ? speakNext() : next();
 }
+// Backups. Progress also saves itself after every answer; a backup is for a new phone or erased data.
+let noteTimer;
+function note(text) {
+  $("note").textContent = text; $("note").hidden = false;
+  clearTimeout(noteTimer); noteTimer = setTimeout(() => $("note").hidden = true, 5000);
+}
+const summary = () => `${S.filter(s => streak(s) >= LEARNED).length} learned, ${S.filter(s => said(s) >= SAID).length} said`;
+
+$("save").onclick = async () => {
+  const { open, streak: heardRight, said: spoken } = state;
+  const text = JSON.stringify({ app: KEY, saved: new Date().toISOString(), open, streak: heardRight, said: spoken });
+  const file = new File([text], `cantonese-progress-${new Date().toISOString().slice(0, 10)}.txt`, { type: "text/plain" });
+  if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); }
+    catch (e) { return note(e.name === "AbortError" ? "Not saved. You closed the menu." : "Couldn't save the file. Please try again."); }
+  } else {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+  state.unsaved = 0; save(); dots();
+  note(`Backup made: ${summary()}.`);
+};
+
+// Loading keeps whichever progress is further along for each sentence, so it can never set you back.
+function restore(text) {
+  const b = JSON.parse(text);
+  if (b?.app !== KEY) throw new Error("not a backup");
+  const count = n => Number.isInteger(n) && n > 0 ? Math.min(n, 1e6) : 0;
+  for (const s of S) {
+    state.streak[s.id] = Math.max(streak(s), count(b.streak?.[s.id]));
+    state.said[s.id] = Math.max(said(s), count(b.said?.[s.id]));
+  }
+  state.open = Math.min(S.length, Math.max(state.open, count(b.open)));
+  save(); dots();
+}
+$("load").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const file = $("file").files[0];
+  $("file").value = "";
+  if (!file) return;
+  try { restore(await file.text()); note(`Progress loaded: ${summary()}.`); }
+  catch { note("That file isn't a Learn Cantonese backup. Nothing changed."); }
+};
+
 $("listen-mode").onclick = () => setMode("listen");
 $("speak-mode").onclick = () => setMode("speak");
 
