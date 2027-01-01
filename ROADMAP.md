@@ -72,7 +72,7 @@ Sentence packs teach words. Conversations put them to use. They are separate, an
   1. Learn the pattern: one new kind of question, with very familiar words.
   2. Change it: the same pattern with different words and a different answer.
   3. Mix it: that pattern combined with earlier ones.
-- No new words, though a conversation can show a new way to use known ones, such as asking a yes/no question by repeating the verb around 唔.
+- No new words, unless the conversation explains the word itself (see Learning words from conversations). A conversation can also show a new way to use known ones, such as asking a yes/no question by repeating the verb around 唔.
 - The suggested next step after a pack, but never needed to unlock the next one.
 - Old conversations can take in words from later packs, so replaying one isn't the same script.
 
@@ -85,6 +85,37 @@ The learner says every line, for both people.
 3. First miss: another try from the same cue. Second miss: the line plays and its words show.
 
 There are no levels to choose. Saying lines from memory, with no cue, was considered and dropped.
+
+### Learning words from conversations
+
+Once the core words are known, new ones can be learned from the words already known, the way it happens with real people: someone uses a word, the other asks what it means, and the answer uses known words. This starts small after pack 10 and is meant to become the main way to learn new words from stage 3 on. Sentence packs with pictures stay for building the core, and for things that are easiest to show.
+
+It uses the same speaking-both-sides mode. Only the cues and translations are written differently:
+
+1. Cues never show characters, since the learner would read the line instead of making it.
+2. A new word appears in jyutping until the conversation explains it, in the cues and in the English under each line. After that it appears in English.
+3. The word is used at least once after it is explained, from the English cue.
+4. Later conversations bring the word back, always from English.
+5. One new word in a conversation. Every other word in the explanation is already known.
+
+| Who | Cue | Line |
+|---|---|---|
+| Woman | Say you're hau2 hot3 | 我口渴。 (ngo5 hau2 hot3) |
+| Man | Ask what hau2 hot3 means | 口渴係咩意思？ (hau2 hot3 hai6 me1 ji3 si1) |
+| Woman | Explain that it means you want to drink water | 口渴即係想飲水。 (hau2 hot3 zik1 hai6 soeng2 jam2 seoi2) |
+| Man | Say you're thirsty too, and ask if she has water | 我都口渴。你有冇水？ (ngo5 dou1 hau2 hot3. nei5 jau5 mou5 seoi2) |
+| Woman | Say you have water | 我有水。 (ngo5 jau5 seoi2) |
+
+The word can also come up in passing, while talking about something else:
+
+| Who | Cue | Line |
+|---|---|---|
+| Woman | Say she likes running in the sam1 lam4 | 佢鍾意喺森林跑步。 (keoi5 zung1 ji3 hai2 sam1 lam4 paau2 bou6) |
+| Man | Ask what a sam1 lam4 is | 森林係咩？ (sam1 lam4 hai6 me1) |
+| Woman | Explain that it's a place with many trees | 森林係有好多樹嘅地方。 (sam1 lam4 hai6 jau5 hou2 do1 syu6 ge3 dei6 fong1) |
+| Man | Say you like the forest too | 我都鍾意森林。 (ngo5 dou1 zung1 ji3 sam1 lam4) |
+
+Words needed first, from sentence packs 8 to 10: 係 (is), 即係 (means), 咩意思 (what meaning), 嘅 (links a description to a noun), 嘢 (thing), 地方 (place), 好多 (many), 都 (too). The forest conversation also needs 喺 (at, in) from pack 12, and 樹 (tree).
 
 ### First conversation packs
 
