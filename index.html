@@ -301,11 +301,12 @@ const TALKS = [
 const TALK_PACKS = { hello: "Your first conversation", wants: "Likes, wants and pets" };
 // Speaking: the sounds each word needs, and the characters dictation may write for each sound.
 // The classifiers 隻 and 個 are not checked. Same sound and tone only, so 買 would never pass for 賣.
+// One exception: phones write 搞 (gaau2) for a short 狗 (gau2), and no word taught so far sounds like 搞.
 const SAY = { hello: "nei5 hou2", cat: "maau1", dog: "gau2", girl: "neoi5 zai2", eat: "sik6 gan2", drink: "jam2 gan2", sleep: "fan3 gan2 gaau3", fish: "jyu2", apple: "ping4 gwo2", water: "seoi2",
   boy: "naam4 zai2", man: "naam4 jan2", woman: "neoi5 jan2", read: "tai2 gan2 syu1", run: "paau2 gan2 bou6", milk: "ngau4 naai5", bread: "min6 baau1", banana: "hoeng1 ziu1",
   I: "ngo5", you: "nei5", he: "keoi5", want: "soeng2", like: "zung1 ji3", not: "m4", have: "jau5", lack: "mou5", eats: "sik6", drinks: "jam2", sleeps: "fan3 gaau3", reads: "tai2 syu1", runs: "paau2 bou6",
   "like?": "zung1 m4 zung1 ji3", "want?": "soeng2 m4 soeng2", "have?": "jau5 mou5" };
-const SOUNDS = { hou2: "好", maau1: "貓猫", gau2: "狗九久玖韭苟9", neoi5: "女", zai2: "仔", sik6: "食蝕蚀", gan2: "緊紧僅仅謹谨", jam2: "飲饮", fan3: "瞓訓训", gaau3: "覺觉教較较", jyu2: "魚鱼", ping4: "蘋苹平瓶評评屏萍", gwo2: "果裹", seoi2: "水",
+const SOUNDS = { hou2: "好", maau1: "貓猫", gau2: "狗九久玖韭苟9搞攪搅", neoi5: "女", zai2: "仔", sik6: "食蝕蚀", gan2: "緊紧僅仅謹谨", jam2: "飲饮", fan3: "瞓訓训", gaau3: "覺觉教較较", jyu2: "魚鱼", ping4: "蘋苹平瓶評评屏萍", gwo2: "果裹", seoi2: "水",
   naam4: "男南楠喃", jan2: "人忍隱隐", tai2: "睇體体", syu1: "書书輸输舒", paau2: "跑", bou6: "步部暴簿埠", ngau4: "牛", naai5: "奶乃", min6: "麵麪面", baau1: "包胞", hoeng1: "香鄉乡", ziu1: "蕉招椒焦朝",
   ngo5: "我", nei5: "你妳您李理里鯉", keoi5: "佢拒距", soeng2: "想賞赏", zung1: "鍾鐘钟中終终忠盅", ji3: "意", m4: "唔", jau5: "有友", mou5: "冇武舞母無无" };
 const ICONS = { hello: "w-hello", cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-drink", sleep: "w-sleep", fish: "fish", apple: "apple", water: "w-water",
