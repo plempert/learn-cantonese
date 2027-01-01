@@ -94,6 +94,9 @@ footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-r
 <symbol id="bed" viewBox="0 0 240 140"><rect x="8" y="10" width="14" height="122" rx="4" fill="#8a5a22"/><rect x="218" y="52" width="14" height="80" rx="4" fill="#8a5a22"/><rect x="16" y="74" width="208" height="34" rx="0" fill="#fff"/><rect x="26" y="54" width="56" height="26" rx="11" fill="#dcebf8"/><path d="M84 60H224V108H84Z" fill="#2f7fd6"/><rect x="84" y="60" width="20" height="48" rx="0" fill="#8cc4ee"/></symbol>
 <symbol id="w-run" viewBox="-70 -20 290 150"><path d="M14 22C40 34 60 30 76 14L122 58C160 62 200 66 206 94H14Z" fill="#d21f3c"/><rect x="8" y="90" width="204" height="18" rx="8" fill="#fff"/><path d="M84 40L100 26M100 54L116 40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-60 30H-12M-46 60H-8M-60 90H-14" fill="none" stroke="#2f7fd6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="w-hello" viewBox="0 0 100 100"><path d="M36 58L26 32M46 52L42 20M57 52L60 20M67 57L77 30M38 74L18 58" fill="none" stroke="#a8643c" stroke-width="11" stroke-linecap="round"/><rect x="31" y="48" width="42" height="44" rx="18" fill="#a8643c"/><path d="M8 34Q8 20 18 12M92 34Q92 20 84 10" fill="none" stroke="#2f7fd6" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="w-goodbye" viewBox="0 0 100 100"><path d="M24 64L14 42M33 58L28 30M43 58L44 30M52 62L59 38M26 78L8 66" fill="none" stroke="#a8643c" stroke-width="10" stroke-linecap="round"/><rect x="20" y="54" width="38" height="40" rx="16" fill="#a8643c"/><path d="M58 20H92M80 8L93 20L80 32" fill="none" stroke="#2f7fd6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="w-too" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#2f7fd6"/><path d="M50 30V70M30 50H70" stroke="#fff" stroke-width="10" stroke-linecap="round"/></symbol>
+<symbol id="w-how" viewBox="0 0 100 100"><path d="M30 34Q32 12 52 12Q74 14 70 36Q66 48 50 54V66" fill="none" stroke="#2f7fd6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="86" r="8" fill="#2f7fd6"/></symbol>
 <symbol id="w-i" viewBox="0 0 100 100"><svg x="0" y="16" width="84" height="84" viewBox="0 0 100 100"><circle cx="50" cy="32" r="20" fill="#a8643c"/><path d="M12 92Q14 56 50 56Q86 56 88 92Z" fill="#a8643c"/></svg><path d="M66 34L58 48L80 36Z" fill="#2f7fd6"/><rect x="54" y="4" width="44" height="32" rx="13" fill="#2f7fd6"/><circle cx="65" cy="20" r="3.5" fill="#fff"/><circle cx="76" cy="20" r="3.5" fill="#fff"/><circle cx="87" cy="20" r="3.5" fill="#fff"/></symbol>
 <symbol id="w-you" viewBox="0 0 100 100"><svg x="36" y="18" width="64" height="64" viewBox="0 0 100 100"><circle cx="50" cy="32" r="20" fill="#a8643c"/><path d="M12 92Q14 56 50 56Q86 56 88 92Z" fill="#a8643c"/></svg><path d="M4 50H30M20 38L32 50L20 62" fill="none" stroke="#2f7fd6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="w-he" viewBox="0 0 100 100"><circle cx="50" cy="32" r="20" fill="#7d8794"/><path d="M12 92Q14 56 50 56Q86 56 88 92Z" fill="#7d8794"/></symbol>
@@ -149,6 +152,23 @@ const S = [
  {"id": "i-have-cat-lack-dog", "pack": "hello", "words": ["I", "have", "cat", "lack", "dog"], "text": "我有隻貓，冇狗。", "jyutping": "ngo5 jau5 zek3 maau1 mou5 gau2", "says": ["i-have-cat", "i-lack-dog"]},
  {"id": "i-have-dog-lack-cat", "pack": "hello", "words": ["I", "have", "dog", "lack", "cat"], "text": "我有隻狗，冇貓。", "jyutping": "ngo5 jau5 zek3 gau2 mou5 maau1", "says": ["i-have-dog", "i-lack-cat"]},
  {"id": "you-cat-i-dog", "pack": "hello", "words": ["you", "have", "cat", "I", "have", "dog"], "text": "你有隻貓，我有隻狗。", "jyutping": "nei5 jau5 zek3 maau1 ngo5 jau5 zek3 gau2", "says": ["you-have-cat", "i-have-dog"]},
+ {"id": "i-like-cat", "pack": "liking", "words": ["I", "like", "cat"], "text": "我鍾意貓。", "jyutping": "ngo5 zung1 ji3 maau1"},
+ {"id": "i-like-dog", "pack": "liking", "words": ["I", "like", "dog"], "text": "我鍾意狗。", "jyutping": "ngo5 zung1 ji3 gau2"},
+ {"id": "she-like-cat", "pack": "liking", "words": ["he", "like", "cat"], "text": "佢鍾意貓。", "jyutping": "keoi5 zung1 ji3 maau1"},
+ {"id": "he-like-dog", "pack": "liking", "words": ["he", "like", "dog"], "text": "佢鍾意狗。", "jyutping": "keoi5 zung1 ji3 gau2"},
+ {"id": "i-notlike-dog", "pack": "liking", "words": ["I", "not", "like", "dog"], "text": "我唔鍾意狗。", "jyutping": "ngo5 m4 zung1 ji3 gau2"},
+ {"id": "he-notlike-cat", "pack": "liking", "words": ["he", "not", "like", "cat"], "text": "佢唔鍾意貓。", "jyutping": "keoi5 m4 zung1 ji3 maau1"},
+ {"id": "she-like-fish", "pack": "liking", "words": ["he", "like", "fish"], "text": "佢鍾意魚。", "jyutping": "keoi5 zung1 ji3 jyu2"},
+ {"id": "i-notlike-fish", "pack": "liking", "words": ["I", "not", "like", "fish"], "text": "我唔鍾意魚。", "jyutping": "ngo5 m4 zung1 ji3 jyu2"},
+ {"id": "you-like-fish-ask", "pack": "liking", "words": ["you", "like?", "fish"], "text": "你鍾唔鍾意魚？", "jyutping": "nei5 zung1 m4 zung1 ji3 jyu2"},
+ {"id": "you-like-dog-ask", "pack": "liking", "words": ["you", "like?", "dog"], "text": "你鍾唔鍾意狗？", "jyutping": "nei5 zung1 m4 zung1 ji3 gau2"},
+ {"id": "she-have-dog", "pack": "liking", "words": ["he", "have", "dog"], "text": "佢有隻狗。", "jyutping": "keoi5 jau5 zek3 gau2"},
+ {"id": "i-like-cat-too", "pack": "liking", "words": ["I", "too", "like", "cat"], "text": "我都鍾意貓。", "jyutping": "ngo5 dou1 zung1 ji3 maau1", "says": ["i-like-cat", "she-like-cat"]},
+ {"id": "he-have-dog-too", "pack": "liking", "words": ["he", "too", "have", "dog"], "text": "佢都有隻狗。", "jyutping": "keoi5 dou1 jau5 zek3 gau2", "says": ["she-have-dog"]},
+ {"id": "i-notlike-fish-too", "pack": "liking", "words": ["I", "too", "not", "like", "fish"], "text": "我都唔鍾意魚。", "jyutping": "ngo5 dou1 m4 zung1 ji3 jyu2", "says": ["i-notlike-fish", "he-notlike-fish"]},
+ {"id": "i-like-dog-you", "pack": "liking", "words": ["I", "like", "dog", "you", "how"], "text": "我鍾意狗，你呢？", "jyutping": "ngo5 zung1 ji3 gau2 nei5 ne1", "says": ["i-like-dog", "you-like-dog-ask"]},
+ {"id": "i-have-cat-you", "pack": "liking", "words": ["I", "have", "cat", "you", "how"], "text": "我有隻貓，你呢？", "jyutping": "ngo5 jau5 zek3 maau1 nei5 ne1", "says": ["i-have-cat", "you-have-cat-ask"]},
+ {"id": "goodbye", "pack": "liking", "words": ["goodbye"], "text": "再見。", "jyutping": "zoi3 gin3"},
  {"id": "cat-fish", "pack": "starter", "words": ["cat", "eat", "fish"], "text": "隻貓食緊魚。", "jyutping": "zek3 maau1 sik6 gan2 jyu2"},
  {"id": "dog-fish", "pack": "starter", "words": ["dog", "eat", "fish"], "text": "隻狗食緊魚。", "jyutping": "zek3 gau2 sik6 gan2 jyu2"},
  {"id": "cat-apple", "pack": "starter", "words": ["cat", "eat", "apple"], "text": "隻貓食緊蘋果。", "jyutping": "zek3 maau1 sik6 gan2 ping4 gwo2"},
@@ -183,15 +203,10 @@ const S = [
  {"id": "she-want-water", "pack": "wants", "words": ["he", "want", "drinks", "water"], "text": "佢想飲水。", "jyutping": "keoi5 soeng2 jam2 seoi2"},
  {"id": "boy-want-sleep", "pack": "wants", "words": ["boy", "want", "sleeps"], "text": "個男仔想瞓覺。", "jyutping": "go3 naam4 zai2 soeng2 fan3 gaau3"},
  {"id": "i-want-apple", "pack": "wants", "words": ["I", "want", "eats", "apple"], "text": "我想食蘋果。", "jyutping": "ngo5 soeng2 sik6 ping4 gwo2"},
- {"id": "i-like-cat", "pack": "wants", "words": ["I", "like", "cat"], "text": "我鍾意貓。", "jyutping": "ngo5 zung1 ji3 maau1"},
- {"id": "he-like-dog", "pack": "wants", "words": ["he", "like", "dog"], "text": "佢鍾意狗。", "jyutping": "keoi5 zung1 ji3 gau2"},
- {"id": "she-like-cat", "pack": "wants", "words": ["he", "like", "cat"], "text": "佢鍾意貓。", "jyutping": "keoi5 zung1 ji3 maau1"},
  {"id": "you-like-dog", "pack": "wants", "words": ["you", "like", "dog"], "text": "你鍾意狗。", "jyutping": "nei5 zung1 ji3 gau2"},
  {"id": "you-want-water", "pack": "wants", "words": ["you", "want", "drinks", "water"], "text": "你想飲水。", "jyutping": "nei5 soeng2 jam2 seoi2"},
- {"id": "i-notlike-dog", "pack": "wants", "words": ["I", "not", "like", "dog"], "text": "我唔鍾意狗。", "jyutping": "ngo5 m4 zung1 ji3 gau2"},
  {"id": "he-notlike-fish", "pack": "wants", "words": ["he", "not", "like", "eats", "fish"], "text": "佢唔鍾意食魚。", "jyutping": "keoi5 m4 zung1 ji3 sik6 jyu2"},
  {"id": "girl-notwant-sleep", "pack": "wants", "words": ["girl", "not", "want", "sleeps"], "text": "個女仔唔想瞓覺。", "jyutping": "go3 neoi5 zai2 m4 soeng2 fan3 gaau3"},
- {"id": "she-have-dog", "pack": "wants", "words": ["he", "have", "dog"], "text": "佢有隻狗。", "jyutping": "keoi5 jau5 zek3 gau2"},
  {"id": "i-lack-bread", "pack": "wants", "words": ["I", "lack", "bread"], "text": "我冇麵包。", "jyutping": "ngo5 mou5 min6 baau1"},
  {"id": "i-have-bread", "pack": "wants", "words": ["I", "have", "bread"], "text": "我有麵包。", "jyutping": "ngo5 jau5 min6 baau1"},
  {"id": "he-lack-milk", "pack": "wants", "words": ["he", "lack", "milk"], "text": "佢冇牛奶。", "jyutping": "keoi5 mou5 ngau4 naai5"},
@@ -199,8 +214,20 @@ const S = [
  {"id": "man-notlike-run", "pack": "wants", "words": ["man", "not", "like", "runs"], "text": "個男人唔鍾意跑步。", "jyutping": "go3 naam4 jan2 m4 zung1 ji3 paau2 bou6"}
 ];
 // Packs unlock in this order and build on each other: each may use its own words and any from the packs before it.
-const PACKS = [{ id: "hello", name: "Hello" }, { id: "starter", name: "First words" }, { id: "people", name: "People and food" }, { id: "wants", name: "Wanting and liking" }];
+const PACKS = [{ id: "hello", name: "Hello" }, { id: "liking", name: "Likes" }, { id: "starter", name: "First words" }, { id: "people", name: "People and food" }, { id: "wants", name: "Wanting and liking" }];
 const PICTURES = {
+ "i-like-dog": "<use href=\"#girl\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M80 86L98 112L62 116\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(179 58) scale(0.96)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#d21f3c\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#dog\" x=\"153.6\" y=\"33.0\" width=\"50.9\" height=\"44.2\"/><path d=\"M96 86l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"92\" y=\"64\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"104\" cy=\"79\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"115\" cy=\"79\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"126\" cy=\"79\" r=\"3.6\" fill=\"#fff\"/>",
+ "he-notlike-cat": "<use href=\"#man\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M76 68L98 116\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(179 58) scale(0.96)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#6b7785\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#cat\" x=\"154.3\" y=\"30.4\" width=\"49.4\" height=\"49.4\"/><path d=\"M143.0 94.0L215.0 22.0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8.64\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M143.0 94.0L215.0 22.0\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"4.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+ "she-like-fish": "<use href=\"#woman\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M76 68L98 116\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(179 58) scale(0.96)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#d21f3c\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#fish\" x=\"151.2\" y=\"38.1\" width=\"55.7\" height=\"34.0\"/>",
+ "i-notlike-fish": "<use href=\"#girl\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M80 86L98 112L62 116\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(179 58) scale(0.96)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#6b7785\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#fish\" x=\"151.2\" y=\"38.1\" width=\"55.7\" height=\"34.0\"/><path d=\"M143.0 94.0L215.0 22.0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8.64\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M143.0 94.0L215.0 22.0\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"4.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M96 86l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"92\" y=\"64\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"104\" cy=\"79\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"115\" cy=\"79\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"126\" cy=\"79\" r=\"3.6\" fill=\"#fff\"/>",
+ "you-like-fish-ask": "<use href=\"#girl\" x=\"-4\" y=\"66\" width=\"80\" height=\"130\"/><path d=\"M52 120L74 122L96 118\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 64l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"52\" y=\"42\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"64\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"75\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"86\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"104\" y=\"62\" width=\"82\" height=\"133\"/><path d=\"M162 116L176 138\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(200 52) scale(0.7)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#2f7fd6\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#fish\" x=\"179.7\" y=\"37.5\" width=\"40.6\" height=\"24.8\"/><g transform=\"translate(206 112) scale(1)\"><path d=\"M-9 -12q2 -12 11 -11q12 2 7 14q-9 7 -9 15\" fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"17\" r=\"4\" fill=\"#2f7fd6\"/></g>",
+ "you-like-dog-ask": "<use href=\"#girl\" x=\"-4\" y=\"66\" width=\"80\" height=\"130\"/><path d=\"M52 120L74 122L96 118\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 64l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"52\" y=\"42\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"64\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"75\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"86\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"104\" y=\"62\" width=\"82\" height=\"133\"/><path d=\"M162 116L176 138\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(200 52) scale(0.7)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#2f7fd6\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#dog\" x=\"181.4\" y=\"33.8\" width=\"37.1\" height=\"32.2\"/><g transform=\"translate(206 112) scale(1)\"><path d=\"M-9 -12q2 -12 11 -11q12 2 7 14q-9 7 -9 15\" fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"17\" r=\"4\" fill=\"#2f7fd6\"/></g>",
+ "i-like-cat-too": "<g opacity=\".4\"><use href=\"#boy\" x=\"4\" y=\"76\" width=\"74\" height=\"120\"/><g transform=\"translate(42 38) scale(0.6)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#d21f3c\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#cat\" x=\"26.6\" y=\"20.8\" width=\"30.9\" height=\"30.9\"/></g><path d=\"M108 84V104M98 94H118\" fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#girl\" x=\"138\" y=\"76\" width=\"74\" height=\"120\"/><g transform=\"translate(204 36) scale(0.6)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#d21f3c\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#cat\" x=\"188.6\" y=\"18.8\" width=\"30.9\" height=\"30.9\"/><path d=\"M146 66l10 14l8 -16Z\" fill=\"#2f7fd6\"/><rect x=\"118\" y=\"44\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"130\" cy=\"59\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"141\" cy=\"59\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"152\" cy=\"59\" r=\"3.6\" fill=\"#fff\"/>",
+ "i-notlike-fish-too": "<g opacity=\".4\"><use href=\"#boy\" x=\"4\" y=\"76\" width=\"74\" height=\"120\"/><g transform=\"translate(42 38) scale(0.6)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#6b7785\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#fish\" x=\"24.6\" y=\"25.6\" width=\"34.8\" height=\"21.2\"/><path d=\"M19.5 60.5L64.5 15.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19.5 60.5L64.5 15.5\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M108 84V104M98 94H118\" fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#girl\" x=\"138\" y=\"76\" width=\"74\" height=\"120\"/><g transform=\"translate(204 36) scale(0.6)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#6b7785\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#fish\" x=\"186.6\" y=\"23.6\" width=\"34.8\" height=\"21.2\"/><path d=\"M181.5 58.5L226.5 13.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M181.5 58.5L226.5 13.5\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M146 66l10 14l8 -16Z\" fill=\"#2f7fd6\"/><rect x=\"118\" y=\"44\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"130\" cy=\"59\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"141\" cy=\"59\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"152\" cy=\"59\" r=\"3.6\" fill=\"#fff\"/>",
+ "he-have-dog-too": "<g opacity=\".4\"><use href=\"#woman\" x=\"0\" y=\"40\" width=\"92\" height=\"150\"/><use href=\"#dog\" x=\"46\" y=\"142\" width=\"62\" height=\"54\"/></g><path d=\"M108 84V104M98 94H118\" fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#man\" x=\"112\" y=\"40\" width=\"92\" height=\"150\"/><use href=\"#dog\" x=\"172\" y=\"136\" width=\"68\" height=\"59\"/>",
+ "i-like-dog-you": "<use href=\"#girl\" x=\"-4\" y=\"66\" width=\"80\" height=\"130\"/><path d=\"M52 120L74 122L96 118\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(34 33) scale(0.58)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#d21f3c\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#dog\" x=\"18.6\" y=\"17.9\" width=\"30.7\" height=\"26.7\"/><path d=\"M72 74l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"68\" y=\"52\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"80\" cy=\"67\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"91\" cy=\"67\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"102\" cy=\"67\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"112\" y=\"62\" width=\"82\" height=\"133\"/><path d=\"M170 116L184 138\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(206 62) scale(1.7)\"><path d=\"M-9 -12q2 -12 11 -11q12 2 7 14q-9 7 -9 15\" fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"17\" r=\"4\" fill=\"#2f7fd6\"/></g>",
+ "i-have-cat-you": "<use href=\"#cat\" x=\"-4\" y=\"140\" width=\"56\" height=\"56\"/><use href=\"#girl\" x=\"34\" y=\"66\" width=\"80\" height=\"130\"/><path d=\"M90 120L106 122L122 118\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M94 64l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"90\" y=\"42\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"102\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"113\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"124\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"120\" y=\"62\" width=\"82\" height=\"133\"/><path d=\"M178 116L190 138\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(212 62) scale(1.6)\"><path d=\"M-9 -12q2 -12 11 -11q12 2 7 14q-9 7 -9 15\" fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"17\" r=\"4\" fill=\"#2f7fd6\"/></g>",
+ "goodbye": "<rect x=\"128\" y=\"22\" width=\"92\" height=\"174\" fill=\"#fff\" stroke=\"#8a5a34\" stroke-width=\"7\"/><use href=\"#girl\" x=\"0\" y=\"56\" width=\"86\" height=\"140\"/><path d=\"M58 114L80 96L86 72\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M68 48l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"64\" y=\"26\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"76\" cy=\"41\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"87\" cy=\"41\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"98\" cy=\"41\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"134\" y=\"74\" width=\"74\" height=\"120\"/><path d=\"M186 122L202 106L206 86\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M150 48H196M184 36L197 48L184 60\" fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
  "hello": "<use href=\"#girl\" x=\"0\" y=\"56\" width=\"86\" height=\"140\"/><path d=\"M58 114L80 96L86 72\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#boy\" x=\"150\" y=\"56\" width=\"86\" height=\"140\"/><path d=\"M174 114L156 96L150 72\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M68 48l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"64\" y=\"26\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"76\" cy=\"41\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"87\" cy=\"41\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"98\" cy=\"41\" r=\"3.6\" fill=\"#fff\"/>",
  "i-have-cat": "<use href=\"#girl\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M80 86L104 116L130 126\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#cat\" x=\"124\" y=\"92\" width=\"104\" height=\"104\"/><path d=\"M96 56l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"92\" y=\"34\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"104\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"115\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"126\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/>",
  "you-have-dog": "<use href=\"#girl\" x=\"-4\" y=\"66\" width=\"80\" height=\"130\"/><path d=\"M52 120L74 122L96 118\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 64l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"52\" y=\"42\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"64\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"75\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"86\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"104\" y=\"62\" width=\"82\" height=\"133\"/><path d=\"M162 116L174 136\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#dog\" x=\"168\" y=\"132\" width=\"72\" height=\"62\"/>",
@@ -274,6 +301,14 @@ const TALKS = [
   {"who": 1, "cue": "Say no, you have a dog", "words": ["lack", "I", "have", "dog"], "text": "冇。我有隻狗。", "jyutping": "mou5 ngo5 jau5 zek3 gau2", "meaning": "No. I have a dog."},
   {"who": 0, "cue": "Say you don't have a dog", "words": ["I", "lack", "dog"], "text": "我冇狗。", "jyutping": "ngo5 mou5 gau2", "meaning": "I don't have a dog."}
  ]},
+ {id: "cats", pack: "liking", name: "Do you like cats?", tip: "To ask about the other person, say 你呢, “how about you?”. 佢 can also mean “it”, for a pet.", lines: [
+  {"who": 0, "cue": "Say hello, then ask if he likes cats", "words": ["hello", "you", "like?", "cat"], "text": "你好。你鍾唔鍾意貓？", "jyutping": "nei5 hou2 nei5 zung1 m4 zung1 ji3 maau1", "meaning": "Hello. Do you like cats?"},
+  {"who": 1, "cue": "Say you like cats, then ask about her", "words": ["I", "like", "cat", "you", "how"], "text": "我鍾意貓。你呢？", "jyutping": "ngo5 zung1 ji3 maau1 nei5 ne1", "meaning": "I like cats. How about you?"},
+  {"who": 0, "cue": "Say you like cats too, and that you have one", "words": ["I", "too", "like", "cat", "I", "have", "cat"], "text": "我都鍾意貓。我有隻貓。", "jyutping": "ngo5 dou1 zung1 ji3 maau1 ngo5 jau5 zek3 maau1", "meaning": "I like cats too. I have a cat."},
+  {"who": 1, "cue": "Ask if the cat likes fish", "words": ["he", "like?", "fish"], "text": "佢鍾唔鍾意魚？", "jyutping": "keoi5 zung1 m4 zung1 ji3 jyu2", "meaning": "Does it like fish?"},
+  {"who": 0, "cue": "Say it likes fish, then say goodbye", "words": ["he", "like", "fish", "goodbye"], "text": "佢鍾意魚。再見。", "jyutping": "keoi5 zung1 ji3 jyu2 zoi3 gin3", "meaning": "It likes fish. Goodbye."},
+  {"who": 1, "cue": "Say goodbye", "words": ["goodbye"], "text": "再見。", "jyutping": "zoi3 gin3", "meaning": "Goodbye."}
+ ]},
  {id: "likes", pack: "wants", name: "Dogs or cats", tip: "To ask a yes or no question, say the start of the verb, then 唔, then the whole verb: 鍾唔鍾意, “like or not like?”", lines: [
   {"who": 0, "cue": "Ask if he likes dogs", "words": ["you", "like?", "dog"], "text": "你鍾唔鍾意狗？", "jyutping": "nei5 zung1 m4 zung1 ji3 gau2", "meaning": "Do you like dogs?"},
   {"who": 1, "cue": "Say you don't like dogs, you like cats", "words": ["I", "not", "like", "dog", "I", "like", "cat"], "text": "我唔鍾意狗。我鍾意貓。", "jyutping": "ngo5 m4 zung1 ji3 gau2 ngo5 zung1 ji3 maau1", "meaning": "I don't like dogs. I like cats."},
@@ -298,22 +333,22 @@ const TALKS = [
  ]}
 ];
 // The name of each pack of conversations, by the sentence pack it follows.
-const TALK_PACKS = { hello: "Your first conversation", wants: "Likes, wants and pets" };
+const TALK_PACKS = { hello: "Your first conversation", liking: "Talking about likes", wants: "Likes, wants and pets" };
 // Speaking: the sounds each word needs, and the characters dictation may write for each sound.
 // The classifiers 隻 and 個 are not checked. Same sound and tone only, so 買 would never pass for 賣.
 // One exception: phones write 搞 (gaau2) for a short 狗 (gau2), and no word taught so far sounds like 搞.
-const SAY = { hello: "nei5 hou2", cat: "maau1", dog: "gau2", girl: "neoi5 zai2", eat: "sik6 gan2", drink: "jam2 gan2", sleep: "fan3 gan2 gaau3", fish: "jyu2", apple: "ping4 gwo2", water: "seoi2",
+const SAY = { hello: "nei5 hou2", goodbye: "zoi3 gin3", too: "dou1", how: "ne1", cat: "maau1", dog: "gau2", girl: "neoi5 zai2", eat: "sik6 gan2", drink: "jam2 gan2", sleep: "fan3 gan2 gaau3", fish: "jyu2", apple: "ping4 gwo2", water: "seoi2",
   boy: "naam4 zai2", man: "naam4 jan2", woman: "neoi5 jan2", read: "tai2 gan2 syu1", run: "paau2 gan2 bou6", milk: "ngau4 naai5", bread: "min6 baau1", banana: "hoeng1 ziu1",
   I: "ngo5", you: "nei5", he: "keoi5", want: "soeng2", like: "zung1 ji3", not: "m4", have: "jau5", lack: "mou5", eats: "sik6", drinks: "jam2", sleeps: "fan3 gaau3", reads: "tai2 syu1", runs: "paau2 bou6",
   "like?": "zung1 m4 zung1 ji3", "want?": "soeng2 m4 soeng2", "have?": "jau5 mou5" };
-const SOUNDS = { hou2: "好", maau1: "貓猫", gau2: "狗九久玖韭苟9搞攪搅", neoi5: "女", zai2: "仔", sik6: "食蝕蚀", gan2: "緊紧僅仅謹谨", jam2: "飲饮", fan3: "瞓訓训", gaau3: "覺觉教較较", jyu2: "魚鱼", ping4: "蘋苹平瓶評评屏萍", gwo2: "果裹", seoi2: "水",
+const SOUNDS = { hou2: "好", zoi3: "再載载", gin3: "見见建", dou1: "都刀", ne1: "呢", maau1: "貓猫", gau2: "狗九久玖韭苟9搞攪搅", neoi5: "女", zai2: "仔", sik6: "食蝕蚀", gan2: "緊紧僅仅謹谨", jam2: "飲饮", fan3: "瞓訓训", gaau3: "覺觉教較较", jyu2: "魚鱼", ping4: "蘋苹平瓶評评屏萍", gwo2: "果裹", seoi2: "水",
   naam4: "男南楠喃", jan2: "人忍隱隐", tai2: "睇體体", syu1: "書书輸输舒", paau2: "跑", bou6: "步部暴簿埠", ngau4: "牛", naai5: "奶乃", min6: "麵麪面", baau1: "包胞", hoeng1: "香鄉乡", ziu1: "蕉招椒焦朝",
   ngo5: "我", nei5: "你妳您李理里鯉", keoi5: "佢拒距", soeng2: "想賞赏", zung1: "鍾鐘钟中終终忠盅", ji3: "意", m4: "唔", jau5: "有友", mou5: "冇武舞母無无" };
-const ICONS = { hello: "w-hello", cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-drink", sleep: "w-sleep", fish: "fish", apple: "apple", water: "w-water",
+const ICONS = { hello: "w-hello", goodbye: "w-goodbye", too: "w-too", how: "w-how", cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-drink", sleep: "w-sleep", fish: "fish", apple: "apple", water: "w-water",
   boy: "boy", man: "man", woman: "woman", read: "book", run: "w-run", milk: "milk", bread: "bread", banana: "banana",
   I: "w-i", you: "w-you", he: "w-he", want: "w-want", like: "w-like", not: "w-not", have: "w-have", lack: "w-lack", eats: "w-eat", drinks: "w-drink", sleeps: "w-sleep", reads: "book", runs: "w-run", "like?": "w-like", "want?": "w-want", "have?": "w-have" };
 // The word list: each word with its characters and meaning. FORMS: the other ways a sentence's words name the same word.
-const WORDS = { hello: ["你好", "hello"], cat: ["貓", "cat"], dog: ["狗", "dog"], girl: ["女仔", "girl"], boy: ["男仔", "boy"], man: ["男人", "man"], woman: ["女人", "woman"], I: ["我", "I"], you: ["你", "you"], he: ["佢", "he / she"],
+const WORDS = { hello: ["你好", "hello"], goodbye: ["再見", "goodbye"], too: ["都", "also"], how: ["呢", "how about…?"], cat: ["貓", "cat"], dog: ["狗", "dog"], girl: ["女仔", "girl"], boy: ["男仔", "boy"], man: ["男人", "man"], woman: ["女人", "woman"], I: ["我", "I"], you: ["你", "you"], he: ["佢", "he / she"],
   eat: ["食", "eat"], drink: ["飲", "drink"], sleep: ["瞓覺", "sleep"], read: ["睇書", "read"], run: ["跑步", "run"], want: ["想", "want to"], like: ["鍾意", "like"], not: ["唔", "not"], have: ["有", "have"], lack: ["冇", "not have"],
   fish: ["魚", "fish"], apple: ["蘋果", "apple"], water: ["水", "water"], milk: ["牛奶", "milk"], bread: ["麵包", "bread"], banana: ["香蕉", "banana"] };
 const FORMS = { eats: "eat", drinks: "drink", sleeps: "sleep", reads: "read", runs: "run", "like?": "like", "want?": "want", "have?": "have" };
@@ -366,15 +401,16 @@ const before = p => PACKS[PACKS.indexOf(p) - 1];
 const available = p => !before(p) || state.done[before(p).id] || state.opened[p.id] > 0;
 const packName = () => PACKS.find(p => p.id === state.pack).name;
 // Before packs, progress held one number: how many sentences were open, counted from the start of the list.
-// The first pack, Hello, came later still.
-const older = S.filter(s => s.pack !== "hello");
+// Packs added later each took over some sentences from "wants", at these places in it at the time.
+const ADDED = [["hello", [12, 14]], ["liking", [4, 5, 6, 9, 12]]];
+const older = S.filter(s => !ADDED.some(([id]) => s.pack === id));
 const fromOld = open => Object.fromEntries(PACKS.map(p => [p.id, older.slice(0, open).filter(s => s.pack === p.id).length]));
-// Hello took over two sentences that were 13th and 15th in "wants". Progress from before then starts Hello at its beginning.
-const withHello = o => "hello" in o ? o : { ...o, hello: 0, wants: Math.max(0, (o.wants || 0) - [12, 14].filter(i => i < o.wants).length) };
+// Progress from before a pack was added starts it at its beginning.
+const withAdded = o => ADDED.reduce((o, [id, places]) => id in o ? o : { ...o, [id]: 0, wants: Math.max(0, (o.wants || 0) - places.filter(i => i < o.wants).length) }, o);
 const nextPack = () => PACKS.find(p => !state.done[p.id] && available(p)) || PACKS.find(p => p.id === state.pack) || PACKS[0];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 const streak = s => state.streak[s.id] || 0;
-state.opened = state.opened ? { ...fromOld(0), ...withHello(state.opened) } : state.open ? fromOld(state.open) : { ...fromOld(0), hello: FIRST };
+state.opened = state.opened ? { ...fromOld(0), ...withAdded(state.opened) } : state.open ? fromOld(state.open) : { ...fromOld(0), hello: FIRST };
 state.done ||= {};
 state.learned ||= {};
 state.review ||= {};
@@ -382,7 +418,7 @@ state.practiced ||= {};
 noteLearned();
 delete state.open;
 for (const p of PACKS) if (learnedAll(p)) state.done[p.id] = true;
-if (!PACKS.some(p => p.id === state.pack) || state.done[state.pack]) state.pack = nextPack().id;
+if (!PACKS.some(p => p.id === state.pack && available(p)) || state.done[state.pack]) state.pack = nextPack().id;
 if (!state.done[state.round?.pack] || !state.round.left?.some(id => byId[id])) state.round = null;
 
 // The word list. It is a rough guide: one day, however much is practiced, moves a word up or down by one.
@@ -451,11 +487,12 @@ const split = s => [[...s.text.replace(/\p{P}/gu, "")], s.jyutping.split(" ")];
 
 // What each word means. Words with an object built in, like 瞓覺, are split into [verb, object].
 const PEOPLE = { I: "I", you: "you", he: "he / she" };
+const PHRASES = { hello: "hello", goodbye: "goodbye", too: "also", how: "how about…?" };
 const THINGS = { apple: "an apple", banana: "a banana" };
 const DOING = { eat: "is eating", drink: "is drinking", sleep: ["is sleeping", "a sleep"], read: ["is reading", "a book"], run: ["is running", "steps"] };
 const BASE = { eats: "eat", drinks: "drink", sleeps: ["sleep", "a sleep"], reads: ["read", "books"], runs: ["run", "steps"] };
 const ING = { eat: "eating", drink: "drinking", sleep: "sleeping", read: "reading", run: "running" };
-const STATE = { want: ["want to", "wants to"], like: ["like", "likes"], have: ["have", "has"], lack: ["don't have", "doesn't have"], "have?": ["have or not?", "has or not?"] };
+const STATE = { want: ["want to", "wants to"], like: ["like", "likes"], have: ["have", "has"], lack: ["don't have", "doesn't have"], "have?": ["have or not?", "has or not?"], "like?": ["like or not?", "likes or not?"] };
 
 // The sentence in parts, in order: who, verb and object, each with its characters, jyutping and meaning.
 function chunks(s) {
@@ -465,7 +502,7 @@ function chunks(s) {
   s.words.forEach((w, i) => {
     const before = s.words[i - 1], counted = "隻個".includes(chars[at]) ? 1 : 0, size = SAY[w].split(" ").length;
     const plain = before === "not" || s.words[0] === "I" || s.words[0] === "you";
-    if (w === "hello") add("", size, "hello");
+    if (PHRASES[w]) add("", size, PHRASES[w]);
     else if (w === "not") add("not", 1, "not");
     else if (STATE[w]) add("verb", size, STATE[w][plain ? 0 : 1]);
     else if (DOING[w] || BASE[w]) {
@@ -474,13 +511,17 @@ function chunks(s) {
       if (object) add("object", 1, object);
     }
     else if (!i || PEOPLE[w]) add("who", size + counted, PEOPLE[w] || `the ${w}`);
-    else add("object", size + counted, counted ? `a ${w}` : before === "like" ? `${w}s` : THINGS[w] || w);
+    else add("object", size + counted, counted ? `a ${w}` : before?.startsWith("like") && w !== "fish" ? `${w}s` : THINGS[w] || w);
   });
   return out;
 }
 
 // Short grammar notes that fit a sentence, the most telling first. Each time it is answered, the next one shows.
 const TIPS = [
+  [s => s.words.includes("how"), "你呢 asks the same thing back: “how about you?”."],
+  [s => s.words.includes("too"), "都 (also) goes before the verb, and before 唔 if there is one."],
+  [s => s.words.includes("like?"), "To ask, say the start of the verb, then 唔, then the whole verb: 鍾唔鍾意, “like or not like?”."],
+  [s => s.words.includes("goodbye"), "再見 is 再 (again) plus 見 (see)."],
   [s => s.words.includes("hello"), "你好 is 你 (you) plus 好 (good)."],
   [s => s.words.includes("have?"), "有冇 asks “have or not have?”. Answer 有 for yes, or 冇 for no."],
   [s => /冇[貓狗]/.test(s.text), "After 冇, leave out 隻: 冇貓, “no cat”."],
@@ -500,7 +541,7 @@ const TIPS = [
   [s => s.text.startsWith("隻"), "隻 goes before an animal. At the start of a sentence, 隻貓 means “the cat”."],
   [s => s.text.startsWith("個"), "個 goes before a person. At the start of a sentence, 個女仔 means “the girl”."],
   [s => s.text.includes("有隻"), "隻 goes before an animal. After 有, it means “a”: 有隻狗, “have a dog”."],
-  [s => !s.words.includes("hello") && !s.words.includes("have?"), "The order is the same as in English: who, then the verb, then the object."],
+  [s => !s.words.some(w => ["hello", "goodbye", "have?", "like?", "how"].includes(w)), "The order is the same as in English: who, then the verb, then the object."],
 ];
 const tipsSeen = {};
 function explain(s, also = "") {
@@ -821,12 +862,12 @@ function hush() { voice.onended = null; voice.pause(); window.speechSynthesis?.c
 
 // 我 and 你 can be left out, as people often do, but not swapped.
 function checkLine() {
-  const text = heard(), words = theLine().words, spots = words.flatMap((w, i) => w === "I" || w === "you" ? [i] : []);
+  const text = heard(), words = theLine().words, spots = words.flatMap((w, i) => w === "I" || w === "you" && words[i + 1] !== "how" ? [i] : []);
   const spoken = text.filter((c, i) => "我你妳您佢".includes(c) && text[i + 1] !== "好").length, score = ok => ok.filter(Boolean).length;
   let best = match(text, words);
   for (let drop = 1; drop < 2 ** spots.length; drop++) {
     const left = words.map((w, i) => i).filter(i => !(drop >> spots.indexOf(i) & 1) || !spots.includes(i));
-    const got = match(text, left.map(i => words[i])), fair = spoken === left.filter(i => spots.includes(i)).length;
+    const got = match(text, left.map(i => words[i])), fair = spoken === left.filter(i => ["I", "you", "he"].includes(words[i])).length;
     const ok = words.map((w, i) => left.includes(i) ? got[left.indexOf(i)] : fair);
     if (score(ok) > score(best)) best = ok;
   }
@@ -939,7 +980,7 @@ function restore(text) {
   }
   for (const t of TALKS) state.talked[t.id] = Math.max(state.talked[t.id] || 0, count(b.talked?.[t.id]));
   noteLearned();
-  const theirs = withHello(b.opened || fromOld(count(b.open)));
+  const theirs = withAdded(b.opened || fromOld(count(b.open)));
   for (const p of PACKS) {
     state.opened[p.id] = Math.min(inPack(p.id).length, Math.max(state.opened[p.id], count(theirs[p.id])));
     const day = Math.max(state.practiced[p.id] || 0, Math.min(count(b.practiced?.[p.id]), today()));

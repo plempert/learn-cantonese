@@ -48,22 +48,22 @@ In a conversation the learner says both sides, from the cue alone.
 | | Sentence | Jyutping | Meaning |
 |---|---|---|---|
 | 1 | 我鍾意貓。 • | ngo5 zung1 ji3 maau1. | I like cats. |
-| 2 | 我鍾意狗。 | ngo5 zung1 ji3 gau2. | I like dogs. |
+| 2 | 我鍾意狗。 • | ngo5 zung1 ji3 gau2. | I like dogs. |
 | 3 | 佢鍾意貓。 • | keoi5 zung1 ji3 maau1. | She likes cats. |
 | 4 | 佢鍾意狗。 • | keoi5 zung1 ji3 gau2. | He likes dogs. |
 | 5 | 我唔鍾意狗。 • | ngo5 m4 zung1 ji3 gau2. | I don't like dogs. |
-| 6 | 佢唔鍾意貓。 | keoi5 m4 zung1 ji3 maau1. | He doesn't like cats. |
-| 7 | 佢鍾意魚。 | keoi5 zung1 ji3 jyu2. | She likes fish. |
-| 8 | 我唔鍾意魚。 | ngo5 m4 zung1 ji3 jyu2. | I don't like fish. |
-| 9 | 你鍾唔鍾意魚？ | nei5 zung1 m4 zung1 ji3 jyu2? | Do you like fish? |
-| 10 | 你鍾唔鍾意狗？ | nei5 zung1 m4 zung1 ji3 gau2? | Do you like dogs? |
+| 6 | 佢唔鍾意貓。 • | keoi5 m4 zung1 ji3 maau1. | He doesn't like cats. |
+| 7 | 佢鍾意魚。 • | keoi5 zung1 ji3 jyu2. | She likes fish. |
+| 8 | 我唔鍾意魚。 • | ngo5 m4 zung1 ji3 jyu2. | I don't like fish. |
+| 9 | 你鍾唔鍾意魚？ • | nei5 zung1 m4 zung1 ji3 jyu2? | Do you like fish? |
+| 10 | 你鍾唔鍾意狗？ • | nei5 zung1 m4 zung1 ji3 gau2? | Do you like dogs? |
 | 11 | 佢有隻狗。 • | keoi5 jau5 zek3 gau2. | She has a dog. |
-| 12 | 我都鍾意貓。 | ngo5 dou1 zung1 ji3 maau1. | I like cats too. |
-| 13 | 佢都有隻狗。 | keoi5 dou1 jau5 zek3 gau2. | He has a dog too. |
-| 14 | 我都唔鍾意魚。 | ngo5 dou1 m4 zung1 ji3 jyu2. | I don't like fish either. |
-| 15 | 我鍾意狗，你呢？ | ngo5 zung1 ji3 gau2, nei5 ne1? | I like dogs. How about you? |
-| 16 | 我有隻貓，你呢？ | ngo5 jau5 zek3 maau1, nei5 ne1? | I have a cat. How about you? |
-| 17 | 再見。 | zoi3 gin3. | Goodbye. |
+| 12 | 我都鍾意貓。 • | ngo5 dou1 zung1 ji3 maau1. | I like cats too. |
+| 13 | 佢都有隻狗。 • | keoi5 dou1 jau5 zek3 gau2. | He has a dog too. |
+| 14 | 我都唔鍾意魚。 • | ngo5 dou1 m4 zung1 ji3 jyu2. | I don't like fish either. |
+| 15 | 我鍾意狗，你呢？ • | ngo5 zung1 ji3 gau2, nei5 ne1? | I like dogs. How about you? |
+| 16 | 我有隻貓，你呢？ • | ngo5 jau5 zek3 maau1, nei5 ne1? | I have a cat. How about you? |
+| 17 | 再見。 • | zoi3 gin3. | Goodbye. |
 
 **Conversation:** Ask what someone likes, and say goodbye
 

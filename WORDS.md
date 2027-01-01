@@ -159,9 +159,9 @@ Written without a Cantonese speaker, who should check it before anything is reco
 | 鍾意 • | zung1 ji3 | like |
 | 唔 • | m4 | not |
 | 魚 • | jyu2 | fish |
-| 都 | dou1 | also |
-| 呢 | ne1 | and...? (how about) |
-| 再見 | zoi3 gin3 | goodbye |
+| 都 • | dou1 | also |
+| 呢 • | ne1 | and...? (how about) |
+| 再見 • | zoi3 gin3 | goodbye |
 
 ### 3. Wanting food and drink
 
