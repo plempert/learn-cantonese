@@ -22,7 +22,7 @@ header{width:100%;min-height:60px;max-width:900px;display:flex;align-items:cente
 #list .row span{display:block;padding:3px 0;font-size:16px;color:#3c4043}#list .done,#list .row .done{color:#1f7a38;font-weight:600}
 #again{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:#2f7fd6;color:#fff;display:grid;place-items:center}
 #again svg{width:32px}
-#cards{flex:1;min-height:0;width:100%;max-width:min(900px,calc((100dvh - 170px)*1.2));display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+#cards{flex:1;min-height:0;width:100%;max-width:min(900px,calc((100dvh - 246px)*1.2));display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
 .card{position:relative;min-width:0;min-height:0;padding:6px;border:4px solid transparent;border-radius:16px;background:#e4effa}
 .card svg{display:block;width:100%;height:100%}
 .card.right{border-color:#2f8f46}.card.wrong{border-color:#d21f3c}.card.dim{opacity:.35}
@@ -41,13 +41,18 @@ header{width:100%;min-height:60px;max-width:900px;display:flex;align-items:cente
 #field::placeholder{color:#54595d;opacity:1}#field:focus{outline:4px solid #b9d6f2}
 #skip{width:56px;height:56px;flex:none;border:0;border-radius:50%;background:#e4effa;padding:16px}#skip svg{display:block;width:100%}
 #words summary{display:inline-block;list-style:none;cursor:pointer;padding:10px 18px;border:2px solid #c8ccd1;border-radius:22px;font-size:16px}#words summary::-webkit-details-marker{display:none}
-#words{text-align:center}#words[open] summary{color:#54595d}#words div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 7px;margin-top:10px}#words ruby{display:inline-flex;flex-direction:column;align-items:center;font-size:28px;line-height:1.25}#words rt{font-size:14px;line-height:1.3;color:#54595d}
+#words{text-align:center}#words[open] summary{color:#54595d}#words div{margin-top:10px}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 7px}.words ruby{display:inline-flex;flex-direction:column;align-items:center;font-size:28px;line-height:1.25}.words rt{font-size:14px;line-height:1.3;color:#54595d}
+#answer{flex:none;min-height:62px;align-items:center}#answer ruby{animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}}@media(prefers-reduced-motion:reduce){#answer ruby{animation:none}}
 #heard{font-size:15px;color:#54595d;text-align:center}#heard summary{cursor:pointer;padding:8px}
 footer{position:relative;z-index:1;margin-top:auto;display:flex;gap:8px}
 footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#f1f3f5;color:#3c4043;font-size:16px}
 #save.due:after{content:"";position:absolute;top:2px;right:4px;width:12px;height:12px;border-radius:50%;background:#e07b00}
 #note{position:fixed;z-index:2;left:16px;right:16px;bottom:76px;width:fit-content;max-width:420px;margin:0 auto;padding:12px 18px;border-radius:14px;background:#17171c;color:#fff;font-size:16px;text-align:center}
 [hidden]{display:none!important}
+/* Short screens have no room to spare, so the words cover the footer for a moment instead. */
+@media(orientation:landscape) and (max-height:500px){#cards{max-width:min(900px,calc((100dvh - 170px)*1.2))}#answer{position:fixed;z-index:2;left:0;right:0;bottom:0;min-height:72px;background:#fff}#answer:empty{display:none}}
 @media(orientation:portrait){#cards{flex:none;margin:auto 0;grid-auto-rows:auto}.card{aspect-ratio:6/5}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -92,10 +97,11 @@ footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-r
 <button id="again" aria-label="Hear it again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/></svg></button>
 </header>
 <main id="cards"></main>
+<div id="answer" class="words" lang="yue-Hant-HK" aria-live="polite"></div>
 <section id="speak" hidden>
 <div id="scene"></div>
 <div id="parts" aria-live="polite"></div>
-<details id="words"><summary>Show the words</summary><div lang="yue-Hant-HK"></div></details>
+<details id="words"><summary>Show the words</summary><div class="words" lang="yue-Hant-HK"></div></details>
 <div id="row"><input id="field" lang="yue-Hant-HK" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Tap here, then 🎤 and speak" aria-label="Say the sentence with your keyboard's microphone"><button id="skip" aria-label="Skip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 <details id="heard" hidden><summary>What your phone heard</summary><span lang="yue-Hant-HK"></span></details>
 </section>
@@ -224,6 +230,7 @@ const ICONS = { cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-dr
   boy: "boy", man: "man", woman: "woman", read: "book", run: "w-run", milk: "milk", bread: "bread", banana: "banana",
   I: "w-i", you: "w-you", he: "w-he", want: "w-want", like: "w-like", not: "w-not", have: "w-have", lack: "w-lack", eats: "w-eat", drinks: "w-drink", sleeps: "w-sleep", reads: "book", runs: "w-run" };
 const SAID = 2, PAUSE = 2000;
+const READ = 2500; // how long the words stay up after an answer, in milliseconds
 const REVIEW = 0.25; // share of questions that come from other packs, while any there need practice
 const GAPS = [1, 3, 7, 14, 30, 60, 120]; // days a learned sentence is likely to be remembered, longer after each review
 const REMIND = 100; // right answers before Save shows an orange dot
@@ -293,6 +300,11 @@ function say(then) {
   voice.src = clip(current.id);
   voice.play().catch(e => { if (then && e.name !== "AbortError") later(then, 1500); });
 }
+// The characters of a sentence, each with its jyutping.
+function rubies(s) {
+  const sounds = s.jyutping.split(" ");
+  return [...s.text.replace(/\p{P}/gu, "")].map((c, i) => `<ruby>${c}<rt>${sounds[i]}</rt></ruby>`).join("");
+}
 const later = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
 
 function weighted(list) {
@@ -331,17 +343,20 @@ function pick() {
   return needed(open) || needed(others) || weighted(open) || weighted(all);
 }
 
-// Mark packs finished, and move on from the current one.
+// What to say after this answer, and whether practice stops there instead of going on.
+let news = "", stop = false;
+
+// Mark packs finished. Finishing the current one stops practice, with the next pack ready to start.
 function finishPacks() {
   const finished = PACKS.filter(p => !state.done[p.id] && learnedAll(p));
   if (!finished.length) return;
   for (const p of finished) state.done[p.id] = true;
   const was = state.pack;
-  if (state.done[was]) state.pack = nextPack().id;
-  note(`${finished.map(p => p.name).join(" and ")}: finished ✓ ${state.pack !== was ? `Next: ${packName()}` : state.done[was] ? "Now practicing everything" : ""}`);
+  if (state.done[was]) { state.pack = nextPack().id; stop = true; }
+  news = `${finished.map(p => p.name).join(" and ")}: finished ✓${state.pack !== was ? ` Next: ${packName()}` : ""}`;
 }
 
-// A practice round ends once every sentence in the pack has been right.
+// A practice round ends, and practice stops, once every sentence in the pack has been right.
 function playRound(right) {
   const round = state.round;
   if (round || !state.done[state.pack]) state.practiced[round?.pack || state.pack] = today();
@@ -349,7 +364,8 @@ function playRound(right) {
   round.left = round.left.filter(id => id !== current.id);
   if (round.left.length) return;
   state.round = null;
-  note(`${PACKS.find(p => p.id === round.pack).name}: practiced ✓ ${state.done[state.pack] ? "Now practicing everything" : `Back to ${packName()}`}`);
+  stop = true;
+  news = `${PACKS.find(p => p.id === round.pack).name}: practiced ✓`;
 }
 
 // Wrong pictures share as many words as possible with the right one, so every word matters.
@@ -380,7 +396,7 @@ function refresh() {
     const now = p.id === playing;
     return `<section><h2>${p.name}${state.done[p.id] ? ' <span class="done">finished ✓</span>' : ""}</h2><p>${summary(inPack(p.id))}</p>${ago(p)}${!available(p)
       ? `<p>Finish “${before(p).name}” to unlock this pack.</p>`
-      : `<button class="go" data-pack="${p.id}">${now ? "Continue" : state.done[p.id] ? "Practice again" : "Learn this pack"}</button>`}<details${now ? " open" : ""}><summary>Sentences</summary>${inPack(p.id).map(row).join("")}</details></section>`;
+      : `<button class="go" data-pack="${p.id}">${now && state.opened[p.id] ? "Continue" : state.done[p.id] ? "Practice again" : "Learn this pack"}</button>`}<details${now ? " open" : ""}><summary>Sentences</summary>${inPack(p.id).map(row).join("")}</details></section>`;
   }).join("");
 }
 $("list").onclick = e => {
@@ -400,6 +416,7 @@ $("list").onclick = e => {
 function next() {
   clearTimeout(timer);
   current = pick(); last = current.id; answered = false; save();
+  $("answer").innerHTML = "";
   $("cards").replaceChildren(...choices(current).map((s, i) => {
     const b = document.createElement("button");
     b.className = "card"; b.dataset.id = s.id; b.setAttribute("aria-label", `Picture ${i + 1}`);
@@ -422,9 +439,18 @@ function answer(b) {
     state.retry = state.retry.filter(r => r.id !== current.id).concat({ id: current.id, wait: 2 });
   }
   noteLearned();
-  playRound(right); finishPacks(); save(); refresh();
+  news = ""; stop = false;
+  playRound(right); finishPacks(); save();
+  if (!stop) refresh(); // the old pack's name stays up until practice stops
   for (const c of $("cards").children) c.classList.add(c.dataset.id === current.id ? "right" : c === b ? "wrong" : "dim");
-  if (right) later(next, 900); else later(() => say(() => later(next, 900)), 400);
+  $("answer").innerHTML = rubies(current);
+  if (right) later(goOn, READ); else later(() => say(() => later(goOn, READ)), 400);
+}
+
+// After an answer: the next sentence, or the progress page if practice stops here.
+function goOn() {
+  if (news) note(news);
+  stop ? setMode("list") : next();
 }
 
 // Speaking mode. The keyboard's microphone types into the field; we compare what it typed.
@@ -458,8 +484,7 @@ function speakNext() {
   last = current.id; answered = false; tries = 0;
   $("field").value = ""; $("heard").hidden = true; $("heard").open = false;
   $("words").open = false; // hidden again for every sentence
-  const sounds = current.jyutping.split(" ");
-  $("words").lastElementChild.innerHTML = [...current.text.replace(/\p{P}/gu, "")].map((c, i) => `<ruby>${c}<rt>${sounds[i]}</rt></ruby>`).join("");
+  $("words").lastElementChild.innerHTML = rubies(current);
   $("scene").innerHTML = `<svg viewBox="0 0 240 200" aria-hidden="true">${PICTURES[current.id]}</svg>`;
   $("parts").innerHTML = current.words.map(w => `<span role="img" aria-label="${w}"><svg><use href="#${ICONS[w]}"/></svg></span>`).join("");
   say();
@@ -502,7 +527,7 @@ function setMode(m) {
   if (m === mode) return;
   clearTimeout(timer); voice.onended = null; voice.pause(); mode = m;
   $("list").hidden = m !== "list"; $("again").hidden = m === "list"; $("pack").hidden = m === "list"; $("list-mode").setAttribute("aria-pressed", m === "list");
-  $("cards").hidden = m !== "listen"; $("speak").hidden = m !== "speak";
+  $("cards").hidden = $("answer").hidden = m !== "listen"; $("speak").hidden = m !== "speak";
   $("listen-mode").setAttribute("aria-pressed", m === "listen"); $("speak-mode").setAttribute("aria-pressed", m === "speak");
   refresh();
   if (m === "list") return;
