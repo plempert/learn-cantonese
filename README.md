@@ -4,6 +4,8 @@ Hear a sentence, tap the matching picture, and the next one plays. When listenin
 
 - **Listening** (ear): tap the picture that matches.
 - **Speaking** (microphone): hear the sentence, tap the field, and repeat it with the microphone on a Cantonese keyboard. **Show the words** reveals the characters and jyutping, and they hide again for the next sentence. It marks each word your phone understood. This shows you were understood, not that every tone was right, because dictation guesses from context.
+- **From the picture** (in speaking): say the sentence from the picture alone, before hearing it. 佢 and the person's own word, such as 個男人, both count. The speaker button and **Show the words** help, but then it doesn't count towards progress. The second miss plays the sentence.
+- **Conversations** (on the progress page, after a pack is finished): say every line of a short conversation, for both people, from a cue. The first miss gives another try, and the second plays the line and shows its words. 我 and 你 can be left out. They are in `TALKS` in `index.html` and, for recording, in `conversations.json`. Until a line is recorded, the device's own Cantonese voice says it.
 - **Progress** (list): every sentence with its listening and speaking status. Tap one to hear it.
 - Open `index.html` in a browser. Your progress is kept on that device, in that browser. On an iPhone, add it to the Home Screen: Safari can clear a site's saved data after about a week without a visit.
 - **Save progress** makes a small backup file and **Load progress** reads one. Loading keeps the better result for each sentence, so it never lowers your progress.

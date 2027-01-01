@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Record any sentence in sentences.json that has no clip yet: python3 record.py
+"""Record any line in sentences.json or conversations.json that has no clip yet: python3 record.py
 
-Uses the older Standard-A voice at slow speed: the newer Chirp voices add a vowel to 唔 and 五. The key comes from GOOGLE_TTS_KEY, .env here,
+Uses the older Standard-A voice at slow speed: the newer Chirp voices add a vowel to 唔 and 五. Conversations use
+Standard-B for the second person. The key comes from GOOGLE_TTS_KEY, .env here,
 or the .env of the language-learning project next door.
 """
 import base64, json, os, sys, urllib.error, urllib.request
@@ -9,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-VOICE, RATE = "yue-HK-Standard-A", 0.75
+VOICE, RATE = "yue-HK-Standard-", 0.75
 
 
 def get_key():
@@ -25,7 +26,7 @@ def get_key():
 
 def record(s, key):
     out = ROOT / "audio" / f"{s['id']}.mp3"
-    body = {"input": {"text": s["text"]}, "voice": {"languageCode": "yue-HK", "name": VOICE},
+    body = {"input": {"text": s["text"]}, "voice": {"languageCode": "yue-HK", "name": VOICE + s.get("voice", "A")},
             "audioConfig": {"audioEncoding": "MP3", "speakingRate": RATE}}
     req = urllib.request.Request("https://texttospeech.googleapis.com/v1/text:synthesize", json.dumps(body).encode(),
                                  {"Content-Type": "application/json", "x-goog-api-key": key})
@@ -39,7 +40,8 @@ def record(s, key):
 
 def main():
     (ROOT / "audio").mkdir(exist_ok=True)
-    todo = [s for s in json.loads((ROOT / "sentences.json").read_text()) if not (ROOT / "audio" / f"{s['id']}.mp3").exists()]
+    lines = [s for name in ("sentences.json", "conversations.json") for s in json.loads((ROOT / name).read_text(encoding="utf-8"))]
+    todo = [s for s in lines if not (ROOT / "audio" / f"{s['id']}.mp3").exists()]
     if todo:
         key = get_key()
         with ThreadPoolExecutor(4) as pool:

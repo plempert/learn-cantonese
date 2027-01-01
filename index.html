@@ -31,11 +31,20 @@ header{width:100%;min-height:60px;max-width:900px;display:flex;align-items:cente
 #start{position:fixed;inset:0;border:0;background:#fff;display:grid;place-content:center;justify-items:center;gap:20px}
 #start span{width:120px;height:120px;border-radius:50%;background:#2f7fd6;color:#fff;display:grid;place-items:center}#start span svg{width:56px;margin-left:8px}
 #speak{width:100%;max-width:460px;display:grid;gap:12px;justify-items:center}
+#how{display:flex;gap:4px;padding:4px;border-radius:24px;background:#f1f3f5}#how button{min-height:40px;padding:0 16px;border:0;border-radius:20px;background:none;color:#3c4043;font-size:16px}#how button[aria-pressed=true]{background:#2f7fd6;color:#fff;font-weight:600}
 #scene{width:100%;height:min(210px,34dvh);padding:6px;border-radius:16px;background:#e4effa}#scene svg{display:block;width:100%;height:100%}
-#parts{display:flex;gap:10px}#parts span{position:relative;width:62px;height:62px;padding:8px;border:4px solid #c8ccd1;border-radius:14px}
-#parts svg{display:block;width:100%;height:100%}#parts .ok{border-color:#2f8f46}#parts .no{border-color:#d21f3c}
-#parts .ok:after,#parts .no:after{position:absolute;top:-12px;right:-12px;width:24px;height:24px;border-radius:50%;color:#fff;font:700 14px/24px system-ui;text-align:center}
-#parts .ok:after{content:"✓";background:#2f8f46}#parts .no:after{content:"✕";background:#d21f3c}
+.parts{display:flex;gap:10px}.parts span{position:relative;width:62px;height:62px;padding:8px;border:4px solid #c8ccd1;border-radius:14px}
+.parts svg{display:block;width:100%;height:100%}.parts .ok{border-color:#2f8f46}.parts .no{border-color:#d21f3c}
+.parts .ok:after,.parts .no:after{position:absolute;top:-12px;right:-12px;width:24px;height:24px;border-radius:50%;color:#fff;font:700 14px/24px system-ui;text-align:center}
+.parts .ok:after{content:"✓";background:#2f8f46}.parts .no:after{content:"✕";background:#d21f3c}
+#talk{flex:1;min-height:0;width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}#talk>*{flex-shrink:0}
+#people{display:flex;gap:8px}#people span{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px;border:3px solid transparent;border-radius:14px;background:#f1f3f5;color:#3c4043;font-size:16px}#people svg{width:28px;height:46px}#people .on{border-color:#2f7fd6;background:#e4effa;font-weight:600}
+#log{flex:1 1 0;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px}#log p,#cue,#talk-heard{margin:0;font-size:15px;color:#3c4043}#log p{text-align:center}
+.line{max-width:88%;padding:8px 12px;border-radius:14px;background:#f1f3f5;align-self:flex-start;font-size:15px}.line.b{background:#e4effa;align-self:flex-end}.line .words,#cue .words{justify-content:flex-start;gap:2px 5px}.line .words ruby,#cue .words ruby{font-size:20px}.line rt,#cue rt{font-size:12px}
+#turn{display:grid;gap:10px;justify-items:center}#cue{width:100%;padding:12px 14px;border:2px solid #b9d6f2;border-radius:14px;font-size:17px;color:#17171c}#cue b{display:block;font-size:15px;color:#1d5fae}.parts{flex-wrap:wrap;justify-content:center}.parts:empty,#talk-heard:empty{display:none}
+#cue-parts span{width:48px;height:48px;padding:5px;border-width:3px}#cue-parts [aria-label$="?"]:before{content:"?";position:absolute;right:3px;bottom:-2px;font:700 18px system-ui;color:#1d5fae}
+#turn .go,#list .talk{min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#2f7fd6;color:#fff;font-weight:600}#turn .go.alt{background:#e4effa;color:#1d5fae}#ends{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#list .talk{display:block;margin-bottom:10px}#list .talk .done{display:inline;color:#fff}
 #row{display:flex;gap:8px;width:100%}
 #field{flex:1;min-width:0;height:56px;padding:0 16px;border:3px solid #2f7fd6;border-radius:28px;background:#fff;color:transparent;caret-color:#2f7fd6;font:18px system-ui;text-align:center}
 #field::placeholder{color:#54595d;opacity:1}#field:focus{outline:4px solid #b9d6f2}
@@ -58,7 +67,7 @@ footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-r
 /* Room under the pictures for the answer. */
 @media(orientation:landscape) and (min-height:501px){#cards{margin-bottom:110px}}
 /* Short screens have no room underneath, so the answer goes beside the pictures. */
-@media(orientation:landscape) and (max-height:500px){#cards{max-width:calc((100dvh - 170px)*1.2);margin-right:auto}#answer{left:calc((100dvh - 170px)*1.2 + 28px);top:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:none;overflow-y:auto}#answer:not(:empty)~footer{visibility:hidden}}
+@media(orientation:landscape) and (max-height:500px){#cards{max-width:calc((100dvh - 170px)*1.2);margin-right:auto}#answer{left:calc((100dvh - 170px)*1.2 + 28px);top:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:none;overflow-y:auto}#cards[hidden]~#answer{left:0;top:auto}#answer:not(:empty)~footer{visibility:hidden}}
 @media(orientation:portrait){#cards{flex:none;margin:auto 0;grid-auto-rows:auto}.card{aspect-ratio:6/5}}
 @media(orientation:portrait) and (max-height:620px){#cards{margin-top:0}}
 </style>
@@ -106,11 +115,17 @@ footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-r
 <main id="cards"></main>
 <div id="answer" aria-live="polite"></div>
 <section id="speak" hidden>
+<div id="how" role="group" aria-label="How to practice"><button id="repeat">Repeat it</button><button id="recall">From the picture</button></div>
 <div id="scene"></div>
-<div id="parts" aria-live="polite"></div>
+<div id="parts" class="parts" aria-live="polite"></div>
 <details id="words"><summary>Show the words</summary><div class="words" lang="yue-Hant-HK"></div></details>
 <div id="row"><input id="field" lang="yue-Hant-HK" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Tap here, then 🎤 and speak" aria-label="Say the sentence with your keyboard's microphone"><button id="skip" aria-label="Skip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 <details id="heard" hidden><summary>What your phone heard</summary><span lang="yue-Hant-HK"></span></details>
+</section>
+<section id="talk" hidden>
+<div id="people"><span><svg viewBox="0 0 115 187" aria-hidden="true"><use href="#woman" width="115" height="187"/></svg>Woman</span><span><svg viewBox="0 0 115 187" aria-hidden="true"><use href="#man" width="115" height="187"/></svg>Man</span></div>
+<div id="log"></div>
+<div id="turn"><div id="cue" aria-live="polite"></div><div id="cue-parts" class="parts"></div><p id="talk-heard"></p></div>
 </section>
 <section id="list" aria-label="Progress" hidden></section>
 <footer><button id="save">Save progress</button><button id="load">Load progress</button></footer>
@@ -225,17 +240,44 @@ const PICTURES = {
  "woman-like-read": "<use href=\"#woman\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M76 68L98 116\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(179 58) scale(0.96)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#d21f3c\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#book\" x=\"154.3\" y=\"37.1\" width=\"49.4\" height=\"35.9\"/>",
  "man-notlike-run": "<use href=\"#man\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M76 68L98 116\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(179 58) scale(0.96)\"><path d=\"M0 54C-88 -2 -50 -66 0 -30C50 -66 88 -2 0 54Z\" fill=\"#fff\" stroke=\"#6b7785\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><use href=\"#w-run\" x=\"141.6\" y=\"35.7\" width=\"74.9\" height=\"38.9\"/><path d=\"M143 94L215 22\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M143 94L215 22\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
 };
+// Conversations, each opened by finishing its pack. The learner says every line. who: 0 is the woman, 1 the man.
+// The lines are also in conversations.json, for recording. "like?" is the question form, 鍾唔鍾意.
+const TALKS = [
+ {id: "likes", pack: "wants", name: "Dogs or cats", tip: "To ask a yes or no question, say the start of the verb, then 唔, then the whole verb: 鍾唔鍾意, “like or not like?”", lines: [
+  {"who": 0, "cue": "Ask if he likes dogs", "words": ["you", "like?", "dog"], "text": "你鍾唔鍾意狗？", "jyutping": "nei5 zung1 m4 zung1 ji3 gau2", "meaning": "Do you like dogs?"},
+  {"who": 1, "cue": "Say you don't like dogs, you like cats", "words": ["I", "not", "like", "dog", "I", "like", "cat"], "text": "我唔鍾意狗。我鍾意貓。", "jyutping": "ngo5 m4 zung1 ji3 gau2 ngo5 zung1 ji3 maau1", "meaning": "I don't like dogs. I like cats."},
+  {"who": 0, "cue": "Say you like dogs", "words": ["I", "like", "dog"], "text": "我鍾意狗。", "jyutping": "ngo5 zung1 ji3 gau2", "meaning": "I like dogs."},
+  {"who": 1, "cue": "Ask if she likes cats", "words": ["you", "like?", "cat"], "text": "你鍾唔鍾意貓？", "jyutping": "nei5 zung1 m4 zung1 ji3 maau1", "meaning": "Do you like cats?"},
+  {"who": 0, "cue": "Say you don't like cats", "words": ["I", "not", "like", "cat"], "text": "我唔鍾意貓。", "jyutping": "ngo5 m4 zung1 ji3 maau1", "meaning": "I don't like cats."}
+ ]},
+ {id: "thirsty", pack: "wants", name: "Are you thirsty?", tip: "The same kind of question works with 想: 想唔想, “want to or not?”", lines: [
+  {"who": 0, "cue": "Ask if he wants to drink water", "words": ["you", "want?", "drinks", "water"], "text": "你想唔想飲水？", "jyutping": "nei5 soeng2 m4 soeng2 jam2 seoi2", "meaning": "Do you want to drink water?"},
+  {"who": 1, "cue": "Say you don't want to drink water, you want to drink milk", "words": ["I", "not", "want", "drinks", "water", "I", "want", "drinks", "milk"], "text": "我唔想飲水。我想飲牛奶。", "jyutping": "ngo5 m4 soeng2 jam2 seoi2 ngo5 soeng2 jam2 ngau4 naai5", "meaning": "I don't want to drink water. I want to drink milk."},
+  {"who": 0, "cue": "Say you don't have any milk", "words": ["I", "lack", "milk"], "text": "我冇牛奶。", "jyutping": "ngo5 mou5 ngau4 naai5", "meaning": "I don't have any milk."},
+  {"who": 1, "cue": "Say you want to drink water", "words": ["I", "want", "drinks", "water"], "text": "我想飲水。", "jyutping": "ngo5 soeng2 jam2 seoi2", "meaning": "I want to drink water."},
+  {"who": 0, "cue": "Ask if he wants to eat an apple", "words": ["you", "want?", "eats", "apple"], "text": "你想唔想食蘋果？", "jyutping": "nei5 soeng2 m4 soeng2 sik6 ping4 gwo2", "meaning": "Do you want to eat an apple?"},
+  {"who": 1, "cue": "Say you want to eat an apple", "words": ["I", "want", "eats", "apple"], "text": "我想食蘋果。", "jyutping": "ngo5 soeng2 sik6 ping4 gwo2", "meaning": "I want to eat an apple."}
+ ]},
+ {id: "pets", pack: "wants", name: "Do you have a pet?", tip: "有 is different. Its opposite is 冇, so the question is 有冇, “have or not have?”", lines: [
+  {"who": 0, "cue": "Ask if he has a dog", "words": ["you", "have?", "dog"], "text": "你有冇狗？", "jyutping": "nei5 jau5 mou5 gau2", "meaning": "Do you have a dog?"},
+  {"who": 1, "cue": "Say you don't have a dog, you have a cat", "words": ["I", "lack", "dog", "I", "have", "cat"], "text": "我冇狗。我有隻貓。", "jyutping": "ngo5 mou5 gau2 ngo5 jau5 zek3 maau1", "meaning": "I don't have a dog. I have a cat."},
+  {"who": 0, "cue": "Ask if he likes dogs", "words": ["you", "like?", "dog"], "text": "你鍾唔鍾意狗？", "jyutping": "nei5 zung1 m4 zung1 ji3 gau2", "meaning": "Do you like dogs?"},
+  {"who": 1, "cue": "Say you like dogs, then ask if she has a dog", "words": ["I", "like", "dog", "you", "have?", "dog"], "text": "我鍾意狗。你有冇狗？", "jyutping": "ngo5 zung1 ji3 gau2 nei5 jau5 mou5 gau2", "meaning": "I like dogs. Do you have a dog?"},
+  {"who": 0, "cue": "Say you have a dog", "words": ["I", "have", "dog"], "text": "我有隻狗。", "jyutping": "ngo5 jau5 zek3 gau2", "meaning": "I have a dog."}
+ ]}
+];
 // Speaking: the sounds each word needs, and the characters dictation may write for each sound.
 // The classifiers 隻 and 個 are not checked. Same sound and tone only, so 買 would never pass for 賣.
 const SAY = { cat: "maau1", dog: "gau2", girl: "neoi5 zai2", eat: "sik6 gan2", drink: "jam2 gan2", sleep: "fan3 gan2 gaau3", fish: "jyu2", apple: "ping4 gwo2", water: "seoi2",
   boy: "naam4 zai2", man: "naam4 jan2", woman: "neoi5 jan2", read: "tai2 gan2 syu1", run: "paau2 gan2 bou6", milk: "ngau4 naai5", bread: "min6 baau1", banana: "hoeng1 ziu1",
-  I: "ngo5", you: "nei5", he: "keoi5", want: "soeng2", like: "zung1 ji3", not: "m4", have: "jau5", lack: "mou5", eats: "sik6", drinks: "jam2", sleeps: "fan3 gaau3", reads: "tai2 syu1", runs: "paau2 bou6" };
+  I: "ngo5", you: "nei5", he: "keoi5", want: "soeng2", like: "zung1 ji3", not: "m4", have: "jau5", lack: "mou5", eats: "sik6", drinks: "jam2", sleeps: "fan3 gaau3", reads: "tai2 syu1", runs: "paau2 bou6",
+  "like?": "zung1 m4 zung1 ji3", "want?": "soeng2 m4 soeng2", "have?": "jau5 mou5" };
 const SOUNDS = { maau1: "貓猫", gau2: "狗九久玖韭苟9", neoi5: "女", zai2: "仔", sik6: "食蝕蚀", gan2: "緊紧僅仅謹谨", jam2: "飲饮", fan3: "瞓訓训", gaau3: "覺觉教較较", jyu2: "魚鱼", ping4: "蘋苹平瓶評评屏萍", gwo2: "果裹", seoi2: "水",
   naam4: "男南楠喃", jan2: "人忍隱隐", tai2: "睇體体", syu1: "書书輸输舒", paau2: "跑", bou6: "步部暴簿埠", ngau4: "牛", naai5: "奶乃", min6: "麵麪面", baau1: "包胞", hoeng1: "香鄉乡", ziu1: "蕉招椒焦朝",
   ngo5: "我", nei5: "你妳您李理里鯉", keoi5: "佢拒距", soeng2: "想賞赏", zung1: "鍾鐘钟中終终忠盅", ji3: "意", m4: "唔", jau5: "有友", mou5: "冇武舞母無无" };
 const ICONS = { cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-drink", sleep: "w-sleep", fish: "fish", apple: "apple", water: "w-water",
   boy: "boy", man: "man", woman: "woman", read: "book", run: "w-run", milk: "milk", bread: "bread", banana: "banana",
-  I: "w-i", you: "w-you", he: "w-he", want: "w-want", like: "w-like", not: "w-not", have: "w-have", lack: "w-lack", eats: "w-eat", drinks: "w-drink", sleeps: "w-sleep", reads: "book", runs: "w-run" };
+  I: "w-i", you: "w-you", he: "w-he", want: "w-want", like: "w-like", not: "w-not", have: "w-have", lack: "w-lack", eats: "w-eat", drinks: "w-drink", sleeps: "w-sleep", reads: "book", runs: "w-run", "like?": "w-like", "want?": "w-want", "have?": "w-have" };
 const SAID = 2, PAUSE = 2000;
 const REVIEW = 0.25; // share of questions that come from other packs, while any there need practice
 const GAPS = [1, 3, 7, 14, 30, 60, 120]; // days a learned sentence is likely to be remembered, longer after each review
@@ -245,12 +287,14 @@ const $ = id => document.getElementById(id), byId = Object.fromEntries(S.map(s =
 
 // streak: right answers in a row for each sentence. open: how many sentences are in play.
 // said: how many times each sentence has been understood in speaking mode.
+// recall: whether speaking starts from the picture alone. recalled: how many times each was said that way without help.
+// talked: how many times each conversation was finished without skipping a line.
 // unsaved: right answers since the last backup.
 // retry: missed sentences waiting to come back. mode: listen or speak.
 // review: for each learned sentence, its step in GAPS and the day it is due. No day while it is being learned again.
 // round: a finished pack being practiced again, and which of its sentences are left. practiced: the day each pack was last played.
 // opened: how many sentences of each pack are in play. done: finished packs. pack: the one being practiced.
-let state = { streak: {}, said: {}, retry: [], mode: "listen", unsaved: 0 };
+let state = { streak: {}, said: {}, recalled: {}, talked: {}, recall: false, retry: [], mode: "listen", unsaved: 0 };
 try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const inPack = id => S.filter(s => s.pack === id);
 const isOpen = s => inPack(s.pack).indexOf(s) < state.opened[s.pack];
@@ -299,7 +343,8 @@ const voice = new Audio();
 const clip = id => `audio/${id}.mp3?v=2`; // raise v when clips are recorded again, so phones drop their old copies
 navigator.storage?.persist?.().catch(() => {}); // ask the browser not to clear saved progress
 let current, last, answered = false, timer, mode = "listen", tries = 0;
-const said = s => state.said[s.id] || 0;
+const said = s => state.said[s.id] || 0, recalled = s => state.recalled[s.id] || 0;
+let helped = false; // whether the sentence was heard or its words shown before it was said from the picture
 
 function say(then) {
   voice.onended = then || null;
@@ -360,9 +405,9 @@ const TIPS = [
   [() => true, "The order is the same as in English: who, then the verb, then the object."],
 ];
 const tipsSeen = {};
-function explain(s) {
+function explain(s, also = "") {
   const tips = TIPS.filter(([fits]) => fits(s)), n = tipsSeen[s.id] = (tipsSeen[s.id] ?? -1) + 1;
-  return `<div id="chunks">${chunks(s).map(c => `<div class="chunk ${c.role}"><span class="words" lang="yue-Hant-HK">${rubies(c.chars, c.sounds)}</span><b>${c.means}</b><small>${c.role === "not" ? "" : c.role}</small></div>`).join("")}</div><p id="tip">${tips[n % tips.length][1]}</p><button>Tap to continue</button>`;
+  return `<div id="chunks">${chunks(s).map(c => `<div class="chunk ${c.role}"><span class="words" lang="yue-Hant-HK">${rubies(c.chars, c.sounds)}</span><b>${c.means}</b><small>${c.role === "not" ? "" : c.role}</small></div>`).join("")}</div><p id="tip">${also}${tips[n % tips.length][1]}</p><button>Tap to continue</button>`;
 }
 const later = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
 
@@ -412,7 +457,7 @@ function finishPacks() {
   for (const p of finished) state.done[p.id] = true;
   const was = state.pack;
   if (state.done[was]) { state.pack = nextPack().id; stop = true; }
-  news = `${finished.map(p => p.name).join(" and ")}: finished ✓${state.pack !== was ? ` Next: ${packName()}` : ""}`;
+  news = `${finished.map(p => p.name).join(" and ")}: finished ✓${state.pack !== was ? ` Next: ${packName()}` : ""}${state.done[was] && TALKS.some(t => t.pack === was) ? " You can now try its conversations." : ""}`;
 }
 
 // A practice round ends, and practice stops, once every sentence in the pack has been right.
@@ -441,6 +486,7 @@ function refresh() {
   const round = state.round, playing = round?.pack || (state.done[state.pack] ? "all" : state.pack);
   $("start-pack").textContent = playing === "all" ? "All sentences" : PACKS.find(p => p.id === playing).name;
   $("pack").textContent = $("start-pack").textContent + (round && mode === "listen" ? `\n${round.left.length} left` : "");
+  if (mode === "talk") $("pack").textContent = talk.name;
   if (mode !== "list") return;
   const status = (name, n, goal, done, unit) => n >= goal ? `<span class="done">${name}: ${done} ✓</span>` : `<span>${name}: ${n} of ${goal}${unit}</span>`;
   const ago = p => {
@@ -448,19 +494,24 @@ function refresh() {
     if (!state.done[p.id] || !(days >= 0)) return "";
     return `<p>Last practiced ${days === 0 ? "today" : days === 1 ? "yesterday" : days < 14 ? `${days} days ago` : days < 60 ? `${Math.round(days / 7)} weeks ago` : `${Math.round(days / 30)} months ago`}</p>`;
   };
+  const talksFor = p => {
+    const talks = TALKS.filter(t => t.pack === p.id);
+    return !talks.length ? "" : `<section><h2>Conversations</h2><p>${state.done[p.id] ? `Say both sides, using words from “${p.name}”.` : `Finish “${p.name}” to open these.`}</p>${state.done[p.id] ? talks.map(t => `<button class="talk" data-talk="${t.id}">${t.name}${state.talked[t.id] ? ' <span class="done">✓</span>' : ""}</button>`).join("") : ""}</section>`;
+  };
   const row = s => `<button class="row" data-id="${s.id}"${isOpen(s) ? "" : " disabled"}><svg viewBox="0 0 240 200" aria-hidden="true">${PICTURES[s.id]}</svg><div>${isOpen(s)
-    ? status("Listening", streak(s), LEARNED, "learned", " in a row") + status("Speaking", said(s), SAID, "said", "")
+    ? status("Listening", streak(s), LEARNED, "learned", " in a row") + status("Speaking", said(s), SAID, "said", "") + status("From the picture", recalled(s), SAID, "said", "")
     : "<span>Comes later</span>"}</div></button>`;
   $("list").innerHTML = (PACKS.every(p => state.done[p.id]) ? `<section><h2>All sentences</h2><button class="go" data-pack="all">${playing === "all" ? "Continue" : "Practice everything"}</button></section>` : "") + PACKS.map(p => {
     const now = p.id === playing;
     return `<section><h2>${p.name}${state.done[p.id] ? ' <span class="done">finished ✓</span>' : ""}</h2><p>${summary(inPack(p.id))}</p>${ago(p)}${!available(p)
       ? `<p>Finish “${before(p).name}” to unlock this pack.</p>`
-      : `<button class="go" data-pack="${p.id}">${now && state.opened[p.id] ? "Continue" : state.done[p.id] ? "Practice again" : "Learn this pack"}</button>`}<details${now ? " open" : ""}><summary>Sentences</summary>${inPack(p.id).map(row).join("")}</details></section>`;
+      : `<button class="go" data-pack="${p.id}">${now && state.opened[p.id] ? "Continue" : state.done[p.id] ? "Practice again" : "Learn this pack"}</button>`}<details${now ? " open" : ""}><summary>Sentences</summary>${inPack(p.id).map(row).join("")}</details></section>` + talksFor(p);
   }).join("");
 }
 $("list").onclick = e => {
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.dataset.talk) return startTalk(b.dataset.talk);
   const id = b.dataset.pack;
   if (id) {
     if (state.done[id]) { if (state.round?.pack !== id) startRound(id); }
@@ -509,12 +560,13 @@ function answer(b) {
 
 // After an answer, a tap anywhere but the top bar goes on. waiting: when the answer was given, or 0.
 let waiting = 0;
-const canGoOn = () => mode === "listen" && waiting && Date.now() - waiting > 350; // so a double tap can't skip the answer
+const canGoOn = () => mode !== "list" && waiting && Date.now() - waiting > 350; // so a double tap can't skip the answer
 document.addEventListener("click", e => { if (canGoOn() && !e.target.closest("header, footer")) goOn(); });
 
 // The next sentence, or the progress page if practice stops here.
 function goOn() {
   waiting = 0;
+  if (mode === "speak") return speakNext();
   if (news) note(news);
   stop ? setMode("list") : next();
 }
@@ -524,79 +576,196 @@ function match(text, words) {
   let from = 0;
   return words.map((w, n) => {
     // "Not" in front of a word only counts when the sentence has it there.
+    // And 鍾唔鍾意 or 有冇 is a question, so it never counts as "don't like", "have" or "don't have".
+    const asked = i => w === "not" && i > 0 && text[i - 1] === text[i + 1] || w === "have" && SOUNDS.mou5.includes(text[i + 1]) || w === "lack" && text[i - 1] === "有";
     const flipped = i => text[i - 1] === "唔" && w !== "not" && words[n - 1] !== "not";
     const need = SAY[w].split(" ");
     for (let i = from; i <= text.length - need.length; i++)
-      if (need.every((n, k) => SOUNDS[n].includes(text[i + k])) && !flipped(i)) { from = i + need.length; return true; }
+      if (need.every((n, k) => SOUNDS[n].includes(text[i + k])) && !flipped(i) && !asked(i)) { from = i + need.length; return true; }
     return false;
   });
+}
+// A person in a picture can be called 佢 or by what they are, so from the picture either one is right.
+function versions(s) {
+  const [who, ...rest] = s.words;
+  const other = who === "he" ? (PICTURES[s.id].includes('"#woman"') ? "woman" : "man") : ["man", "woman", "boy", "girl"].includes(who) ? "he" : null;
+  return other ? [s.words, [other, ...rest]] : [s.words];
+}
+const NAMES = { man: "個男人", woman: "個女人", boy: "個男仔", girl: "個女仔", he: "佢" };
+// Which words of the current sentence were said, going by the version that fits best.
+function check() {
+  const tries = (state.recall ? versions(current) : [current.words]).map(words => match(heard(), words));
+  return tries.sort((a, b) => b.filter(Boolean).length - a.filter(Boolean).length)[0];
 }
 const heard = () => [...$("field").value.replace(/[\s\p{P}]/gu, "")];
 
 function marks(ok, final) {
-  [...$("parts").children].forEach((p, i) => { p.className = ok[i] ? "ok" : final ? "no" : ""; });
+  [...$(mode === "talk" ? "cue-parts" : "parts").children].forEach((p, i) => { p.className = ok[i] ? "ok" : final ? "no" : ""; });
 }
 
 function speakNext() {
   clearTimeout(timer);
   const all = opened().filter(s => s.id !== last), pack = all.filter(s => s.pack === state.pack);
+  const times = state.recall ? recalled : said;
   // Sentences not said yet, here and in the other packs. Ones already said only fill the gaps.
-  const unsaid = all.filter(s => said(s) < SAID), mine = unsaid.filter(s => s.pack === state.pack), others = unsaid.filter(s => s.pack !== state.pack);
+  const unsaid = all.filter(s => times(s) < SAID), mine = unsaid.filter(s => s.pack === state.pack), others = unsaid.filter(s => s.pack !== state.pack);
   const some = state.round ? all.filter(s => s.pack === state.round.pack) : state.done[state.pack] ? all
     : others.length && (!mine.length || Math.random() < REVIEW) ? others : mine.length ? mine : pack;
-  const pool = some.length ? some : all, least = Math.min(...pool.map(said));
-  const from = pool.filter(s => said(s) === least);
+  const pool = some.length ? some : all, least = Math.min(...pool.map(times));
+  const from = pool.filter(s => times(s) === least);
   current = from[Math.floor(Math.random() * from.length)];
-  last = current.id; answered = false; tries = 0;
+  last = current.id; answered = false; tries = 0; helped = false; waiting = 0;
+  $("answer").innerHTML = ""; $("repeat").setAttribute("aria-pressed", !state.recall); $("recall").setAttribute("aria-pressed", state.recall);
   $("field").value = ""; $("heard").hidden = true; $("heard").open = false;
   $("words").open = false; // hidden again for every sentence
   $("words").lastElementChild.innerHTML = rubies(...split(current));
   $("scene").innerHTML = `<svg viewBox="0 0 240 200" aria-hidden="true">${PICTURES[current.id]}</svg>`;
   $("parts").innerHTML = current.words.map(w => `<span role="img" aria-label="${w}"><svg><use href="#${ICONS[w]}"/></svg></span>`).join("");
-  say();
+  if (!state.recall) return say();
+  // No sound yet. Starting and stopping the player during the tap lets an iPhone play the sentence later.
+  voice.onended = null; voice.src = clip(current.id); voice.play().catch(() => {}); voice.pause();
 }
 
 function judge() {
   clearTimeout(timer);
   if (answered || !heard().length) return;
-  const ok = match(heard(), current.words), pass = ok.every(Boolean);
+  if (mode === "talk") return judgeLine();
+  const ok = check(), pass = ok.every(Boolean);
   answered = true;
   marks(ok, true);
   $("heard").lastElementChild.textContent = $("field").value;
   $("heard").hidden = pass;
   $("field").value = "";
   $("field").blur(); // stops dictation, so it can't hear the voice
-  if (pass) {
+  if (pass && state.recall) {
+    if (!helped) { state.recalled[current.id] = recalled(current) + 1; state.unsaved++; }
+    save(); refresh();
+    const names = versions(current).map(words => NAMES[words[0]]);
+    $("answer").innerHTML = explain(current, names.length > 1 ? `Both ${names.join(" and ")} are right here.<br>` : "");
+    waiting = Date.now(); later(say, 400);
+  } else if (pass) {
     state.said[current.id] = said(current) + 1; state.unsaved++;
     save(); refresh(); later(speakNext, 1300);
-  } else { tries++; later(() => say(), 900); }
+  } else {
+    tries++;
+    // From the picture, the first miss only marks the words, to leave another try before hearing it.
+    if (!state.recall || tries > 1) later(() => { helped = true; say(); }, 900);
+  }
 }
 
 $("field").oninput = () => {
   if (answered) return;
-  const ok = match(heard(), current.words);
+  const ok = mode === "talk" ? checkLine() : check();
   marks(ok);
   later(judge, ok.every(Boolean) ? 300 : PAUSE);
 };
 $("field").onfocus = () => {
-  clearTimeout(timer); voice.pause();
-  if (answered && tries && !$("heard").hidden) { answered = false; marks([]); }
+  clearTimeout(timer); hush();
+  if (mode === "talk") answered = false;
+  else if (answered && tries && !$("heard").hidden) { answered = false; marks([]); }
   $("field").value = "";
 };
 $("field").onblur = () => { if (!answered) judge(); };
 $("field").onkeydown = e => { if (e.key === "Enter") judge(); };
-$("skip").onclick = speakNext;
+$("skip").onclick = () => mode === "talk" ? finishLine(true) : speakNext();
+for (const id of ["repeat", "recall"]) $(id).onclick = () => { state.recall = id === "recall"; save(); speakNext(); };
 $("words").firstElementChild.onmousedown = e => e.preventDefault(); // keeps the keyboard open
-$("words").ontoggle = () => { $("words").firstElementChild.textContent = $("words").open ? "Hide the words" : "Show the words"; };
+$("words").ontoggle = () => { if ($("words").open && !answered) helped = true; $("words").firstElementChild.textContent = $("words").open ? "Hide the words" : "Show the words"; };
+
+// Conversations. The learner says both sides from a cue. A first miss gives another try, a second plays the line and shows its words.
+let noVoice = false; // whether the learner was told that a line can't be heard
+let talk = null; // the conversation being spoken, the line it is at, and how many were skipped
+const theLine = () => talk.lines[talk.at];
+const written = l => {
+  const sounds = l.jyutping.split(" ");
+  return `<div class="words" lang="yue-Hant-HK">${[...l.text].map(c => /\p{P}/u.test(c) ? `<ruby>${c}<rt>&nbsp;</rt></ruby>` : `<ruby>${c}<rt>${sounds.shift()}</rt></ruby>`).join("")}</div>${l.meaning}`;
+};
+
+// Until a line is recorded, the device's own Cantonese voice says it, if it has one.
+function sayLine(n) {
+  const l = talk.lines[n];
+  hush();
+  voice.src = clip(`talk-${talk.id}-${n + 1}`);
+  voice.play().catch(e => {
+    if (e.name === "AbortError" || mode !== "talk") return;
+    const own = window.speechSynthesis?.getVoices().find(v => /^(yue|zh[-_]HK)/i.test(v.lang));
+    if (!own) { if (!noVoice) note("These lines aren't recorded yet, and this device has no Cantonese voice."); noVoice = true; return; }
+    const u = new SpeechSynthesisUtterance(l.text);
+    u.voice = own; u.lang = own.lang; u.rate = 0.75; u.pitch = l.who ? 0.8 : 1.1;
+    speechSynthesis.speak(u);
+  });
+}
+function hush() { voice.onended = null; voice.pause(); window.speechSynthesis?.cancel(); }
+
+// 我 and 你 can be left out, as people often do, but not swapped.
+function checkLine() {
+  const text = heard(), words = theLine().words, spots = words.flatMap((w, i) => w === "I" || w === "you" ? [i] : []);
+  const spoken = text.filter(c => "我你妳您佢".includes(c)).length, score = ok => ok.filter(Boolean).length;
+  let best = match(text, words);
+  for (let drop = 1; drop < 2 ** spots.length; drop++) {
+    const left = words.map((w, i) => i).filter(i => !(drop >> spots.indexOf(i) & 1) || !spots.includes(i));
+    const got = match(text, left.map(i => words[i])), fair = spoken === left.filter(i => spots.includes(i)).length;
+    const ok = words.map((w, i) => left.includes(i) ? got[left.indexOf(i)] : fair);
+    if (score(ok) > score(best)) best = ok;
+  }
+  return best;
+}
+
+function startTalk(id) {
+  talk = { ...TALKS.find(t => t.id === id), at: 0, skipped: 0 };
+  tries = 0; answered = false;
+  $("log").innerHTML = `<p>${talk.tip}</p>`;
+  $("turn").append($("row")); // the same field as in speaking mode
+  mode === "talk" ? refresh() : setMode("talk");
+  showTurn();
+}
+
+function showTurn() {
+  const l = theLine(), over = !l;
+  [...$("people").children].forEach((p, i) => p.classList.toggle("on", l?.who === i));
+  $("row").hidden = over; $("field").value = "";
+  $("cue-parts").innerHTML = tries !== 1 ? "" : l.words.map(w => `<span role="img" aria-label="${w}"><svg><use href="#${ICONS[w]}"/></svg></span>`).join("");
+  if (!tries) $("talk-heard").textContent = "";
+  if (over) {
+    const all = TALKS.filter(t => t.pack === talk.pack), after = all[all.findIndex(t => t.id === talk.id) + 1];
+    $("cue").innerHTML = `<b>${talk.skipped ? "That's the end" : "Conversation finished ✓"}</b>${talk.skipped ? `You skipped ${talk.skipped} ${talk.skipped === 1 ? "line" : "lines"}. Try it again to finish it.` : "You said both sides."}<div id="ends" style="margin-top:10px">${after ? `<button class="go" data-talk="${after.id}">Next: ${after.name}</button>` : ""}<button class="go alt" data-talk="${talk.id}">Say it again</button></div>`;
+  } else $("cue").innerHTML = `<b>You are the ${l.who ? "man" : "woman"}</b>${tries === 1 ? "Not quite. Try again: " : ""}${l.cue}${tries > 1 ? `<div style="margin-top:6px">${written(l)}</div>` : ""}`;
+  $("log").scrollTop = $("log").scrollHeight; $("talk").scrollTop = $("talk").scrollHeight; // on a short screen, the field comes first
+}
+$("cue").onclick = e => { const b = e.target.closest("[data-talk]"); if (b) startTalk(b.dataset.talk); };
+
+// Said right, or skipped: the line joins the conversation and plays, and the other person's cue comes up.
+function finishLine(skip) {
+  clearTimeout(timer);
+  const l = theLine();
+  if (!l) return;
+  $("log").insertAdjacentHTML("beforeend", `<div class="line ${l.who ? "b" : ""}">${written(l)}</div>`);
+  if (skip) talk.skipped++; else state.unsaved++;
+  talk.at++; tries = 0;
+  if (!theLine() && !talk.skipped) state.talked[talk.id] = (state.talked[talk.id] || 0) + 1;
+  save(); refresh(); showTurn(); sayLine(talk.at - 1);
+}
+
+function judgeLine() {
+  const ok = checkLine(), text = $("field").value;
+  answered = true;
+  $("field").value = ""; $("field").blur();
+  if (ok.every(Boolean)) return finishLine();
+  tries++;
+  showTurn(); marks(ok, true);
+  $("talk-heard").textContent = `Your phone heard: ${text}`;
+  if (tries > 1) later(() => sayLine(talk.at), 600);
+}
 
 function setMode(m) {
   if (m === mode) return;
-  clearTimeout(timer); voice.onended = null; voice.pause(); mode = m; waiting = 0;
+  clearTimeout(timer); hush(); mode = m; waiting = 0;
   $("list").hidden = m !== "list"; $("again").hidden = m === "list"; $("pack").hidden = m === "list"; $("list-mode").setAttribute("aria-pressed", m === "list");
-  $("cards").hidden = $("answer").hidden = m !== "listen"; $("speak").hidden = m !== "speak";
+  $("cards").hidden = m !== "listen"; $("answer").hidden = m === "list"; $("answer").innerHTML = ""; $("speak").hidden = m !== "speak"; $("talk").hidden = m !== "talk";
   $("listen-mode").setAttribute("aria-pressed", m === "listen"); $("speak-mode").setAttribute("aria-pressed", m === "speak");
   refresh();
-  if (m === "list") return;
+  if (m === "list" || m === "talk") return;
+  $("heard").before($("row")); $("row").hidden = false;
   state.mode = m; save();
   m === "speak" ? speakNext() : next();
 }
@@ -609,8 +778,8 @@ function note(text) {
 const summary = (list = S) => `${list.filter(s => streak(s) >= LEARNED).length} of ${list.length} learned, ${list.filter(s => said(s) >= SAID).length} of ${list.length} said`;
 
 $("save").onclick = async () => {
-  const { opened, done, learned, review, practiced, streak: heardRight, said: spoken } = state;
-  const text = JSON.stringify({ app: KEY, saved: new Date().toISOString(), opened, done, learned, review, practiced, streak: heardRight, said: spoken });
+  const { opened, done, learned, review, practiced, streak: heardRight, said: spoken, recalled: fromPicture, talked } = state;
+  const text = JSON.stringify({ app: KEY, saved: new Date().toISOString(), opened, done, learned, review, practiced, streak: heardRight, said: spoken, recalled: fromPicture, talked });
   const file = new File([text], `cantonese-progress-${new Date().toISOString().slice(0, 10)}.txt`, { type: "text/plain" });
   if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); }
@@ -633,12 +802,14 @@ function restore(text) {
     state.streak[s.id] = Math.max(streak(s), count(b.streak?.[s.id]));
     if (b.learned?.[s.id] === true) state.learned[s.id] = true;
     state.said[s.id] = Math.max(said(s), count(b.said?.[s.id]));
+    state.recalled[s.id] = Math.max(recalled(s), count(b.recalled?.[s.id]));
     const theirs = b.review?.[s.id], mine = state.review[s.id] || { step: -1 };
     if (theirs) {
       const step = Math.min(count(theirs.step), GAPS.length - 1), due = Math.min(count(theirs.due), today() + GAPS[step]);
       if (step > mine.step || step === mine.step && due > (mine.due || 0)) state.review[s.id] = due ? { step, due } : { step };
     }
   }
+  for (const t of TALKS) state.talked[t.id] = Math.max(state.talked[t.id] || 0, count(b.talked?.[t.id]));
   noteLearned();
   const theirs = b.opened || fromOld(count(b.open));
   for (const p of PACKS) {
@@ -664,15 +835,17 @@ $("speak-mode").onclick = () => setMode("speak");
 $("list-mode").onclick = () => setMode("list");
 
 $("again").onclick = () => {
-  if (mode === "speak") { clearTimeout(timer); $("field").blur(); if (!answered || tries) say(); }
+  if (mode === "talk") { if (theLine()) { clearTimeout(timer); $("field").blur(); tries = Math.max(tries, 2); showTurn(); sayLine(talk.at); } }
+  else if (mode === "speak") { clearTimeout(timer); $("field").blur(); if (!answered || tries || state.recall) { if (!answered || tries) helped = true; say(); } }
   else { clearTimeout(timer); say(); }
 };
 $("start").onclick = () => { $("start").hidden = true; state.mode === "speak" ? setMode("speak") : next(); };
 addEventListener("keydown", e => {
-  if (!$("start").hidden || e.repeat || mode !== "listen") return;
+  if (!$("start").hidden || e.repeat) return;
+  if ((e.key === "Enter" || e.key === " ") && canGoOn() && !e.target.closest?.("header, footer")) { e.preventDefault(); return goOn(); }
+  if (mode !== "listen") return;
   if (e.key >= "1" && e.key <= "4") $("cards").children[e.key - 1]?.click();
   if (e.key === "r") $("again").click();
-  if ((e.key === "Enter" || e.key === " ") && canGoOn() && !e.target.closest?.("header, footer")) { e.preventDefault(); goOn(); }
 });
 refresh();
 </script>
