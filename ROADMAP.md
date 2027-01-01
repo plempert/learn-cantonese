@@ -7,7 +7,7 @@ New words come in **packs**, prepared and recorded ahead of time. Each has a the
 - [WORDS.md](WORDS.md): about 1,000 words in 95 ordered packs.
 - [PACKS.md](PACKS.md): packs 1 to 10, written out in full.
 
-The app has packs 1 and 2, Hello and Likes, followed by the three sentence packs and one conversation pack it started with. Everything planned here was drafted without a Cantonese speaker: have one check lines before they are recorded wherever possible.
+The app has packs 1 to 3, followed by the three sentence packs and one conversation pack it started with. Everything planned here was drafted without a Cantonese speaker: have one check lines before they are recorded wherever possible.
 
 ## Using the app
 
@@ -154,7 +154,7 @@ Of the first 50 sentences, 27 are used in packs 1 to 10. The other 23 stay as ex
 ## Order of work
 
 1. Have a speaker check packs 1 to 10.
-2. Build packs 3 to 10, with pictures, recordings and conversations.
+2. Build packs 4 to 10, with pictures, recordings and conversations.
 3. Let the word list choose what to review, with the timer and single-word questions.
 4. Write and build the rest of the packs, 10 at a time.
 5. Build the server that prepares extra practice, if the packs don't give enough.

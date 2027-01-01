@@ -86,20 +86,20 @@ In a conversation the learner says both sides, from the cue alone.
 |---|---|---|---|
 | 1 | 我想飲水。 • | ngo5 soeng2 jam2 seoi2. | I want to drink water. |
 | 2 | 佢想飲水。 • | keoi5 soeng2 jam2 seoi2. | She wants to drink water. |
-| 3 | 我想飲牛奶。 | ngo5 soeng2 jam2 ngau4 naai5. | I want to drink milk. |
-| 4 | 佢唔想飲牛奶。 | keoi5 m4 soeng2 jam2 ngau4 naai5. | He doesn't want to drink milk. |
+| 3 | 我想飲牛奶。 • | ngo5 soeng2 jam2 ngau4 naai5. | I want to drink milk. |
+| 4 | 佢唔想飲牛奶。 • | keoi5 m4 soeng2 jam2 ngau4 naai5. | He doesn't want to drink milk. |
 | 5 | 我想食蘋果。 • | ngo5 soeng2 sik6 ping4 gwo2. | I want to eat an apple. |
-| 6 | 佢唔想食蘋果。 | keoi5 m4 soeng2 sik6 ping4 gwo2. | She doesn't want to eat an apple. |
-| 7 | 佢想食麵包。 | keoi5 soeng2 sik6 min6 baau1. | He wants to eat bread. |
-| 8 | 我唔想食麵包。 | ngo5 m4 soeng2 sik6 min6 baau1. | I don't want to eat bread. |
-| 9 | 我鍾意食香蕉。 | ngo5 zung1 ji3 sik6 hoeng1 ziu1. | I like eating bananas. |
-| 10 | 佢唔鍾意食香蕉。 | keoi5 m4 zung1 ji3 sik6 hoeng1 ziu1. | He doesn't like eating bananas. |
-| 11 | 你想唔想飲水？ | nei5 soeng2 m4 soeng2 jam2 seoi2? | Do you want to drink water? |
-| 12 | 你想唔想食蘋果？ | nei5 soeng2 m4 soeng2 sik6 ping4 gwo2? | Do you want to eat an apple? |
-| 13 | 隻貓想飲牛奶。 | zek3 maau1 soeng2 jam2 ngau4 naai5. | The cat wants to drink milk. |
-| 14 | 隻狗想食魚。 | zek3 gau2 soeng2 sik6 jyu2. | The dog wants to eat fish. |
+| 6 | 佢唔想食蘋果。 • | keoi5 m4 soeng2 sik6 ping4 gwo2. | She doesn't want to eat an apple. |
+| 7 | 佢想食麵包。 • | keoi5 soeng2 sik6 min6 baau1. | He wants to eat bread. |
+| 8 | 我唔想食麵包。 • | ngo5 m4 soeng2 sik6 min6 baau1. | I don't want to eat bread. |
+| 9 | 我鍾意食香蕉。 • | ngo5 zung1 ji3 sik6 hoeng1 ziu1. | I like eating bananas. |
+| 10 | 佢唔鍾意食香蕉。 • | keoi5 m4 zung1 ji3 sik6 hoeng1 ziu1. | He doesn't like eating bananas. |
+| 11 | 你想唔想飲水？ • | nei5 soeng2 m4 soeng2 jam2 seoi2? | Do you want to drink water? |
+| 12 | 你想唔想食蘋果？ • | nei5 soeng2 m4 soeng2 sik6 ping4 gwo2? | Do you want to eat an apple? |
+| 13 | 隻貓想飲牛奶。 • | zek3 maau1 soeng2 jam2 ngau4 naai5. | The cat wants to drink milk. |
+| 14 | 隻狗想食魚。 • | zek3 gau2 soeng2 sik6 jyu2. | The dog wants to eat fish. |
 | 15 | 我有麵包。 • | ngo5 jau5 min6 baau1. | I have bread. |
-| 16 | 我冇牛奶。 | ngo5 mou5 ngau4 naai5. | I don't have any milk. |
+| 16 | 我冇牛奶。 • | ngo5 mou5 ngau4 naai5. | I don't have any milk. |
 
 **Conversation:** Offer someone something
 
