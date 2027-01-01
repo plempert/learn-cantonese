@@ -120,24 +120,24 @@ In a conversation the learner says both sides, from the cue alone.
 
 | | Sentence | Jyutping | Meaning |
 |---|---|---|---|
-| 1 | 呢個係蘋果。 | ni1 go3 hai6 ping4 gwo2. | This is an apple. |
-| 2 | 呢個係香蕉。 | ni1 go3 hai6 hoeng1 ziu1. | This is a banana. |
-| 3 | 呢個係麵包。 | ni1 go3 hai6 min6 baau1. | This is bread. |
-| 4 | 呢個唔係水。 | ni1 go3 m4 hai6 seoi2. | This isn't water. |
-| 5 | 呢個唔係蘋果，係香蕉。 | ni1 go3 m4 hai6 ping4 gwo2, hai6 hoeng1 ziu1. | This isn't an apple, it's a banana. |
-| 6 | 呢個係咩？ | ni1 go3 hai6 me1? | What is this? |
-| 7 | 我有個蘋果。 | ngo5 jau5 go3 ping4 gwo2. | I have an apple. |
-| 8 | 我想食個蘋果。 | ngo5 soeng2 sik6 go3 ping4 gwo2. | I want to eat an apple. |
-| 9 | 佢有個麵包。 | keoi5 jau5 go3 min6 baau1. | He has a bread roll. |
-| 10 | 我有本書。 | ngo5 jau5 bun2 syu1. | I have a book. |
-| 11 | 佢都有本書。 | keoi5 dou1 jau5 bun2 syu1. | She has a book too. |
-| 12 | 你有本書，我冇書。 | nei5 jau5 bun2 syu1, ngo5 mou5 syu1. | You have a book, and I don't. |
-| 13 | 你想食咩？ | nei5 soeng2 sik6 me1? | What do you want to eat? |
-| 14 | 你鍾意食咩？ | nei5 zung1 ji3 sik6 me1? | What do you like to eat? |
-| 15 | 我想食嘢。 | ngo5 soeng2 sik6 je5. | I want to eat something. |
-| 16 | 佢唔想食嘢。 | keoi5 m4 soeng2 sik6 je5. | He doesn't want to eat anything. |
-| 17 | 我想飲水，唔該。 | ngo5 soeng2 jam2 seoi2, m4 goi1. | I want to drink water, please. |
-| 18 | 唔該。 | m4 goi1. | Thank you. |
+| 1 | 呢個係蘋果。 • | ni1 go3 hai6 ping4 gwo2. | This is an apple. |
+| 2 | 呢個係香蕉。 • | ni1 go3 hai6 hoeng1 ziu1. | This is a banana. |
+| 3 | 呢個係麵包。 • | ni1 go3 hai6 min6 baau1. | This is bread. |
+| 4 | 呢個唔係水。 • | ni1 go3 m4 hai6 seoi2. | This isn't water. |
+| 5 | 呢個唔係蘋果，係香蕉。 • | ni1 go3 m4 hai6 ping4 gwo2, hai6 hoeng1 ziu1. | This isn't an apple, it's a banana. |
+| 6 | 呢個係咩？ • | ni1 go3 hai6 me1? | What is this? |
+| 7 | 我有個蘋果。 • | ngo5 jau5 go3 ping4 gwo2. | I have an apple. |
+| 8 | 我想食個蘋果。 • | ngo5 soeng2 sik6 go3 ping4 gwo2. | I want to eat an apple. |
+| 9 | 佢有個麵包。 • | keoi5 jau5 go3 min6 baau1. | He has a bread roll. |
+| 10 | 我有本書。 • | ngo5 jau5 bun2 syu1. | I have a book. |
+| 11 | 佢都有本書。 • | keoi5 dou1 jau5 bun2 syu1. | She has a book too. |
+| 12 | 你有本書，我冇書。 • | nei5 jau5 bun2 syu1, ngo5 mou5 syu1. | You have a book, and I don't. |
+| 13 | 你想食咩？ • | nei5 soeng2 sik6 me1? | What do you want to eat? |
+| 14 | 你鍾意食咩？ • | nei5 zung1 ji3 sik6 me1? | What do you like to eat? |
+| 15 | 我想食嘢。 • | ngo5 soeng2 sik6 je5. | I want to eat something. |
+| 16 | 佢唔想食嘢。 • | keoi5 m4 soeng2 sik6 je5. | He doesn't want to eat anything. |
+| 17 | 我想飲水，唔該。 • | ngo5 soeng2 jam2 seoi2, m4 goi1. | I want to drink water, please. |
+| 18 | 唔該。 • | m4 goi1. | Thank you. |
 
 **Conversation:** Ask what something is
 

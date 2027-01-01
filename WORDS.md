@@ -188,14 +188,14 @@ Written without a Cantonese speaker, who should check it before anything is reco
 
 | Word | Jyutping | Meaning |
 |---|---|---|
-| 呢個 | ni1 go3 | this one |
-| 係 | hai6 | to be, yes |
-| 咩 | me1 | what |
-| 嘢 | je5 | thing |
+| 呢個 • | ni1 go3 | this one |
+| 係 • | hai6 | to be, yes |
+| 咩 • | me1 | what |
+| 嘢 • | je5 | thing |
 | 書 • | syu1 | book |
 | 個 | go3 | (counts people and things) |
 | 本 | bun2 | (counts books) |
-| 唔該 | m4 goi1 | please, thanks |
+| 唔該 • | m4 goi1 | please, thanks |
 
 ### 5. People
 
