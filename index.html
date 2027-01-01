@@ -43,8 +43,7 @@ header{width:100%;min-height:60px;max-width:900px;display:flex;align-items:cente
 .line{max-width:88%;padding:8px 12px;border-radius:14px;background:#f1f3f5;align-self:flex-start;font-size:15px}.line.b{background:#e4effa;align-self:flex-end}.line .words,#cue .words{justify-content:flex-start;gap:2px 5px}.line .words ruby,#cue .words ruby{font-size:20px}.line rt,#cue rt{font-size:12px}
 #turn{display:grid;gap:10px;justify-items:center}#cue{width:100%;padding:12px 14px;border:2px solid #b9d6f2;border-radius:14px;font-size:17px;color:#17171c}#cue b{display:block;font-size:15px;color:#1d5fae}.parts{flex-wrap:wrap;justify-content:center}.parts:empty,#talk-heard:empty{display:none}
 #cue-parts span{width:48px;height:48px;padding:5px;border-width:3px}#cue-parts [aria-label$="?"]:before{content:"?";position:absolute;right:3px;bottom:-2px;font:700 18px system-ui;color:#1d5fae}
-#turn .go,#list .talk{min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#2f7fd6;color:#fff;font-weight:600}#turn .go.alt{background:#e4effa;color:#1d5fae}#ends{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-#list .talk{display:block;margin-bottom:10px}#list .talk .done{display:inline;color:#fff}
+#turn .go{min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#2f7fd6;color:#fff;font-weight:600}#turn .go.alt{background:#e4effa;color:#1d5fae}#ends{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 #row{display:flex;gap:8px;width:100%}
 #field{flex:1;min-width:0;height:56px;padding:0 16px;border:3px solid #2f7fd6;border-radius:28px;background:#fff;color:transparent;caret-color:#2f7fd6;font:18px system-ui;text-align:center}
 #field::placeholder{color:#54595d;opacity:1}#field:focus{outline:4px solid #b9d6f2}
@@ -266,6 +265,8 @@ const TALKS = [
   {"who": 0, "cue": "Say you have a dog", "words": ["I", "have", "dog"], "text": "我有隻狗。", "jyutping": "ngo5 jau5 zek3 gau2", "meaning": "I have a dog."}
  ]}
 ];
+// The name of each pack of conversations, by the sentence pack it follows.
+const TALK_PACKS = { wants: "Likes, wants and pets" };
 // Speaking: the sounds each word needs, and the characters dictation may write for each sound.
 // The classifiers 隻 and 個 are not checked. Same sound and tone only, so 買 would never pass for 賣.
 const SAY = { cat: "maau1", dog: "gau2", girl: "neoi5 zai2", eat: "sik6 gan2", drink: "jam2 gan2", sleep: "fan3 gan2 gaau3", fish: "jyu2", apple: "ping4 gwo2", water: "seoi2",
@@ -447,7 +448,7 @@ function pick() {
   return needed(open) || needed(others) || weighted(open) || weighted(all);
 }
 
-// What to say after this answer, and whether practice stops there instead of going on.
+// What to say after this answer, and whether practice stops there instead of going on: the pack just finished, or true.
 let news = "", stop = false;
 
 // Mark packs finished. Finishing the current one stops practice, with the next pack ready to start.
@@ -456,8 +457,8 @@ function finishPacks() {
   if (!finished.length) return;
   for (const p of finished) state.done[p.id] = true;
   const was = state.pack;
-  if (state.done[was]) { state.pack = nextPack().id; stop = true; }
-  news = `${finished.map(p => p.name).join(" and ")}: finished ✓${state.pack !== was ? ` Next: ${packName()}` : ""}${state.done[was] && TALKS.some(t => t.pack === was) ? " You can now try its conversations." : ""}`;
+  if (state.done[was]) { state.pack = nextPack().id; stop = was; }
+  news = `${finished.map(p => p.name).join(" and ")}: finished ✓${state.done[was] && TALK_PACKS[was] ? ` Next: ${TALK_PACKS[was]}` : state.pack !== was ? ` Next: ${packName()}` : ""}`;
 }
 
 // A practice round ends, and practice stops, once every sentence in the pack has been right.
@@ -494,9 +495,13 @@ function refresh() {
     if (!state.done[p.id] || !(days >= 0)) return "";
     return `<p>Last practiced ${days === 0 ? "today" : days === 1 ? "yesterday" : days < 14 ? `${days} days ago` : days < 60 ? `${Math.round(days / 7)} weeks ago` : `${Math.round(days / 30)} months ago`}</p>`;
   };
+  // A pack of conversations works like any other pack: they come one at a time, in order, and the ones reached so far can be heard here.
   const talksFor = p => {
-    const talks = TALKS.filter(t => t.pack === p.id);
-    return !talks.length ? "" : `<section><h2>Conversations</h2><p>${state.done[p.id] ? `Say both sides, using words from “${p.name}”.` : `Finish “${p.name}” to open these.`}</p>${state.done[p.id] ? talks.map(t => `<button class="talk" data-talk="${t.id}">${t.name}${state.talked[t.id] ? ' <span class="done">✓</span>' : ""}</button>`).join("") : ""}</section>`;
+    const talks = TALKS.filter(t => t.pack === p.id), left = talks.filter(t => !state.talked[t.id]), open = state.done[p.id];
+    if (!talks.length) return "";
+    return `<section id="talks-${p.id}"><h2>${TALK_PACKS[p.id]}${left.length ? "" : ' <span class="done">finished ✓</span>'}</h2><p>${talks.length - left.length} of ${talks.length} conversations finished</p>${!open
+      ? `<p>Finish “${p.name}” to unlock this pack.</p>`
+      : `<button class="go" data-talk="${(left[0] || talks[0]).id}">${!left.length ? "Practice again" : left.length < talks.length ? "Continue" : "Learn this pack"}</button>`}<details${open && left.length ? " open" : ""}><summary>Conversations</summary>${talks.map(t => `<button class="row" data-hear="${t.id}"${open && (state.talked[t.id] || t === left[0]) ? "" : " disabled"}><svg viewBox="0 0 240 200" aria-hidden="true"><use href="#woman" x="8" y="8" width="115" height="187"/><use href="#man" x="118" y="8" width="115" height="187"/></svg><div>${t.name}${!open || !state.talked[t.id] && t !== left[0] ? "<span>Comes later</span>" : state.talked[t.id] ? '<span class="done">Finished ✓</span>' : "<span>Not finished yet</span>"}</div></button>`).join("")}</details></section>`;
   };
   const row = s => `<button class="row" data-id="${s.id}"${isOpen(s) ? "" : " disabled"}><svg viewBox="0 0 240 200" aria-hidden="true">${PICTURES[s.id]}</svg><div>${isOpen(s)
     ? status("Listening", streak(s), LEARNED, "learned", " in a row") + status("Speaking", said(s), SAID, "said", "") + status("From the picture", recalled(s), SAID, "said", "")
@@ -520,7 +525,10 @@ $("list").onclick = e => {
   }
   const clear = () => $("list").querySelectorAll(".playing").forEach(x => x.classList.remove("playing"));
   clear(); b.classList.add("playing");
-  voice.onended = clear; voice.src = clip(b.dataset.id); voice.play().catch(clear);
+  // A sentence plays by itself, a conversation line by line.
+  const clips = b.dataset.hear ? TALKS.find(t => t.id === b.dataset.hear).lines.map((l, i) => `talk-${b.dataset.hear}-${i + 1}`) : [b.dataset.id];
+  const play = () => { if (!clips.length) return clear(); voice.onended = play; voice.src = clip(clips.shift()); voice.play().catch(e => { if (e.name !== "AbortError") clear(); }); };
+  play();
 };
 
 function next() {
@@ -568,7 +576,9 @@ function goOn() {
   waiting = 0;
   if (mode === "speak") return speakNext();
   if (news) note(news);
-  stop ? setMode("list") : next();
+  if (!stop) return next();
+  setMode("list");
+  $(`talks-${stop}`)?.scrollIntoView(); // the next pack, if it is one of conversations
 }
 
 // Speaking mode. The keyboard's microphone types into the field; we compare what it typed.
@@ -727,12 +737,12 @@ function showTurn() {
   $("cue-parts").innerHTML = tries !== 1 ? "" : l.words.map(w => `<span role="img" aria-label="${w}"><svg><use href="#${ICONS[w]}"/></svg></span>`).join("");
   if (!tries) $("talk-heard").textContent = "";
   if (over) {
-    const all = TALKS.filter(t => t.pack === talk.pack), after = all[all.findIndex(t => t.id === talk.id) + 1];
-    $("cue").innerHTML = `<b>${talk.skipped ? "That's the end" : "Conversation finished ✓"}</b>${talk.skipped ? `You skipped ${talk.skipped} ${talk.skipped === 1 ? "line" : "lines"}. Try it again to finish it.` : "You said both sides."}<div id="ends" style="margin-top:10px">${after ? `<button class="go" data-talk="${after.id}">Next: ${after.name}</button>` : ""}<button class="go alt" data-talk="${talk.id}">Say it again</button></div>`;
+    const all = TALKS.filter(t => t.pack === talk.pack), after = state.talked[talk.id] && all[all.findIndex(t => t.id === talk.id) + 1]; // the next one waits until this one is finished
+    $("cue").innerHTML = `<b>${talk.skipped ? "That's the end" : !after && TALKS.every(t => t.pack !== talk.pack || state.talked[t.id]) ? `${TALK_PACKS[talk.pack]}: finished ✓` : "Conversation finished ✓"}</b>${talk.skipped ? `You skipped ${talk.skipped} ${talk.skipped === 1 ? "line" : "lines"}. Try it again to finish it.` : "You said both sides."}<div id="ends" style="margin-top:10px">${after ? `<button class="go" data-talk="${after.id}">Next: ${after.name}</button>` : ""}<button class="go alt" data-talk="${talk.id}">Say it again</button>${after ? "" : `<button class="go alt" data-list>Back to packs</button>`}</div>`;
   } else $("cue").innerHTML = `<b>You are the ${l.who ? "man" : "woman"}</b>${tries === 1 ? "Not quite. Try again: " : ""}${l.cue}${tries > 1 ? `<div style="margin-top:6px">${written(l)}</div>` : ""}`;
   $("log").scrollTop = $("log").scrollHeight; $("talk").scrollTop = $("talk").scrollHeight; // on a short screen, the field comes first
 }
-$("cue").onclick = e => { const b = e.target.closest("[data-talk]"); if (b) startTalk(b.dataset.talk); };
+$("cue").onclick = e => { const b = e.target.closest("[data-talk]"); if (b) startTalk(b.dataset.talk); else if (e.target.closest("[data-list]")) setMode("list"); };
 
 // Said right, or skipped: the line joins the conversation and plays, and the other person's cue comes up.
 function finishLine(skip) {
