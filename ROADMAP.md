@@ -1,102 +1,132 @@
 # Roadmap
 
-The goal is everyday conversation. This is a direction, not a fixed list: write full sentences only for the next three packs or so, and let what is hard in one pack shape the later ones.
+The goal is everyday conversation. The learner builds a core vocabulary, then keeps learning new words from the ones already known, through context and conversation.
 
-## Rules for every pack
+There are no packs. There is a **word list**: every word, and roughly how well the learner knows it. The list decides what to practice and when a new word comes in. It has no fixed end.
 
-1. One new thing per sentence. Everything else in it is already known.
-2. The next pack uses the new words straight away.
-3. Older words keep coming back.
+The app today still has three sentence packs and one conversation pack. They stay until the word list replaces them (see Moving from packs to words). The examples here were drafted without a Cantonese speaker: have one check lines before they are recorded wherever possible.
 
-Packs unlock in this order, so each can count on every word before it. From pack 3 on, a conversation pack follows each one (see Conversations). The examples below were drafted without a Cantonese speaker: have one check each pack and conversation before it is recorded.
+## Using the app
 
-## Stage 1: Build sentences
+1. **Home:** a **Continue** button, the timer and theme, and the word list below.
+2. **Practice:** four exercises, mixed by the app. The learner doesn't choose one.
+3. **Break:** what was done, such as "2 new words, 5 stronger", then stop or keep going.
 
-Say who is doing what, and what you want or like.
+### Timer
 
-| Pack | New | Example |
-|---|---|---|
-| 1. First words (built) | cat, dog, girl, eat, drink, sleep | 隻貓食緊魚: The cat is eating fish |
-| 2. People and food (built) | boy, man, woman, read, run | 個男人飲緊牛奶: The man is drinking milk |
-| 3. Wanting and liking (built) | I, you, he / she, want, like, have, not | 我想飲水: I want to drink water |
-| 4. Drinks | tea, coffee, milk tea, juice | 我想飲咖啡: I want to drink coffee |
-| 5. New actions | buy, look at, wash, hug | 個女人買緊咖啡: The woman is buying coffee |
-| 6. Food | rice, noodles, chicken, egg, dim sum | 佢想買雞蛋: He wants to buy eggs |
+- 5 minutes, 10 minutes or any length the learner sets. The app remembers it.
+- It never cuts anything off: the question or conversation is finished first, then the app says to take a break.
+- New words come early in a session, so each can be used a few times before the break.
 
-## Stage 2: Get by
+### Themes
 
-Order, ask simple questions, and talk about family, places and your day.
+- The learner can ask for a theme, such as Food, Family or Travel, or leave it on Anything.
+- It only changes which new words come first. Shaky words come back whatever their theme.
+- It is a priority, not a filter: if a food word needs 地方 (place) to explain it, 地方 comes first.
+- When a theme has no words the learner is ready for, the app says so and goes back to Anything.
+- It starts as a short list. Once the AI chooses the words, any theme can be typed in.
 
-| Pack | New | Example |
-|---|---|---|
-| 7. How many? | 1 to 5, cup, bowl, some fruit | 我有兩杯茶: I have two cups of tea |
-| 8. Questions | who, what, do you have; hello, I don't understand, please speak more slowly | 你想飲咩？: What do you want to drink? |
-| 9. Ordering | please, I'd like, how much | 唔該，我要兩杯奶茶: Two milk teas, please |
-| 10. Describing | hot, cold, big, small, colours | 杯咖啡好熱: The coffee is hot |
-| 11. Family | mum, dad, older brother, my | 我媽媽鍾意飲茶: My mum likes drinking tea |
-| 12. Where is it? | at, on, under, table, home | 杯茶喺張枱上面: The tea is on the table |
-| 13. Getting around | go, go back, bus, taxi, school | 我爸爸坐巴士返屋企: My dad takes the bus home |
-| 14. Done or not yet | done, not yet | 我媽媽買咗麵: My mum bought noodles |
-| 15. My day | today, tomorrow, morning, night | 聽日我哥哥想去食點心: Tomorrow my brother wants to go for dim sum |
+Themes matter more after the core words, since nearly every early word is needed anyway.
 
-## Stage 3: Talk with someone
+## Learning each word
 
-| Pack | Example |
+It takes a long time to be able to say a word without thinking, so a word is never simply done. It keeps coming back, in new sentences and after longer gaps.
+
+### Four exercises
+
+| Exercise | What it tells the word list |
 |---|---|
-| 16. About me | 我住喺香港: I live in Hong Kong |
-| 17. How I feel | 我好攰: I'm tired |
-| 18. Can and can't | 我識講廣東話: I can speak Cantonese |
-| 19. Telling the time | 而家三點: It's three o'clock |
-| 20. Weather | 聽日會落雨: It will rain tomorrow |
-| 21. Making plans | 不如一齊去食飯: Let's go and eat together |
-| 22. Finding your way | 地鐵站喺邊度？: Where is the metro station? |
-| 23. Clothes and prices | 呢件衫太貴: This top is too expensive |
+| Hear a word, tap the picture, out of 4 | Whether the word is recognized |
+| Hear a sentence, tap the picture, out of 4 | Whether it is caught in a sentence. The picture chosen shows which word was missed: the dog instead of the cat means 貓 is weak. |
+| See a picture, say the sentence | Whether each word can be said. Dictation shows which ones it caught. |
+| Conversation | Whether it can be used with no picture, in a new sentence |
 
-## Stage 4: Keep it going
+- There is no dictation for single words: it is unreliable for one short syllable, and words get said in sentences anyway.
+- The wrong pictures are close ones, such as a banana for an apple.
+- Words that can't be drawn clearly, such as 想 and 即係, skip the first exercise and start in sentences or conversations.
 
-| Pack | Example |
-|---|---|
-| 24. Comparing | 茶平過咖啡: Tea is cheaper than coffee |
-| 25. Giving reasons | 我唔去，因為我好攰: I'm not going, because I'm tired |
-| 26. Things you've done | 你有冇去過香港？: Have you ever been to Hong Kong? |
-| 27. Feeling unwell | 我頭痛: I have a headache |
-| 28. Opinions | 我覺得奶茶好好飲: I think milk tea tastes great |
-| 29. Telling a story | 我食咗飯，然後返屋企: I ate, then went home |
-| 30. Sounding natural | 你食咗飯未呀？: Have you eaten yet? |
+### The word list
+
+| Word | Understand | Say |
+|---|---|---|
+| 貓 (cat) | Strong | Strong |
+| 買 (buy) | Strong | Shaky |
+| 蘋果 (apple) | Shaky | Not yet |
+
+- Understanding and saying are kept separate, since understanding usually comes well before saying.
+- **Strong** means right on several different days, not several times in one sitting.
+- A word drops back when it is missed, or not used for a long time.
+- It is a rough guide. Dictation can fill in a word said badly or miss one said well, so one result doesn't move a word far.
+
+### What comes next
+
+Simple rules on the phone, with no AI:
+
+1. Shaky words come up most often, and strong ones after longer and longer gaps.
+2. A new word starts with single-word questions, if it can be drawn.
+3. Once understood, it moves to sentences heard, then sentences said.
+4. Once it can be said, conversations use it more.
+5. A new word comes in when there is room for one. When too many are shaky, none do until they recover. Nothing waits for every word to be strong, which can take weeks or months.
+
+## Introducing a new word
+
+Whichever way suits the word:
+
+- **A picture,** if it can be drawn, such as 茶 (tea).
+- **A sentence** where everything else is known.
+- **A conversation** where the situation makes it clear: she says she's 肚餓 (hungry), and he offers her bread.
+- **A conversation where someone asks,** and the answer uses known words. This is for words the situation leaves open, such as forest.
+
+### The first words
+
+The first 100 or so follow a planned order, because later words are explained with earlier ones. Words are chosen by two tests: is it used in daily life, and does it help explain other words? The groups below are an order, not packs: nothing is unlocked or finished, and a theme can move everyday words forward.
+
+| Group | Everyday words | Words for explaining |
+|---|---|---|
+| 1 | cat, dog, girl, fish, apple, water; eat, drink, sleep | 呢個係 (this is) |
+| 2 | boy, man, woman, milk, bread, banana, book; read, run, buy | 咩 (what), 同 (and), 人 (person) |
+| 3 | I, you, he / she; want, like, have, not | 即係 (means), 嘢 (thing), 都 (too) |
+| 4 | tea, coffee, juice | 咩意思 (what meaning) |
+| 5 | rice, noodles, chicken, egg | 地方 (place), 嘅 (links a description to a noun) |
+| 6 | 1 to 5, cup, bowl | 好多 (many) |
+| 7 | look at, wash, hug, pay | 唔係 (is not) |
+| 8 | big, small, hot, cold, tree | 好似 (like) |
+| 9 | who, where; hello, I don't understand, please speak more slowly | 喺 (at, in) |
+| 10 | please, I'd like, how much | |
+| 11 | mum, dad, older brother, home, go, go back | |
+| 12 | today, tomorrow, morning, night; done, not yet | |
+
+Words these can explain, in conversations:
+
+| From group | New word | How it is explained |
+|---|---|---|
+| 3 | 肚餓 (hungry) | 肚餓即係想食嘢 (tou5 ngo6 zik1 hai6 soeng2 sik6 je5): it means you want to eat something |
+| 4 | 奶茶 (milk tea) | 奶茶係茶同牛奶 (naai5 caa4 hai6 caa4 tung4 ngau4 naai5): it's tea and milk |
+| 5 | 餐廳 (restaurant) | 餐廳係食飯嘅地方 (caan1 teng1 hai6 sik6 faan6 ge3 dei6 fong1): it's a place to eat |
+| 6 | 一對 (a pair) | 一對即係兩個 (jat1 deoi3 zik1 hai6 loeng5 go3): it means two |
+| 7 | 埋單 (get the bill) | 埋單即係俾錢 (maai4 daan1 zik1 hai6 bei2 cin2): it means paying |
+| 8 | 老虎 (tiger) | 老虎好似好大嘅貓 (lou5 fu2 hou2 ci5 hou2 daai6 ge3 maau1): it's like a very big cat |
+| 9 | 森林 (forest) | 森林係有好多樹嘅地方 (sam1 lam4 hai6 jau5 hou2 do1 syu6 ge3 dei6 fong1): it's a place with many trees |
+| 11 | 外賣 (takeaway) | 外賣即係買嘢返屋企食 (ngoi6 maai6 zik1 hai6 maai5 je5 faan1 uk1 kei2 sik6): it means buying something to eat at home |
+| 12 | 早餐 (breakfast) | 早餐即係朝早食嘅嘢 (zou2 caan1 zik1 hai6 ziu1 zou2 sik6 ge3 je5): it means what you eat in the morning |
+
+After the core, the AI chooses the next words from the theme, what is useful, and what can be explained in known words.
 
 ## Conversations
 
-Sentence packs teach words. Conversations put them to use. They are separate, and alternate: each conversation pack follows the sentence pack it uses.
+4 to 6 lines. The learner says every line, for both people.
 
-- Three conversations in a pack, each 4 to 6 lines. Packs with more situations to practice, such as Ordering, can have four or five.
-  1. Learn the pattern: one new kind of question, with very familiar words.
-  2. Change it: the same pattern with different words and a different answer.
-  3. Mix it: that pattern combined with earlier ones.
-- No new words, unless the conversation explains the word itself (see Learning words from conversations). A conversation can also show a new way to use known ones, such as asking a yes/no question by repeating the verb around 唔.
-- The suggested next step after a pack, but never needed to unlock the next one.
-- Old conversations can take in words from later packs, so replaying one isn't the same script.
-
-### Speaking both sides
-
-The learner says every line, for both people.
-
-1. The app shows whose turn it is and a cue for what to get across, such as "Ask for two milk teas".
+1. The app shows whose turn it is and a cue for what to get across, such as "Ask for two cups of tea".
 2. Said right: the line plays in that person's voice, and the cue for the other person's reply comes up.
 3. First miss: another try from the same cue. Second miss: the line plays and its words show.
 
-There are no levels to choose. Saying lines from memory, with no cue, was considered and dropped.
+Most conversations only practice known words. About one in three adds a new one:
 
-### Learning words from conversations
-
-Once the core words are known, new ones can be learned from the words already known, the way it happens with real people: someone uses a word, the other asks what it means, and the answer uses known words. This starts small after pack 10 and is meant to become the main way to learn new words from stage 3 on. Sentence packs with pictures stay for building the core, and for things that are easiest to show.
-
-It uses the same speaking-both-sides mode. Only the cues and translations are written differently:
-
-1. Cues never show characters, since the learner would read the line instead of making it.
-2. A new word appears in jyutping until the conversation explains it, in the cues and in the English under each line. After that it appears in English.
-3. The word is used at least once after it is explained, from the English cue.
-4. Later conversations bring the word back, always from English.
-5. One new word in a conversation. Every other word in the explanation is already known.
+1. At most one new word in a conversation. Everything else is already known.
+2. Cues never show characters, since the learner would read the line instead of making it.
+3. The new word appears in jyutping until its meaning is clear, in the cues and in the English under each line. After that it appears in English.
+4. It is used at least once after that, from the English cue.
+5. Later conversations bring it back, always from English.
 
 | Who | Cue | Line |
 |---|---|---|
@@ -106,44 +136,52 @@ It uses the same speaking-both-sides mode. Only the cues and translations are wr
 | Man | Say you're thirsty too, and ask if she has water | 我都口渴。你有冇水？ (ngo5 dou1 hau2 hot3. nei5 jau5 mou5 seoi2) |
 | Woman | Say you have water | 我有水。 (ngo5 jau5 seoi2) |
 
-The word can also come up in passing, while talking about something else:
+## Preparing exercises in batches
 
-| Who | Cue | Line |
+The AI writes exercises ahead of time, many at once, and the phone keeps them. Practice itself makes no calls, so it starts instantly and works offline.
+
+| | Where | How often |
 |---|---|---|
-| Woman | Say she likes running in the sam1 lam4 | 佢鍾意喺森林跑步。 (keoi5 zung1 ji3 hai2 sam1 lam4 paau2 bou6) |
-| Man | Ask what a sam1 lam4 is | 森林係咩？ (sam1 lam4 hai6 me1) |
-| Woman | Explain that it's a place with many trees | 森林係有好多樹嘅地方。 (sam1 lam4 hai6 jau5 hou2 do1 syu6 ge3 dei6 fong1) |
-| Man | Say you like the forest too | 我都鍾意森林。 (ngo5 dou1 zung1 ji3 sam1 lam4) |
+| Writing and recording exercises | AI, through a private server on the learner's own computer | Once per batch |
+| Choosing what to practice next | Phone | Every question, with no calls |
+| Updating the word list | Phone | Every answer, with no calls |
 
-Words needed first, from sentence packs 8 to 10: 係 (is), 即係 (means), 咩意思 (what meaning), 嘅 (links a description to a noun), 嘢 (thing), 地方 (place), 好多 (many), 都 (too). The forest conversation also needs 喺 (at, in) from pack 12, and 樹 (tree).
+A batch is prepared by word, not by session, since a fixed session would be out of date after the first miss. It covers the next 10 or so words. For each: a way to introduce it, several sentences at different difficulties, and a few conversations that use it, some with shaky words.
 
-### First conversation packs
+1. The phone sends the word list and the theme.
+2. The AI writes the batch by the rules above.
+3. Checks that need no judgement: every word is known or in the batch, no conversation has more than one new word, and no cue contains characters. Anything that fails is written again.
+4. The lines are recorded, in two voices for conversations.
+5. Each exercise lists the words it needs, and the phone only shows it once those are known.
 
-Each row is the pack's main idea, to be written out as three conversations.
+- The phone asks for another batch when its supply runs low and the computer can be reached, or when the theme changes.
+- Exercises can be reused for review, but older words still need fresh sentences now and then.
+- Picture exercises use artwork the app already has. Other new words come in through sentences and conversations.
+- The server keeps the keys off the public page. Its address is entered in the app and never kept in this repository.
+- A "this sounds wrong" button flags a line. Batches no speaker has checked are marked as unchecked.
 
-| After pack | Theme | Key question |
-|---|---|---|
-| 3. Wanting and liking | Likes, wants and pets | 你鍾唔鍾意狗？: Do you like dogs? |
-| 4. Drinks | Offering a drink | 你想唔想飲茶？: Do you want to drink tea? |
-| 5. New actions | Going shopping | 你想唔想買咖啡？: Do you want to buy coffee? |
-| 6. Food | Are you hungry? | 你想唔想食麵？: Do you want to eat noodles? |
-| 7. How many? | Sharing food | 你想唔想食兩個蘋果？: Do you want to eat two apples? |
-| 8. Questions | Getting to know someone | 你鍾意飲咩？: What do you like to drink? |
-| 9. Ordering | At the café | 你要幾多杯？: How many cups do you want? |
+### The biggest risk
 
-Every later pack is followed by one too. Start with the one after pack 3, since all its words are already known:
+Whether the lines sound natural, and whether a new word's meaning is really clear. Test that before building the server: write a batch by these rules, and have a Cantonese speaker check it.
 
-| | Conversation | Key question | Possible reply |
-|---|---|---|---|
-| 1 | Dogs or cats | 你鍾唔鍾意狗？ (nei5 zung1 m4 zung1 ji3 gau2): Do you like dogs? | 我唔鍾意狗。我鍾意貓。 (ngo5 m4 zung1 ji3 gau2. ngo5 zung1 ji3 maau1): I don't like dogs. I like cats. |
-| 2 | Are you thirsty? | 你想唔想飲水？ (nei5 soeng2 m4 soeng2 jam2 seoi2): Do you want to drink water? | 我唔想飲水。我想飲牛奶。 (ngo5 m4 soeng2 jam2 seoi2. ngo5 soeng2 jam2 ngau4 naai5): I don't want to drink water. I want to drink milk. |
-| 3 | Do you have a pet? | 你有冇狗？ (nei5 jau5 mou5 gau2): Do you have a dog? | 我冇狗。我有隻貓。 (ngo5 mou5 gau2. ngo5 jau5 zek3 maau1): I don't have a dog. I have a cat. |
+## Moving from packs to words
 
-These three are built. The third goes on to ask whether the other person likes dogs, which brings back the question from the first.
+- Saved results are kept by sentence. They are turned into a starting point for each word, so nobody begins from zero.
+- The 50 sentences and three conversations become exercises, with their ids, recordings and pictures. Sentences that repeat each other can go.
+- The home screen changes from the list of packs to the word list, and the timer replaces stopping at the end of a pack.
 
-## How the app needs to change
+## Order of work
 
-- After pack 3: conversations where the learner speaks both sides.
-- From pack 8: questions to answer, by tapping the picture that answers them, then by saying the answer. Short answers such as 茶 count.
-- Later: conversations where the app plays the other person and sometimes changes their line, such as 冇奶茶 (there's no milk tea), so the learner has to listen and adapt.
-- In stage 4: recordings at natural speed, in more than one voice.
+1. Build the word list from the results already saved, and show it in the app.
+2. Let the word list choose what to practice, with the timer and single-word questions. Packs go at this point.
+3. Write a test batch and have a speaker check it.
+4. Add the rest of the first words by hand, with pictures and recordings, and the first themes.
+5. Build the server that prepares batches.
+
+## Decided against
+
+- Packs.
+- Saying lines from memory, with no cue. A cue is enough.
+- Cues in Cantonese.
+- Dictation for single words.
+- Conversations that respond live to what the learner says.
