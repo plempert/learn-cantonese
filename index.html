@@ -22,7 +22,7 @@ header{width:100%;min-height:60px;max-width:900px;display:flex;align-items:cente
 #list .row span{display:block;padding:3px 0;font-size:16px;color:#3c4043}#list .done,#list .row .done{color:#1f7a38;font-weight:600}
 #again{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:#2f7fd6;color:#fff;display:grid;place-items:center}
 #again svg{width:32px}
-#cards{flex:1;min-height:0;width:100%;max-width:min(900px,calc((100dvh - 246px)*1.2));display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+#cards{flex:1;min-height:0;width:100%;max-width:min(900px,calc((100dvh - 280px)*1.2));display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
 .card{position:relative;min-width:0;min-height:0;padding:6px;border:4px solid transparent;border-radius:16px;background:#e4effa}
 .card svg{display:block;width:100%;height:100%}
 .card.right{border-color:#2f8f46}.card.wrong{border-color:#d21f3c}.card.dim{opacity:.35}
@@ -43,17 +43,24 @@ header{width:100%;min-height:60px;max-width:900px;display:flex;align-items:cente
 #words summary{display:inline-block;list-style:none;cursor:pointer;padding:10px 18px;border:2px solid #c8ccd1;border-radius:22px;font-size:16px}#words summary::-webkit-details-marker{display:none}
 #words{text-align:center}#words[open] summary{color:#54595d}#words div{margin-top:10px}
 .words{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 7px}.words ruby{display:inline-flex;flex-direction:column;align-items:center;font-size:28px;line-height:1.25}.words rt{font-size:14px;line-height:1.3;color:#54595d}
-#answer{flex:none;min-height:62px;align-items:center}#answer ruby{animation:pop .2s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}}@media(prefers-reduced-motion:reduce){#answer ruby{animation:none}}
+#answer{position:fixed;z-index:2;left:0;right:0;bottom:0;padding:10px 14px;background:#fff;box-shadow:0 -2px 14px #0002;text-align:center;cursor:pointer;animation:pop .2s ease-out}#answer:empty{display:none}
+#chunks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}.chunk{display:flex;flex-direction:column;align-items:center;font-size:15px;line-height:1.3}.chunk .words{gap:4px}.chunk .words ruby{font-size:26px}
+.chunk b{width:100%;margin-top:2px;padding-top:2px;border-top:3px solid;white-space:nowrap}.chunk small{font-size:13px;color:#54595d}
+.who b{color:#1d5fae}.verb b{color:#b3261e}.not b{color:#54595d}.object b{color:#1f7a38}
+#tip{max-width:560px;margin:6px auto 4px;font-size:15px;line-height:1.35;color:#3c4043}#answer button{min-height:32px;padding:0 16px;border:0;border-radius:16px;background:#e4effa;color:#1d5fae;font-size:15px;font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){#answer{animation:none}}
 #heard{font-size:15px;color:#54595d;text-align:center}#heard summary{cursor:pointer;padding:8px}
 footer{position:relative;z-index:1;margin-top:auto;display:flex;gap:8px}
 footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#f1f3f5;color:#3c4043;font-size:16px}
 #save.due:after{content:"";position:absolute;top:2px;right:4px;width:12px;height:12px;border-radius:50%;background:#e07b00}
 #note{position:fixed;z-index:2;left:16px;right:16px;bottom:76px;width:fit-content;max-width:420px;margin:0 auto;padding:12px 18px;border-radius:14px;background:#17171c;color:#fff;font-size:16px;text-align:center}
 [hidden]{display:none!important}
-/* Short screens have no room to spare, so the words cover the footer for a moment instead. */
-@media(orientation:landscape) and (max-height:500px){#cards{max-width:min(900px,calc((100dvh - 170px)*1.2))}#answer{position:fixed;z-index:2;left:0;right:0;bottom:0;min-height:72px;background:#fff}#answer:empty{display:none}}
+/* Room under the pictures for the answer. */
+@media(orientation:landscape) and (min-height:501px){#cards{margin-bottom:110px}}
+/* Short screens have no room underneath, so the answer goes beside the pictures. */
+@media(orientation:landscape) and (max-height:500px){#cards{max-width:calc((100dvh - 170px)*1.2);margin-right:auto}#answer{left:calc((100dvh - 170px)*1.2 + 28px);top:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:none;overflow-y:auto}#answer:not(:empty)~footer{visibility:hidden}}
 @media(orientation:portrait){#cards{flex:none;margin:auto 0;grid-auto-rows:auto}.card{aspect-ratio:6/5}}
+@media(orientation:portrait) and (max-height:620px){#cards{margin-top:0}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="cat" viewBox="0 0 200 200"><path d="M138 172C190 180 200 130 178 96" fill="none" stroke="#17171c" stroke-width="15" stroke-linecap="round"></path><path d="M54 188C46 126 66 92 100 92C136 92 158 126 150 188Z" fill="#17171c"></path><path d="M120 96C146 108 156 144 150 188L128 188C134 150 132 118 120 96Z" fill="#33333d"></path><path d="M60 62L60 14L92 36Z M140 62L140 14L108 36Z" fill="#17171c"></path><path d="M67 44L67 27L80 37Z M133 44L133 27L120 37Z" fill="#f58a9b"></path><ellipse cx="100" cy="66" rx="44" ry="37" fill="#17171c"></ellipse><ellipse cx="82" cy="64" rx="11" ry="12" fill="#c9f04d"></ellipse><ellipse cx="118" cy="64" rx="11" ry="12" fill="#c9f04d"></ellipse><ellipse cx="83" cy="64" rx="3.5" ry="10" fill="#17171c"></ellipse><ellipse cx="117" cy="64" rx="3.5" ry="10" fill="#17171c"></ellipse><path d="M94 79L106 79L100 86Z" fill="#f58a9b"></path><path d="M72 82L38 76M72 87L40 92M128 82L162 76M128 87L160 92" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path><ellipse cx="82" cy="186" rx="17" ry="9" fill="#ffffff"></ellipse><ellipse cx="118" cy="186" rx="17" ry="9" fill="#ffffff"></ellipse></symbol>
@@ -97,7 +104,7 @@ footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-r
 <button id="again" aria-label="Hear it again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/></svg></button>
 </header>
 <main id="cards"></main>
-<div id="answer" class="words" lang="yue-Hant-HK" aria-live="polite"></div>
+<div id="answer" aria-live="polite"></div>
 <section id="speak" hidden>
 <div id="scene"></div>
 <div id="parts" aria-live="polite"></div>
@@ -230,7 +237,6 @@ const ICONS = { cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-dr
   boy: "boy", man: "man", woman: "woman", read: "book", run: "w-run", milk: "milk", bread: "bread", banana: "banana",
   I: "w-i", you: "w-you", he: "w-he", want: "w-want", like: "w-like", not: "w-not", have: "w-have", lack: "w-lack", eats: "w-eat", drinks: "w-drink", sleeps: "w-sleep", reads: "book", runs: "w-run" };
 const SAID = 2, PAUSE = 2000;
-const READ = 2500; // how long the words stay up after an answer, in milliseconds
 const REVIEW = 0.25; // share of questions that come from other packs, while any there need practice
 const GAPS = [1, 3, 7, 14, 30, 60, 120]; // days a learned sentence is likely to be remembered, longer after each review
 const REMIND = 100; // right answers before Save shows an orange dot
@@ -300,10 +306,63 @@ function say(then) {
   voice.src = clip(current.id);
   voice.play().catch(e => { if (then && e.name !== "AbortError") later(then, 1500); });
 }
-// The characters of a sentence, each with its jyutping.
-function rubies(s) {
-  const sounds = s.jyutping.split(" ");
-  return [...s.text.replace(/\p{P}/gu, "")].map((c, i) => `<ruby>${c}<rt>${sounds[i]}</rt></ruby>`).join("");
+// Characters, each with its jyutping.
+const rubies = (chars, sounds) => chars.map((c, i) => `<ruby>${c}<rt>${sounds[i]}</rt></ruby>`).join("");
+const split = s => [[...s.text.replace(/\p{P}/gu, "")], s.jyutping.split(" ")];
+
+// What each word means. Words with an object built in, like 瞓覺, are split into [verb, object].
+const PEOPLE = { I: "I", you: "you", he: "he / she" };
+const THINGS = { apple: "an apple", banana: "a banana" };
+const DOING = { eat: "is eating", drink: "is drinking", sleep: ["is sleeping", "a sleep"], read: ["is reading", "a book"], run: ["is running", "steps"] };
+const BASE = { eats: "eat", drinks: "drink", sleeps: ["sleep", "a sleep"], reads: ["read", "books"], runs: ["run", "steps"] };
+const ING = { eat: "eating", drink: "drinking", sleep: "sleeping", read: "reading", run: "running" };
+const STATE = { want: ["want to", "wants to"], like: ["like", "likes"], have: ["have", "has"], lack: ["don't have", "doesn't have"] };
+
+// The sentence in parts, in order: who, verb and object, each with its characters, jyutping and meaning.
+function chunks(s) {
+  const [chars, sounds] = split(s), out = [];
+  let at = 0;
+  const add = (role, n, means) => { out.push({ role, means, chars: chars.slice(at, at + n), sounds: sounds.slice(at, at + n) }); at += n; };
+  s.words.forEach((w, i) => {
+    const before = s.words[i - 1], counted = "隻個".includes(chars[at]) ? 1 : 0, size = SAY[w].split(" ").length;
+    const plain = before === "not" || s.words[0] === "I" || s.words[0] === "you";
+    if (w === "not") add("not", 1, "not");
+    else if (STATE[w]) add("verb", size, STATE[w][plain ? 0 : 1]);
+    else if (DOING[w] || BASE[w]) {
+      const [verb, object] = [DOING[w] || BASE[w]].flat();
+      add("verb", object ? size - 1 : size, before === "like" ? ING[verb] : verb);
+      if (object) add("object", 1, object);
+    }
+    else if (!i) add("who", size + counted, PEOPLE[w] || `the ${w}`);
+    else add("object", size + counted, counted ? `a ${w}` : before === "like" ? `${w}s` : THINGS[w] || w);
+  });
+  return out;
+}
+
+// Short grammar notes that fit a sentence, the most telling first. Each time it is answered, the next one shows.
+const TIPS = [
+  [s => s.words.includes("lack"), "冇 means “not have”. It replaces 有, so you don't say 唔有."],
+  [s => s.words.includes("not"), "唔 means “not”, and goes right before the verb."],
+  [s => s.words.includes("sleep"), "瞓覺 (sleep) is a verb plus an object, so 緊 goes between them: 瞓緊覺."],
+  [s => s.words.includes("run"), "跑步 (run) is a verb plus an object, so 緊 goes between them: 跑緊步."],
+  [s => s.words.includes("read"), "睇書 (read) is “look at” plus “book”, so 緊 goes between them: 睇緊書."],
+  [s => s.words.includes("sleeps"), "瞓覺 (sleep) is a verb, 瞓, plus its object, 覺."],
+  [s => s.words.includes("runs"), "跑步 (run) is a verb, 跑, plus its object, 步."],
+  [s => s.words.includes("reads"), "睇書 (read) is a verb, 睇 (look at), plus its object, 書 (book)."],
+  [s => s.text.includes("緊"), "緊 right after a verb means it is happening now, like “-ing”."],
+  [s => s.words.includes("want"), "想 goes before another verb, like “want to”."],
+  [s => s.words.includes("like"), "鍾意 (like) can go before a thing or before another verb."],
+  [s => s.words.includes("have"), "有 means “have”. It is the same for I, you, he and she."],
+  [s => s.words[0] === "he", "佢 means both “he” and “she”. The picture shows which."],
+  [s => s.text.startsWith("隻"), "隻 goes before an animal. At the start of a sentence, 隻貓 means “the cat”."],
+  [s => s.text.startsWith("個"), "個 goes before a person. At the start of a sentence, 個女仔 means “the girl”."],
+  [s => s.text.includes("有隻"), "隻 goes before an animal. After 有, it means “a”: 有隻狗, “have a dog”."],
+  [() => true, "The order is the same as in English: who, then the verb, then the object."],
+];
+const tipsSeen = {};
+function explain(s) {
+  const tips = TIPS.filter(([fits]) => fits(s)), n = tipsSeen[s.id] = (tipsSeen[s.id] ?? -1) + 1;
+  return `<div id="chunks">${chunks(s).map(c => `<div class="chunk ${c.role}"><span class="words" lang="yue-Hant-HK">${rubies(c.chars, c.sounds)}</span><b>${c.means}</b><small>${c.role === "not" ? "" : c.role}</small></div>`).join("")}</div><p id="tip">${tips[n % tips.length][1]}</p><button>Tap to continue</button>`;
 }
 const later = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
 
@@ -443,12 +502,19 @@ function answer(b) {
   playRound(right); finishPacks(); save();
   if (!stop) refresh(); // the old pack's name stays up until practice stops
   for (const c of $("cards").children) c.classList.add(c.dataset.id === current.id ? "right" : c === b ? "wrong" : "dim");
-  $("answer").innerHTML = rubies(current);
-  if (right) later(goOn, READ); else later(() => say(() => later(goOn, READ)), 400);
+  $("answer").innerHTML = explain(current);
+  waiting = Date.now();
+  if (!right) later(say, 400);
 }
 
-// After an answer: the next sentence, or the progress page if practice stops here.
+// After an answer, a tap anywhere but the top bar goes on. waiting: when the answer was given, or 0.
+let waiting = 0;
+const canGoOn = () => mode === "listen" && waiting && Date.now() - waiting > 350; // so a double tap can't skip the answer
+document.addEventListener("click", e => { if (canGoOn() && !e.target.closest("header, footer")) goOn(); });
+
+// The next sentence, or the progress page if practice stops here.
 function goOn() {
+  waiting = 0;
   if (news) note(news);
   stop ? setMode("list") : next();
 }
@@ -484,7 +550,7 @@ function speakNext() {
   last = current.id; answered = false; tries = 0;
   $("field").value = ""; $("heard").hidden = true; $("heard").open = false;
   $("words").open = false; // hidden again for every sentence
-  $("words").lastElementChild.innerHTML = rubies(current);
+  $("words").lastElementChild.innerHTML = rubies(...split(current));
   $("scene").innerHTML = `<svg viewBox="0 0 240 200" aria-hidden="true">${PICTURES[current.id]}</svg>`;
   $("parts").innerHTML = current.words.map(w => `<span role="img" aria-label="${w}"><svg><use href="#${ICONS[w]}"/></svg></span>`).join("");
   say();
@@ -525,7 +591,7 @@ $("words").ontoggle = () => { $("words").firstElementChild.textContent = $("word
 
 function setMode(m) {
   if (m === mode) return;
-  clearTimeout(timer); voice.onended = null; voice.pause(); mode = m;
+  clearTimeout(timer); voice.onended = null; voice.pause(); mode = m; waiting = 0;
   $("list").hidden = m !== "list"; $("again").hidden = m === "list"; $("pack").hidden = m === "list"; $("list-mode").setAttribute("aria-pressed", m === "list");
   $("cards").hidden = $("answer").hidden = m !== "listen"; $("speak").hidden = m !== "speak";
   $("listen-mode").setAttribute("aria-pressed", m === "listen"); $("speak-mode").setAttribute("aria-pressed", m === "speak");
@@ -599,13 +665,14 @@ $("list-mode").onclick = () => setMode("list");
 
 $("again").onclick = () => {
   if (mode === "speak") { clearTimeout(timer); $("field").blur(); if (!answered || tries) say(); }
-  else if (!answered) say();
+  else { clearTimeout(timer); say(); }
 };
 $("start").onclick = () => { $("start").hidden = true; state.mode === "speak" ? setMode("speak") : next(); };
 addEventListener("keydown", e => {
   if (!$("start").hidden || e.repeat || mode !== "listen") return;
   if (e.key >= "1" && e.key <= "4") $("cards").children[e.key - 1]?.click();
   if (e.key === "r") $("again").click();
+  if ((e.key === "Enter" || e.key === " ") && canGoOn() && !e.target.closest?.("header, footer")) { e.preventDefault(); goOn(); }
 });
 refresh();
 </script>
