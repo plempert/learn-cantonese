@@ -20,6 +20,8 @@ header{width:100%;min-height:60px;max-width:900px;display:flex;align-items:cente
 #list .row>svg{flex:none;width:108px;height:90px;border-radius:10px;background:#e4effa}
 #list .row:disabled{opacity:.45;color:inherit;cursor:default}#list .playing{outline:3px solid #2f7fd6;outline-offset:-3px}
 #list .row span{display:block;padding:3px 0;font-size:16px;color:#3c4043}#list .done,#list .row .done{color:#1f7a38;font-weight:600}
+#list .word{display:grid;grid-template-columns:1fr 92px 76px;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #e3e6e9;font-size:16px}#list .word ruby{font-size:22px}#list .word small{display:block;font-size:15px;color:#3c4043}#list .word.top{font-size:15px;color:#3c4043}
+#list .strong{color:#1f7a38;font-weight:600}#list .shaky{color:#8f4a00}#list .none{color:#5f6368}
 #again{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:#2f7fd6;color:#fff;display:grid;place-items:center}
 #again svg{width:32px}
 #cards{flex:1;min-height:0;width:100%;max-width:min(900px,calc((100dvh - 280px)*1.2));display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
@@ -91,6 +93,7 @@ footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-r
 <symbol id="book" viewBox="0 0 180 130"><path d="M90 24C64 4 34 4 10 14V112C36 102 64 104 90 122C116 104 144 102 170 112V14C146 4 116 4 90 24Z" fill="#fff" stroke="#b5303f" stroke-width="8" stroke-linejoin="round"/><path d="M90 26V118M28 38Q52 32 74 44M28 60Q52 54 74 66M28 82Q52 76 74 88M106 44Q128 32 152 38M106 66Q128 54 152 60M106 88Q128 76 152 82" fill="none" stroke="#8d949c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="bed" viewBox="0 0 240 140"><rect x="8" y="10" width="14" height="122" rx="4" fill="#8a5a22"/><rect x="218" y="52" width="14" height="80" rx="4" fill="#8a5a22"/><rect x="16" y="74" width="208" height="34" rx="0" fill="#fff"/><rect x="26" y="54" width="56" height="26" rx="11" fill="#dcebf8"/><path d="M84 60H224V108H84Z" fill="#2f7fd6"/><rect x="84" y="60" width="20" height="48" rx="0" fill="#8cc4ee"/></symbol>
 <symbol id="w-run" viewBox="-70 -20 290 150"><path d="M14 22C40 34 60 30 76 14L122 58C160 62 200 66 206 94H14Z" fill="#d21f3c"/><rect x="8" y="90" width="204" height="18" rx="8" fill="#fff"/><path d="M84 40L100 26M100 54L116 40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-60 30H-12M-46 60H-8M-60 90H-14" fill="none" stroke="#2f7fd6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="w-hello" viewBox="0 0 100 100"><path d="M36 58L26 32M46 52L42 20M57 52L60 20M67 57L77 30M38 74L18 58" fill="none" stroke="#a8643c" stroke-width="11" stroke-linecap="round"/><rect x="31" y="48" width="42" height="44" rx="18" fill="#a8643c"/><path d="M8 34Q8 20 18 12M92 34Q92 20 84 10" fill="none" stroke="#2f7fd6" stroke-width="5" stroke-linecap="round"/></symbol>
 <symbol id="w-i" viewBox="0 0 100 100"><svg x="0" y="16" width="84" height="84" viewBox="0 0 100 100"><circle cx="50" cy="32" r="20" fill="#a8643c"/><path d="M12 92Q14 56 50 56Q86 56 88 92Z" fill="#a8643c"/></svg><path d="M66 34L58 48L80 36Z" fill="#2f7fd6"/><rect x="54" y="4" width="44" height="32" rx="13" fill="#2f7fd6"/><circle cx="65" cy="20" r="3.5" fill="#fff"/><circle cx="76" cy="20" r="3.5" fill="#fff"/><circle cx="87" cy="20" r="3.5" fill="#fff"/></symbol>
 <symbol id="w-you" viewBox="0 0 100 100"><svg x="36" y="18" width="64" height="64" viewBox="0 0 100 100"><circle cx="50" cy="32" r="20" fill="#a8643c"/><path d="M12 92Q14 56 50 56Q86 56 88 92Z" fill="#a8643c"/></svg><path d="M4 50H30M20 38L32 50L20 62" fill="none" stroke="#2f7fd6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="w-he" viewBox="0 0 100 100"><circle cx="50" cy="32" r="20" fill="#7d8794"/><path d="M12 92Q14 56 50 56Q86 56 88 92Z" fill="#7d8794"/></symbol>
@@ -130,7 +133,22 @@ footer button{position:relative;min-height:44px;padding:0 16px;border:0;border-r
 <div id="note" role="status" hidden></div>
 <script>
 // Sentences in the order they are introduced. Text and meanings are in sentences.json.
+// says: shorter sentences that are also true of this one's picture, so it is never a wrong picture for them.
 const S = [
+ {"id": "hello", "pack": "hello", "words": ["hello"], "text": "你好。", "jyutping": "nei5 hou2"},
+ {"id": "i-have-cat", "pack": "hello", "words": ["I", "have", "cat"], "text": "我有隻貓。", "jyutping": "ngo5 jau5 zek3 maau1"},
+ {"id": "i-have-dog", "pack": "hello", "words": ["I", "have", "dog"], "text": "我有隻狗。", "jyutping": "ngo5 jau5 zek3 gau2"},
+ {"id": "you-have-cat", "pack": "hello", "words": ["you", "have", "cat"], "text": "你有隻貓。", "jyutping": "nei5 jau5 zek3 maau1"},
+ {"id": "you-have-dog", "pack": "hello", "words": ["you", "have", "dog"], "text": "你有隻狗。", "jyutping": "nei5 jau5 zek3 gau2"},
+ {"id": "i-lack-cat", "pack": "hello", "words": ["I", "lack", "cat"], "text": "我冇貓。", "jyutping": "ngo5 mou5 maau1"},
+ {"id": "i-lack-dog", "pack": "hello", "words": ["I", "lack", "dog"], "text": "我冇狗。", "jyutping": "ngo5 mou5 gau2"},
+ {"id": "you-lack-cat", "pack": "hello", "words": ["you", "lack", "cat"], "text": "你冇貓。", "jyutping": "nei5 mou5 maau1"},
+ {"id": "you-lack-dog", "pack": "hello", "words": ["you", "lack", "dog"], "text": "你冇狗。", "jyutping": "nei5 mou5 gau2"},
+ {"id": "you-have-cat-ask", "pack": "hello", "words": ["you", "have?", "cat"], "text": "你有冇貓？", "jyutping": "nei5 jau5 mou5 maau1"},
+ {"id": "you-have-dog-ask", "pack": "hello", "words": ["you", "have?", "dog"], "text": "你有冇狗？", "jyutping": "nei5 jau5 mou5 gau2"},
+ {"id": "i-have-cat-lack-dog", "pack": "hello", "words": ["I", "have", "cat", "lack", "dog"], "text": "我有隻貓，冇狗。", "jyutping": "ngo5 jau5 zek3 maau1 mou5 gau2", "says": ["i-have-cat", "i-lack-dog"]},
+ {"id": "i-have-dog-lack-cat", "pack": "hello", "words": ["I", "have", "dog", "lack", "cat"], "text": "我有隻狗，冇貓。", "jyutping": "ngo5 jau5 zek3 gau2 mou5 maau1", "says": ["i-have-dog", "i-lack-cat"]},
+ {"id": "you-cat-i-dog", "pack": "hello", "words": ["you", "have", "cat", "I", "have", "dog"], "text": "你有隻貓，我有隻狗。", "jyutping": "nei5 jau5 zek3 maau1 ngo5 jau5 zek3 gau2", "says": ["you-have-cat", "i-have-dog"]},
  {"id": "cat-fish", "pack": "starter", "words": ["cat", "eat", "fish"], "text": "隻貓食緊魚。", "jyutping": "zek3 maau1 sik6 gan2 jyu2"},
  {"id": "dog-fish", "pack": "starter", "words": ["dog", "eat", "fish"], "text": "隻狗食緊魚。", "jyutping": "zek3 gau2 sik6 gan2 jyu2"},
  {"id": "cat-apple", "pack": "starter", "words": ["cat", "eat", "apple"], "text": "隻貓食緊蘋果。", "jyutping": "zek3 maau1 sik6 gan2 ping4 gwo2"},
@@ -173,9 +191,7 @@ const S = [
  {"id": "i-notlike-dog", "pack": "wants", "words": ["I", "not", "like", "dog"], "text": "我唔鍾意狗。", "jyutping": "ngo5 m4 zung1 ji3 gau2"},
  {"id": "he-notlike-fish", "pack": "wants", "words": ["he", "not", "like", "eats", "fish"], "text": "佢唔鍾意食魚。", "jyutping": "keoi5 m4 zung1 ji3 sik6 jyu2"},
  {"id": "girl-notwant-sleep", "pack": "wants", "words": ["girl", "not", "want", "sleeps"], "text": "個女仔唔想瞓覺。", "jyutping": "go3 neoi5 zai2 m4 soeng2 fan3 gaau3"},
- {"id": "i-have-dog", "pack": "wants", "words": ["I", "have", "dog"], "text": "我有隻狗。", "jyutping": "ngo5 jau5 zek3 gau2"},
  {"id": "she-have-dog", "pack": "wants", "words": ["he", "have", "dog"], "text": "佢有隻狗。", "jyutping": "keoi5 jau5 zek3 gau2"},
- {"id": "you-have-cat", "pack": "wants", "words": ["you", "have", "cat"], "text": "你有隻貓。", "jyutping": "nei5 jau5 zek3 maau1"},
  {"id": "i-lack-bread", "pack": "wants", "words": ["I", "lack", "bread"], "text": "我冇麵包。", "jyutping": "ngo5 mou5 min6 baau1"},
  {"id": "i-have-bread", "pack": "wants", "words": ["I", "have", "bread"], "text": "我有麵包。", "jyutping": "ngo5 jau5 min6 baau1"},
  {"id": "he-lack-milk", "pack": "wants", "words": ["he", "lack", "milk"], "text": "佢冇牛奶。", "jyutping": "keoi5 mou5 ngau4 naai5"},
@@ -183,8 +199,20 @@ const S = [
  {"id": "man-notlike-run", "pack": "wants", "words": ["man", "not", "like", "runs"], "text": "個男人唔鍾意跑步。", "jyutping": "go3 naam4 jan2 m4 zung1 ji3 paau2 bou6"}
 ];
 // Packs unlock in this order and build on each other: each may use its own words and any from the packs before it.
-const PACKS = [{ id: "starter", name: "First words" }, { id: "people", name: "People and food" }, { id: "wants", name: "Wanting and liking" }];
+const PACKS = [{ id: "hello", name: "Hello" }, { id: "starter", name: "First words" }, { id: "people", name: "People and food" }, { id: "wants", name: "Wanting and liking" }];
 const PICTURES = {
+ "hello": "<use href=\"#girl\" x=\"0\" y=\"56\" width=\"86\" height=\"140\"/><path d=\"M58 114L80 96L86 72\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#boy\" x=\"150\" y=\"56\" width=\"86\" height=\"140\"/><path d=\"M174 114L156 96L150 72\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M68 48l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"64\" y=\"26\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"76\" cy=\"41\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"87\" cy=\"41\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"98\" cy=\"41\" r=\"3.6\" fill=\"#fff\"/>",
+ "i-have-cat": "<use href=\"#girl\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M80 86L104 116L130 126\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#cat\" x=\"124\" y=\"92\" width=\"104\" height=\"104\"/><path d=\"M96 56l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"92\" y=\"34\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"104\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"115\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"126\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/>",
+ "you-have-dog": "<use href=\"#girl\" x=\"-4\" y=\"66\" width=\"80\" height=\"130\"/><path d=\"M52 120L74 122L96 118\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 64l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"52\" y=\"42\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"64\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"75\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"86\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"104\" y=\"62\" width=\"82\" height=\"133\"/><path d=\"M162 116L174 136\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#dog\" x=\"168\" y=\"132\" width=\"72\" height=\"62\"/>",
+ "i-lack-cat": "<use href=\"#girl\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M80 86L108 104L124 88\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"184\" cy=\"58\" r=\"48\" fill=\"#fff\" stroke=\"#6b7785\" stroke-width=\"4\" stroke-dasharray=\"9 8\"/><g opacity=\".7\"><use href=\"#cat\" x=\"154.0\" y=\"28.0\" width=\"60.0\" height=\"60.0\"/></g><path d=\"M150.4 91.6L217.6 24.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M150.4 91.6L217.6 24.4\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M96 56l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"92\" y=\"34\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"104\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"115\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"126\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/>",
+ "i-lack-dog": "<use href=\"#girl\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M80 86L108 104L124 88\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"184\" cy=\"58\" r=\"48\" fill=\"#fff\" stroke=\"#6b7785\" stroke-width=\"4\" stroke-dasharray=\"9 8\"/><g opacity=\".7\"><use href=\"#dog\" x=\"154.0\" y=\"28.0\" width=\"60.0\" height=\"51.6\"/></g><path d=\"M150.4 91.6L217.6 24.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M150.4 91.6L217.6 24.4\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M96 56l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"92\" y=\"34\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"104\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"115\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"126\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/>",
+ "you-lack-cat": "<use href=\"#girl\" x=\"-4\" y=\"66\" width=\"80\" height=\"130\"/><path d=\"M52 120L74 122L96 118\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 64l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"52\" y=\"42\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"64\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"75\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"86\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"104\" y=\"62\" width=\"82\" height=\"133\"/><path d=\"M162 116L180 128L194 116\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"203\" cy=\"62\" r=\"33\" fill=\"#fff\" stroke=\"#6b7785\" stroke-width=\"4\" stroke-dasharray=\"9 8\"/><g opacity=\".7\"><use href=\"#cat\" x=\"182.375\" y=\"41.375\" width=\"41.25\" height=\"41.25\"/></g><path d=\"M179.9 85.1L226.1 38.9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M179.9 85.1L226.1 38.9\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+ "you-lack-dog": "<use href=\"#girl\" x=\"-4\" y=\"66\" width=\"80\" height=\"130\"/><path d=\"M52 120L74 122L96 118\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 64l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"52\" y=\"42\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"64\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"75\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"86\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"104\" y=\"62\" width=\"82\" height=\"133\"/><path d=\"M162 116L180 128L194 116\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"203\" cy=\"62\" r=\"33\" fill=\"#fff\" stroke=\"#6b7785\" stroke-width=\"4\" stroke-dasharray=\"9 8\"/><g opacity=\".7\"><use href=\"#dog\" x=\"182.375\" y=\"41.375\" width=\"41.25\" height=\"35.475\"/></g><path d=\"M179.9 85.1L226.1 38.9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M179.9 85.1L226.1 38.9\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+ "you-have-cat-ask": "<use href=\"#girl\" x=\"-4\" y=\"66\" width=\"80\" height=\"130\"/><path d=\"M52 120L74 122L96 118\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 64l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"52\" y=\"42\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"64\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"75\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"86\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"104\" y=\"62\" width=\"82\" height=\"133\"/><path d=\"M162 116L176 138\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"203\" cy=\"62\" r=\"33\" fill=\"#fff\" stroke=\"#2f7fd6\" stroke-width=\"4\"/><use href=\"#cat\" x=\"177.425\" y=\"46.675\" width=\"34.65\" height=\"34.65\"/><path d=\"M214.22 52.1q2 -11 11 -9q9 3 4 12q-7 5 -7 12\" fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"222.22\" cy=\"78.5\" r=\"3.4\" fill=\"#2f7fd6\"/>",
+ "you-have-dog-ask": "<use href=\"#girl\" x=\"-4\" y=\"66\" width=\"80\" height=\"130\"/><path d=\"M52 120L74 122L96 118\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 64l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"52\" y=\"42\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"64\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"75\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"86\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"104\" y=\"62\" width=\"82\" height=\"133\"/><path d=\"M162 116L176 138\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"203\" cy=\"62\" r=\"33\" fill=\"#fff\" stroke=\"#2f7fd6\" stroke-width=\"4\"/><use href=\"#dog\" x=\"177.425\" y=\"46.675\" width=\"34.65\" height=\"29.799\"/><path d=\"M214.22 52.1q2 -11 11 -9q9 3 4 12q-7 5 -7 12\" fill=\"none\" stroke=\"#2f7fd6\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"222.22\" cy=\"78.5\" r=\"3.4\" fill=\"#2f7fd6\"/>",
+ "i-have-cat-lack-dog": "<use href=\"#girl\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M80 86L100 112L122 124\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#cat\" x=\"138.0\" y=\"102.0\" width=\"92\" height=\"92\"/><circle cx=\"192\" cy=\"46\" r=\"40\" fill=\"#fff\" stroke=\"#6b7785\" stroke-width=\"4\" stroke-dasharray=\"9 8\"/><g opacity=\".7\"><use href=\"#dog\" x=\"167.0\" y=\"21.0\" width=\"50.0\" height=\"43.0\"/></g><path d=\"M164 74L220 18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M164 74L220 18\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M96 56l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"92\" y=\"34\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"104\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"115\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"126\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/>",
+ "i-have-dog-lack-cat": "<use href=\"#girl\" x=\"-2\" y=\"8\" width=\"115\" height=\"187\"/><path d=\"M80 86L100 112L122 124\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#dog\" x=\"138.0\" y=\"102.0\" width=\"92\" height=\"79.12\"/><circle cx=\"192\" cy=\"46\" r=\"40\" fill=\"#fff\" stroke=\"#6b7785\" stroke-width=\"4\" stroke-dasharray=\"9 8\"/><g opacity=\".7\"><use href=\"#cat\" x=\"167.0\" y=\"21.0\" width=\"50.0\" height=\"50.0\"/></g><path d=\"M164 74L220 18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M164 74L220 18\" fill=\"none\" stroke=\"#d21f3c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M96 56l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"92\" y=\"34\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"104\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"115\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"126\" cy=\"49\" r=\"3.6\" fill=\"#fff\"/>",
+ "you-cat-i-dog": "<use href=\"#dog\" x=\"-4\" y=\"138\" width=\"62\" height=\"54\"/><use href=\"#girl\" x=\"38\" y=\"66\" width=\"80\" height=\"130\"/><path d=\"M94 120L110 122L126 118\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M98 64l-14 14l22 -4Z\" fill=\"#2f7fd6\"/><rect x=\"94\" y=\"42\" width=\"46\" height=\"30\" rx=\"13\" fill=\"#2f7fd6\"/><circle cx=\"106\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"117\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"128\" cy=\"57\" r=\"3.6\" fill=\"#fff\"/><use href=\"#boy\" x=\"118\" y=\"62\" width=\"82\" height=\"133\"/><path d=\"M176 116L188 138\" fill=\"none\" stroke=\"#a8643c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><use href=\"#cat\" x=\"182\" y=\"130\" width=\"60\" height=\"60\"/>",
  "cat-fish": "<use href=\"#cat\" x=\"20\" y=\"6\" width=\"190\" height=\"190\"/><use href=\"#fish\" x=\"73\" y=\"86\" width=\"88\" height=\"54\"/>",
  "dog-fish": "<use href=\"#dog\" x=\"46\" y=\"20\" width=\"187\" height=\"162\"/><use href=\"#fish\" x=\"2\" y=\"86\" width=\"84\" height=\"51\"/>",
  "cat-apple": "<use href=\"#cat\" x=\"20\" y=\"6\" width=\"190\" height=\"190\"/><use href=\"#apple\" x=\"94\" y=\"84\" width=\"46\" height=\"50\"/>",
@@ -239,6 +267,13 @@ const PICTURES = {
 // Conversations, each opened by finishing its pack. The learner says every line. who: 0 is the woman, 1 the man.
 // The lines are also in conversations.json, for recording. "like?" is the question form, 鍾唔鍾意.
 const TALKS = [
+ {id: "hello", pack: "hello", name: "Do you have a cat?", tip: "To ask “do you have…?”, say 有冇, “have or not have?”. To answer, say 有 for yes or 冇 for no.", lines: [
+  {"who": 0, "cue": "Say hello", "words": ["hello"], "text": "你好。", "jyutping": "nei5 hou2", "meaning": "Hello."},
+  {"who": 1, "cue": "Say hello, then ask if she has a cat", "words": ["hello", "you", "have?", "cat"], "text": "你好。你有冇貓？", "jyutping": "nei5 hou2 nei5 jau5 mou5 maau1", "meaning": "Hello. Do you have a cat?"},
+  {"who": 0, "cue": "Say yes, you have a cat, then ask if he has one", "words": ["have", "I", "have", "cat", "you", "have?", "cat"], "text": "有。我有隻貓。你有冇貓？", "jyutping": "jau5 ngo5 jau5 zek3 maau1 nei5 jau5 mou5 maau1", "meaning": "Yes. I have a cat. Do you have a cat?"},
+  {"who": 1, "cue": "Say no, you have a dog", "words": ["lack", "I", "have", "dog"], "text": "冇。我有隻狗。", "jyutping": "mou5 ngo5 jau5 zek3 gau2", "meaning": "No. I have a dog."},
+  {"who": 0, "cue": "Say you don't have a dog", "words": ["I", "lack", "dog"], "text": "我冇狗。", "jyutping": "ngo5 mou5 gau2", "meaning": "I don't have a dog."}
+ ]},
  {id: "likes", pack: "wants", name: "Dogs or cats", tip: "To ask a yes or no question, say the start of the verb, then 唔, then the whole verb: 鍾唔鍾意, “like or not like?”", lines: [
   {"who": 0, "cue": "Ask if he likes dogs", "words": ["you", "like?", "dog"], "text": "你鍾唔鍾意狗？", "jyutping": "nei5 zung1 m4 zung1 ji3 gau2", "meaning": "Do you like dogs?"},
   {"who": 1, "cue": "Say you don't like dogs, you like cats", "words": ["I", "not", "like", "dog", "I", "like", "cat"], "text": "我唔鍾意狗。我鍾意貓。", "jyutping": "ngo5 m4 zung1 ji3 gau2 ngo5 zung1 ji3 maau1", "meaning": "I don't like dogs. I like cats."},
@@ -263,19 +298,26 @@ const TALKS = [
  ]}
 ];
 // The name of each pack of conversations, by the sentence pack it follows.
-const TALK_PACKS = { wants: "Likes, wants and pets" };
+const TALK_PACKS = { hello: "Your first conversation", wants: "Likes, wants and pets" };
 // Speaking: the sounds each word needs, and the characters dictation may write for each sound.
 // The classifiers 隻 and 個 are not checked. Same sound and tone only, so 買 would never pass for 賣.
-const SAY = { cat: "maau1", dog: "gau2", girl: "neoi5 zai2", eat: "sik6 gan2", drink: "jam2 gan2", sleep: "fan3 gan2 gaau3", fish: "jyu2", apple: "ping4 gwo2", water: "seoi2",
+const SAY = { hello: "nei5 hou2", cat: "maau1", dog: "gau2", girl: "neoi5 zai2", eat: "sik6 gan2", drink: "jam2 gan2", sleep: "fan3 gan2 gaau3", fish: "jyu2", apple: "ping4 gwo2", water: "seoi2",
   boy: "naam4 zai2", man: "naam4 jan2", woman: "neoi5 jan2", read: "tai2 gan2 syu1", run: "paau2 gan2 bou6", milk: "ngau4 naai5", bread: "min6 baau1", banana: "hoeng1 ziu1",
   I: "ngo5", you: "nei5", he: "keoi5", want: "soeng2", like: "zung1 ji3", not: "m4", have: "jau5", lack: "mou5", eats: "sik6", drinks: "jam2", sleeps: "fan3 gaau3", reads: "tai2 syu1", runs: "paau2 bou6",
   "like?": "zung1 m4 zung1 ji3", "want?": "soeng2 m4 soeng2", "have?": "jau5 mou5" };
-const SOUNDS = { maau1: "貓猫", gau2: "狗九久玖韭苟9", neoi5: "女", zai2: "仔", sik6: "食蝕蚀", gan2: "緊紧僅仅謹谨", jam2: "飲饮", fan3: "瞓訓训", gaau3: "覺觉教較较", jyu2: "魚鱼", ping4: "蘋苹平瓶評评屏萍", gwo2: "果裹", seoi2: "水",
+const SOUNDS = { hou2: "好", maau1: "貓猫", gau2: "狗九久玖韭苟9", neoi5: "女", zai2: "仔", sik6: "食蝕蚀", gan2: "緊紧僅仅謹谨", jam2: "飲饮", fan3: "瞓訓训", gaau3: "覺觉教較较", jyu2: "魚鱼", ping4: "蘋苹平瓶評评屏萍", gwo2: "果裹", seoi2: "水",
   naam4: "男南楠喃", jan2: "人忍隱隐", tai2: "睇體体", syu1: "書书輸输舒", paau2: "跑", bou6: "步部暴簿埠", ngau4: "牛", naai5: "奶乃", min6: "麵麪面", baau1: "包胞", hoeng1: "香鄉乡", ziu1: "蕉招椒焦朝",
   ngo5: "我", nei5: "你妳您李理里鯉", keoi5: "佢拒距", soeng2: "想賞赏", zung1: "鍾鐘钟中終终忠盅", ji3: "意", m4: "唔", jau5: "有友", mou5: "冇武舞母無无" };
-const ICONS = { cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-drink", sleep: "w-sleep", fish: "fish", apple: "apple", water: "w-water",
+const ICONS = { hello: "w-hello", cat: "cat", dog: "dog", girl: "girl", eat: "w-eat", drink: "w-drink", sleep: "w-sleep", fish: "fish", apple: "apple", water: "w-water",
   boy: "boy", man: "man", woman: "woman", read: "book", run: "w-run", milk: "milk", bread: "bread", banana: "banana",
   I: "w-i", you: "w-you", he: "w-he", want: "w-want", like: "w-like", not: "w-not", have: "w-have", lack: "w-lack", eats: "w-eat", drinks: "w-drink", sleeps: "w-sleep", reads: "book", runs: "w-run", "like?": "w-like", "want?": "w-want", "have?": "w-have" };
+// The word list: each word with its characters and meaning. FORMS: the other ways a sentence's words name the same word.
+const WORDS = { hello: ["你好", "hello"], cat: ["貓", "cat"], dog: ["狗", "dog"], girl: ["女仔", "girl"], boy: ["男仔", "boy"], man: ["男人", "man"], woman: ["女人", "woman"], I: ["我", "I"], you: ["你", "you"], he: ["佢", "he / she"],
+  eat: ["食", "eat"], drink: ["飲", "drink"], sleep: ["瞓覺", "sleep"], read: ["睇書", "read"], run: ["跑步", "run"], want: ["想", "want to"], like: ["鍾意", "like"], not: ["唔", "not"], have: ["有", "have"], lack: ["冇", "not have"],
+  fish: ["魚", "fish"], apple: ["蘋果", "apple"], water: ["水", "water"], milk: ["牛奶", "milk"], bread: ["麵包", "bread"], banana: ["香蕉", "banana"] };
+const FORMS = { eats: "eat", drinks: "drink", sleeps: "sleep", reads: "read", runs: "run", "like?": "like", "want?": "want", "have?": "have" };
+const wordOf = w => FORMS[w] || w;
+const STRONG = 3; // different days a word has to be right on to be strong
 const SAID = 2, PAUSE = 2000;
 const REVIEW = 0.25; // share of questions that come from other packs, while any there need practice
 const GAPS = [1, 3, 7, 14, 30, 60, 120]; // days a learned sentence is likely to be remembered, longer after each review
@@ -287,6 +329,8 @@ const $ = id => document.getElementById(id), byId = Object.fromEntries(S.map(s =
 // said: how many times each sentence has been understood in speaking mode.
 // recall: whether speaking starts from the picture alone. recalled: how many times each was said that way without help.
 // talked: how many times each conversation was finished without skipping a line.
+// words: for each word, how well it is understood (hear) and said (say): n, the number of different days it was right on,
+// less the misses; day, when that last changed; and miss, the day it was last missed.
 // unsaved: right answers since the last backup.
 // retry: missed sentences waiting to come back.
 // review: for each learned sentence, its step in GAPS and the day it is due. No day while it is being learned again.
@@ -321,11 +365,15 @@ const before = p => PACKS[PACKS.indexOf(p) - 1];
 const available = p => !before(p) || state.done[before(p).id] || state.opened[p.id] > 0;
 const packName = () => PACKS.find(p => p.id === state.pack).name;
 // Before packs, progress held one number: how many sentences were open, counted from the start of the list.
-const fromOld = open => Object.fromEntries(PACKS.map(p => [p.id, S.slice(0, open).filter(s => s.pack === p.id).length]));
+// The first pack, Hello, came later still.
+const older = S.filter(s => s.pack !== "hello");
+const fromOld = open => Object.fromEntries(PACKS.map(p => [p.id, older.slice(0, open).filter(s => s.pack === p.id).length]));
+// Hello took over two sentences that were 13th and 15th in "wants". Progress from before then starts Hello at its beginning.
+const withHello = o => "hello" in o ? o : { ...o, hello: 0, wants: Math.max(0, (o.wants || 0) - [12, 14].filter(i => i < o.wants).length) };
 const nextPack = () => PACKS.find(p => !state.done[p.id] && available(p)) || PACKS.find(p => p.id === state.pack) || PACKS[0];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 const streak = s => state.streak[s.id] || 0;
-state.opened = { ...fromOld(state.open || FIRST), ...state.opened };
+state.opened = state.opened ? { ...fromOld(0), ...withHello(state.opened) } : state.open ? fromOld(state.open) : { ...fromOld(0), hello: FIRST };
 state.done ||= {};
 state.learned ||= {};
 state.review ||= {};
@@ -335,6 +383,53 @@ delete state.open;
 for (const p of PACKS) if (learnedAll(p)) state.done[p.id] = true;
 if (!PACKS.some(p => p.id === state.pack) || state.done[state.pack]) state.pack = nextPack().id;
 if (!state.done[state.round?.pack] || !state.round.left?.some(id => byId[id])) state.round = null;
+
+// The word list. It is a rough guide: one day, however much is practiced, moves a word up or down by one.
+const count = n => Number.isInteger(n) && n > 0 ? Math.min(n, 1e6) : 0;
+const MOST = GAPS.length - 1;
+// A word left alone for long enough drops back, a step at a time. Stronger words last longer.
+function strength(x) {
+  let n = x?.n || 0, idle = today() - (x?.day || 0);
+  while (n > 1 && idle > 2 * GAPS[n]) idle -= 2 * GAPS[n--];
+  return n;
+}
+// most: how far this kind of answer can take a word. Repeating a sentence after hearing it only shows so much.
+function mark(w, skill, right, most = MOST) {
+  const x = (state.words[w] ||= {})[skill] ||= { n: 0, day: 0 }, n = strength(x);
+  if (right && x.day < today() && n < most) { x.n = n + 1; x.day = today(); }
+  if (!right && n && x.miss !== today()) { x.n = Math.max(1, n - 1); x.day = x.miss = today(); }
+}
+// Hearing: right only tells about words that one of the wrong pictures lacks. Wrong tells about the words the chosen picture lacks.
+function markHeard(target, chosen, shown) {
+  const has = (s, w) => s.words.some(x => wordOf(x) === w);
+  for (const w of new Set(target.words.map(wordOf)))
+    if (target !== chosen) { if (!has(chosen, w)) mark(w, "hear", false); }
+    else if (shown.some(s => !has(s, w))) mark(w, "hear", true);
+}
+// Saying: dictation shows which words it caught. If it caught none, it probably failed, so that tells nothing.
+function markSaid(words, ok, text, most) {
+  if (!ok.some(Boolean)) return;
+  for (const w of new Set(words.map(wordOf))) {
+    if ((w === "I" || w === "you") && !text.some((c, i) => SOUNDS[SAY[w]].includes(c) && text[i + 1] !== "好")) continue; // left out, which is fine
+    const right = words.every((x, i) => wordOf(x) !== w || ok[i]);
+    if (right || !most) mark(w, "say", right, most);
+  }
+}
+// A starting point from results kept by sentence. A review step means the sentence was right again after a day or more.
+function wordsFrom(old) {
+  const words = {}, best = (w, skill, n, day) => {
+    const x = (words[w] ||= {})[skill];
+    if (n && (!x || n > x.n || n === x.n && day > x.day)) words[w][skill] = { n, day };
+  };
+  for (const s of S) {
+    const r = old.review?.[s.id], step = Math.min(count(r?.step), MOST - 1), day = Math.min(today() - 1, count(r?.due) ? count(r.due) - GAPS[step] : today() - 1);
+    const heardIt = old.learned?.[s.id] === true || count(old.streak?.[s.id]), saidIt = count(old.said?.[s.id]) || count(old.recalled?.[s.id]);
+    for (const w of s.words.map(wordOf)) { best(w, "hear", heardIt ? 1 + step : 0, day); best(w, "say", saidIt ? 1 : 0, today() - 1); }
+  }
+  for (const t of TALKS) if (count(old.talked?.[t.id])) for (const w of t.lines.flatMap(l => l.words).map(wordOf)) best(w, "say", 1, today() - 1);
+  return words;
+}
+state.words ||= wordsFrom(state);
 
 // One player for every clip: iPhones only let a player start by itself after a tap has started it once.
 const voice = new Audio();
@@ -359,7 +454,7 @@ const THINGS = { apple: "an apple", banana: "a banana" };
 const DOING = { eat: "is eating", drink: "is drinking", sleep: ["is sleeping", "a sleep"], read: ["is reading", "a book"], run: ["is running", "steps"] };
 const BASE = { eats: "eat", drinks: "drink", sleeps: ["sleep", "a sleep"], reads: ["read", "books"], runs: ["run", "steps"] };
 const ING = { eat: "eating", drink: "drinking", sleep: "sleeping", read: "reading", run: "running" };
-const STATE = { want: ["want to", "wants to"], like: ["like", "likes"], have: ["have", "has"], lack: ["don't have", "doesn't have"] };
+const STATE = { want: ["want to", "wants to"], like: ["like", "likes"], have: ["have", "has"], lack: ["don't have", "doesn't have"], "have?": ["have or not?", "has or not?"] };
 
 // The sentence in parts, in order: who, verb and object, each with its characters, jyutping and meaning.
 function chunks(s) {
@@ -369,14 +464,15 @@ function chunks(s) {
   s.words.forEach((w, i) => {
     const before = s.words[i - 1], counted = "隻個".includes(chars[at]) ? 1 : 0, size = SAY[w].split(" ").length;
     const plain = before === "not" || s.words[0] === "I" || s.words[0] === "you";
-    if (w === "not") add("not", 1, "not");
+    if (w === "hello") add("", size, "hello");
+    else if (w === "not") add("not", 1, "not");
     else if (STATE[w]) add("verb", size, STATE[w][plain ? 0 : 1]);
     else if (DOING[w] || BASE[w]) {
       const [verb, object] = [DOING[w] || BASE[w]].flat();
       add("verb", object ? size - 1 : size, before === "like" ? ING[verb] : verb);
       if (object) add("object", 1, object);
     }
-    else if (!i) add("who", size + counted, PEOPLE[w] || `the ${w}`);
+    else if (!i || PEOPLE[w]) add("who", size + counted, PEOPLE[w] || `the ${w}`);
     else add("object", size + counted, counted ? `a ${w}` : before === "like" ? `${w}s` : THINGS[w] || w);
   });
   return out;
@@ -384,6 +480,9 @@ function chunks(s) {
 
 // Short grammar notes that fit a sentence, the most telling first. Each time it is answered, the next one shows.
 const TIPS = [
+  [s => s.words.includes("hello"), "你好 is 你 (you) plus 好 (good)."],
+  [s => s.words.includes("have?"), "有冇 asks “have or not have?”. Answer 有 for yes, or 冇 for no."],
+  [s => /冇[貓狗]/.test(s.text), "After 冇, leave out 隻: 冇貓, “no cat”."],
   [s => s.words.includes("lack"), "冇 means “not have”. It replaces 有, so you don't say 唔有."],
   [s => s.words.includes("not"), "唔 means “not”, and goes right before the verb."],
   [s => s.words.includes("sleep"), "瞓覺 (sleep) is a verb plus an object, so 緊 goes between them: 瞓緊覺."],
@@ -400,7 +499,7 @@ const TIPS = [
   [s => s.text.startsWith("隻"), "隻 goes before an animal. At the start of a sentence, 隻貓 means “the cat”."],
   [s => s.text.startsWith("個"), "個 goes before a person. At the start of a sentence, 個女仔 means “the girl”."],
   [s => s.text.includes("有隻"), "隻 goes before an animal. After 有, it means “a”: 有隻狗, “have a dog”."],
-  [() => true, "The order is the same as in English: who, then the verb, then the object."],
+  [s => !s.words.includes("hello") && !s.words.includes("have?"), "The order is the same as in English: who, then the verb, then the object."],
 ];
 const tipsSeen = {};
 function explain(s, also = "") {
@@ -473,7 +572,7 @@ function playRound(right) {
 // Wrong pictures share as many words as possible with the right one, so every word matters.
 function choices(target) {
   const near = s => s.words.filter(w => target.words.includes(w)).length + Math.random();
-  const others = opened().filter(s => s !== target).map(s => [near(s), s]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
+  const others = opened().filter(s => s !== target && !s.says?.includes(target.id)).map(s => [near(s), s]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
   const all = [target, ...others];
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   return all;
@@ -496,14 +595,25 @@ function refresh() {
   const talksFor = p => {
     const talks = TALKS.filter(t => t.pack === p.id), left = talks.filter(t => !state.talked[t.id]), open = state.done[p.id];
     if (!talks.length) return "";
-    return `<section id="talks-${p.id}"><h2>${TALK_PACKS[p.id]}${left.length ? "" : ' <span class="done">finished ✓</span>'}</h2><p>${talks.length - left.length} of ${talks.length} conversations finished</p>${!open
+    return `<section id="talks-${p.id}"><h2>${TALK_PACKS[p.id]}${left.length ? "" : ' <span class="done">finished ✓</span>'}</h2><p>${talks.length - left.length} of ${talks.length} ${talks.length === 1 ? "conversation" : "conversations"} finished</p>${!open
       ? `<p>Finish “${p.name}” to unlock this pack.</p>`
       : `<button class="go" data-talk="${(left[0] || talks[0]).id}">${!left.length ? "Practice again" : left.length < talks.length ? "Continue" : "Learn this pack"}</button>`}<details><summary>Conversations</summary>${talks.map(t => `<button class="row" data-hear="${t.id}"${open && (state.talked[t.id] || t === left[0]) ? "" : " disabled"}><svg viewBox="0 0 240 200" aria-hidden="true"><use href="#woman" x="8" y="8" width="115" height="187"/><use href="#man" x="118" y="8" width="115" height="187"/></svg><div>${t.name}${!open || !state.talked[t.id] && t !== left[0] ? "<span>Comes later</span>" : state.talked[t.id] ? '<span class="done">Finished ✓</span>' : "<span>Not finished yet</span>"}</div></button>`).join("")}</details></section>`;
+  };
+  const level = x => { const n = strength(x); return n >= STRONG ? "strong" : n ? "shaky" : "none"; };
+  const LEVELS = { strong: "Strong", shaky: "Shaky", none: "Not yet" };
+  const wordList = () => {
+    const all = [...new Set(S.flatMap(s => s.words.map(wordOf)))], met = new Set(opened().flatMap(s => s.words.map(wordOf))), list = all.filter(w => met.has(w));
+    const tally = skill => Object.keys(LEVELS).map(l => [list.filter(w => level(state.words[w]?.[skill]) === l).length, LEVELS[l].toLowerCase()]).filter(([n]) => n).map(x => x.join(" ")).join(", ");
+    const cell = x => `<span class="${level(x)}">${LEVELS[level(x)]}</span>`;
+    return `<section id="word-list"><h2>Your words</h2><p>Understand: ${tally("hear")}<br>Say: ${tally("say")}</p><details><summary>All ${list.length} words</summary><div class="word top"><span>Word</span><span>Understand</span><span>Say</span></div>${list.map(w => {
+      const base = Object.keys(FORMS).find(f => FORMS[f] === w && !f.endsWith("?")) || w; // without 緊
+      return `<div class="word"><div><span lang="yue-Hant-HK">${rubies([...WORDS[w][0]], SAY[base].split(" "))}</span><small>${WORDS[w][1]}</small></div>${cell(state.words[w]?.hear)}${cell(state.words[w]?.say)}</div>`;
+    }).join("")}${list.length < all.length ? `<p style="margin-top:12px">${all.length - list.length} more to come in these packs.</p>` : ""}</details></section>`;
   };
   const row = s => `<button class="row" data-id="${s.id}"${isOpen(s) ? "" : " disabled"}><svg viewBox="0 0 240 200" aria-hidden="true">${PICTURES[s.id]}</svg><div>${isOpen(s)
     ? status("Listening", streak(s), LEARNED, "learned", " in a row") + status("Speaking", said(s), SAID, "said", "") + status("From the picture", recalled(s), SAID, "said", "")
     : "<span>Comes later</span>"}</div></button>`;
-  $("list").innerHTML = (PACKS.every(p => state.done[p.id]) ? `<section><h2>All sentences</h2><button class="go" data-pack="all">${playing === "all" ? "Continue" : "Practice everything"}</button></section>` : "") + PACKS.map(p => {
+  $("list").innerHTML = wordList() + (PACKS.every(p => state.done[p.id]) ? `<section><h2>All sentences</h2><button class="go" data-pack="all">${playing === "all" ? "Continue" : "Practice everything"}</button></section>` : "") + PACKS.map(p => {
     const now = p.id === playing;
     return `<section><h2>${p.name}${state.done[p.id] ? ' <span class="done">finished ✓</span>' : ""}</h2><p>${summary(inPack(p.id))}</p>${ago(p)}${!available(p)
       ? `<p>Finish “${before(p).name}” to unlock this pack.</p>`
@@ -547,6 +657,7 @@ function answer(b) {
   answered = true;
   const right = b.dataset.id === current.id;
   reviewed(current, right);
+  markHeard(current, byId[b.dataset.id], [...$("cards").children].map(c => byId[c.dataset.id]));
   state.streak[current.id] = right ? streak(current) + 1 : 0;
   if (right) state.unsaved++;
   else {
@@ -600,9 +711,10 @@ function versions(s) {
 }
 const NAMES = { man: "個男人", woman: "個女人", boy: "個男仔", girl: "個女仔", he: "佢" };
 // Which words of the current sentence were said, going by the version that fits best.
-function check() {
-  const tries = (state.recall ? versions(current) : [current.words]).map(words => match(heard(), words));
-  return tries.sort((a, b) => b.filter(Boolean).length - a.filter(Boolean).length)[0];
+function check() { return closest().ok; }
+function closest() {
+  const tries = (state.recall ? versions(current) : [current.words]).map(words => ({ words, ok: match(heard(), words) }));
+  return tries.sort((a, b) => b.ok.filter(Boolean).length - a.ok.filter(Boolean).length)[0];
 }
 const heard = () => [...$("field").value.replace(/[\s\p{P}]/gu, "")];
 
@@ -637,7 +749,9 @@ function judge() {
   clearTimeout(timer);
   if (answered || !heard().length) return;
   if (mode === "talk") return judgeLine();
-  const ok = check(), pass = ok.every(Boolean);
+  const { ok, words } = closest(), pass = ok.every(Boolean);
+  if (!state.recall) markSaid(words, ok, heard(), 1);
+  else if (!tries && !helped) markSaid(words, ok, heard());
   answered = true;
   marks(ok, true);
   $("heard").lastElementChild.textContent = $("field").value;
@@ -654,7 +768,7 @@ function judge() {
     state.said[current.id] = said(current) + 1; state.unsaved++;
     save(); refresh(); later(speakNext, 1300);
   } else {
-    tries++;
+    tries++; save();
     // From the picture, the first miss only marks the words, to leave another try before hearing it.
     if (!state.recall || tries > 1) later(() => { helped = true; say(); }, 900);
   }
@@ -707,7 +821,7 @@ function hush() { voice.onended = null; voice.pause(); window.speechSynthesis?.c
 // 我 and 你 can be left out, as people often do, but not swapped.
 function checkLine() {
   const text = heard(), words = theLine().words, spots = words.flatMap((w, i) => w === "I" || w === "you" ? [i] : []);
-  const spoken = text.filter(c => "我你妳您佢".includes(c)).length, score = ok => ok.filter(Boolean).length;
+  const spoken = text.filter((c, i) => "我你妳您佢".includes(c) && text[i + 1] !== "好").length, score = ok => ok.filter(Boolean).length;
   let best = match(text, words);
   for (let drop = 1; drop < 2 ** spots.length; drop++) {
     const left = words.map((w, i) => i).filter(i => !(drop >> spots.indexOf(i) & 1) || !spots.includes(i));
@@ -755,10 +869,11 @@ function finishLine(skip) {
 
 function judgeLine() {
   const ok = checkLine(), text = $("field").value;
+  if (!tries) markSaid(theLine().words, ok, heard());
   answered = true;
   $("field").value = ""; $("field").blur();
   if (ok.every(Boolean)) return finishLine();
-  tries++;
+  tries++; save();
   showTurn(); marks(ok, true);
   $("talk-heard").textContent = `Your phone heard: ${text}`;
   if (tries > 1) later(() => sayLine(talk.at), 600);
@@ -785,8 +900,8 @@ function note(text) {
 const summary = (list = S) => `${list.filter(s => streak(s) >= LEARNED).length} of ${list.length} learned, ${list.filter(s => said(s) >= SAID).length} of ${list.length} said`;
 
 $("save").onclick = async () => {
-  const { opened, done, learned, review, practiced, streak: heardRight, said: spoken, recalled: fromPicture, talked } = state;
-  const text = JSON.stringify({ app: KEY, saved: new Date().toISOString(), opened, done, learned, review, practiced, streak: heardRight, said: spoken, recalled: fromPicture, talked });
+  const { opened, done, learned, review, practiced, streak: heardRight, said: spoken, recalled: fromPicture, talked, words } = state;
+  const text = JSON.stringify({ app: KEY, saved: new Date().toISOString(), opened, done, learned, review, practiced, streak: heardRight, said: spoken, recalled: fromPicture, talked, words });
   const file = new File([text], `cantonese-progress-${new Date().toISOString().slice(0, 10)}.txt`, { type: "text/plain" });
   if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); }
@@ -804,7 +919,12 @@ $("save").onclick = async () => {
 function restore(text) {
   const b = JSON.parse(text);
   if (b?.app !== KEY) throw new Error("not a backup");
-  const count = n => Number.isInteger(n) && n > 0 ? Math.min(n, 1e6) : 0;
+  // A backup from before the word list only has sentences.
+  const older = b.words && typeof b.words === "object" ? b.words : wordsFrom(b);
+  for (const w in WORDS) for (const skill of ["hear", "say"]) {
+    const x = older[w]?.[skill], n = Math.min(count(x?.n), MOST), day = Math.min(count(x?.day), today());
+    if (n && strength({ n, day }) > strength(state.words[w]?.[skill])) (state.words[w] ||= {})[skill] = { n, day };
+  }
   for (const s of S) {
     state.streak[s.id] = Math.max(streak(s), count(b.streak?.[s.id]));
     if (b.learned?.[s.id] === true) state.learned[s.id] = true;
@@ -818,7 +938,7 @@ function restore(text) {
   }
   for (const t of TALKS) state.talked[t.id] = Math.max(state.talked[t.id] || 0, count(b.talked?.[t.id]));
   noteLearned();
-  const theirs = b.opened || fromOld(count(b.open));
+  const theirs = withHello(b.opened || fromOld(count(b.open)));
   for (const p of PACKS) {
     state.opened[p.id] = Math.min(inPack(p.id).length, Math.max(state.opened[p.id], count(theirs[p.id])));
     const day = Math.max(state.practiced[p.id] || 0, Math.min(count(b.practiced?.[p.id]), today()));

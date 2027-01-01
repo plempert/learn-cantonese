@@ -1,4 +1,9 @@
 [
+ {"id": "talk-hello-1", "voice": "A", "text": "你好。", "jyutping": "nei5 hou2", "meaning": "Hello."},
+ {"id": "talk-hello-2", "voice": "B", "text": "你好。你有冇貓？", "jyutping": "nei5 hou2 nei5 jau5 mou5 maau1", "meaning": "Hello. Do you have a cat?"},
+ {"id": "talk-hello-3", "voice": "A", "text": "有。我有隻貓。你有冇貓？", "jyutping": "jau5 ngo5 jau5 zek3 maau1 nei5 jau5 mou5 maau1", "meaning": "Yes. I have a cat. Do you have a cat?"},
+ {"id": "talk-hello-4", "voice": "B", "text": "冇。我有隻狗。", "jyutping": "mou5 ngo5 jau5 zek3 gau2", "meaning": "No. I have a dog."},
+ {"id": "talk-hello-5", "voice": "A", "text": "我冇狗。", "jyutping": "ngo5 mou5 gau2", "meaning": "I don't have a dog."},
  {"id": "talk-likes-1", "voice": "A", "text": "你鍾唔鍾意狗？", "jyutping": "nei5 zung1 m4 zung1 ji3 gau2", "meaning": "Do you like dogs?"},
  {"id": "talk-likes-2", "voice": "B", "text": "我唔鍾意狗。我鍾意貓。", "jyutping": "ngo5 m4 zung1 ji3 gau2 ngo5 zung1 ji3 maau1", "meaning": "I don't like dogs. I like cats."},
  {"id": "talk-likes-3", "voice": "A", "text": "我鍾意狗。", "jyutping": "ngo5 zung1 ji3 gau2", "meaning": "I like dogs."},

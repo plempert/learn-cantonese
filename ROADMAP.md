@@ -2,13 +2,16 @@
 
 The goal is everyday conversation. The learner builds a core vocabulary, then keeps learning new words from the ones already known, through context and conversation.
 
-There are no packs. There is a **word list**: every word, and roughly how well the learner knows it. The list decides what to practice and when a new word comes in. It has no fixed end.
+New words come in **packs**, prepared and recorded ahead of time. Each has a theme, a sentence pattern and about 15 sentences, and ends in a conversation. Each can use every word from the packs before it. A **word list** keeps track of how well each word is known, whichever pack it came from, and brings shaky ones back.
 
-The app today still has three sentence packs and one conversation pack. They stay until the word list replaces them (see Moving from packs to words). The examples here were drafted without a Cantonese speaker: have one check lines before they are recorded wherever possible.
+- [WORDS.md](WORDS.md): about 1,000 words in 95 ordered packs.
+- [PACKS.md](PACKS.md): packs 1 to 10, written out in full.
+
+The app has pack 1, Hello, followed by the three sentence packs and one conversation pack it started with. Everything planned here was drafted without a Cantonese speaker: have one check lines before they are recorded wherever possible.
 
 ## Using the app
 
-1. **Home:** a **Continue** button, the timer and theme, and the word list below.
+1. **Home:** the packs, the timer and theme, and the word list.
 2. **Practice:** four exercises, mixed by the app. The learner doesn't choose one.
 3. **Break:** what was done, such as "2 new words, 5 stronger", then stop or keep going.
 
@@ -20,13 +23,10 @@ The app today still has three sentence packs and one conversation pack. They sta
 
 ### Themes
 
-- The learner can ask for a theme, such as Food, Family or Travel, or leave it on Anything.
-- It only changes which new words come first. Shaky words come back whatever their theme.
-- It is a priority, not a filter: if a food word needs 地方 (place) to explain it, 地方 comes first.
-- When a theme has no words the learner is ready for, the app says so and goes back to Anything.
-- It starts as a short list. Once the AI chooses the words, any theme can be typed in.
-
-Themes matter more after the core words, since nearly every early word is needed anyway.
+- The packs have a planned order, because later words are explained with earlier ones.
+- After the basics, the learner can ask for a theme, such as Food, Family or Travel, to choose which pack comes next.
+- It is a priority, not a filter: if a pack needs words from an earlier one, that one comes first.
+- Shaky words come back whatever their theme.
 
 ## Learning each word
 
@@ -66,7 +66,7 @@ Simple rules on the phone, with no AI:
 2. A new word starts with single-word questions, if it can be drawn.
 3. Once understood, it moves to sentences heard, then sentences said.
 4. Once it can be said, conversations use it more.
-5. A new word comes in when there is room for one. When too many are shaky, none do until they recover. Nothing waits for every word to be strong, which can take weeks or months.
+5. New words come from the current pack, when there is room. When too many are shaky, none do until they recover. Nothing waits for every word to be strong, which can take weeks or months.
 
 ## Introducing a new word
 
@@ -77,50 +77,33 @@ Whichever way suits the word:
 - **A conversation** where the situation makes it clear: she says she's 肚餓 (hungry), and he offers her bread.
 - **A conversation where someone asks,** and the answer uses known words. This is for words the situation leaves open, such as forest.
 
-### The first words
+### Words that explain other words
 
-The first 100 or so follow a planned order, because later words are explained with earlier ones. Words are chosen by two tests: is it used in daily life, and does it help explain other words? The groups below are an order, not packs: nothing is unlocked or finished, and a theme can move everyday words forward.
+Words are chosen by two tests: is it used in daily life, and does it help explain other words? The full order is in [WORDS.md](WORDS.md). Words for explaining come early, such as 即係 (it means), 嘢 (thing), 地方 (place), 嘅 (links a description to a noun) and 好似 (like).
 
-| Group | Everyday words | Words for explaining |
-|---|---|---|
-| 1 | cat, dog, girl, fish, apple, water; eat, drink, sleep | 呢個係 (this is) |
-| 2 | boy, man, woman, milk, bread, banana, book; read, run, buy | 咩 (what), 同 (and), 人 (person) |
-| 3 | I, you, he / she; want, like, have, not | 即係 (means), 嘢 (thing), 都 (too) |
-| 4 | tea, coffee, juice | 咩意思 (what meaning) |
-| 5 | rice, noodles, chicken, egg | 地方 (place), 嘅 (links a description to a noun) |
-| 6 | 1 to 5, cup, bowl | 好多 (many) |
-| 7 | look at, wash, hug, pay | 唔係 (is not) |
-| 8 | big, small, hot, cold, tree | 好似 (like) |
-| 9 | who, where; hello, I don't understand, please speak more slowly | 喺 (at, in) |
-| 10 | please, I'd like, how much | |
-| 11 | mum, dad, older brother, home, go, go back | |
-| 12 | today, tomorrow, morning, night; done, not yet | |
+Examples of words they can explain, in conversations:
 
-Words these can explain, in conversations:
-
-| From group | New word | How it is explained |
-|---|---|---|
-| 3 | 肚餓 (hungry) | 肚餓即係想食嘢 (tou5 ngo6 zik1 hai6 soeng2 sik6 je5): it means you want to eat something |
-| 4 | 奶茶 (milk tea) | 奶茶係茶同牛奶 (naai5 caa4 hai6 caa4 tung4 ngau4 naai5): it's tea and milk |
-| 5 | 餐廳 (restaurant) | 餐廳係食飯嘅地方 (caan1 teng1 hai6 sik6 faan6 ge3 dei6 fong1): it's a place to eat |
-| 6 | 一對 (a pair) | 一對即係兩個 (jat1 deoi3 zik1 hai6 loeng5 go3): it means two |
-| 7 | 埋單 (get the bill) | 埋單即係俾錢 (maai4 daan1 zik1 hai6 bei2 cin2): it means paying |
-| 8 | 老虎 (tiger) | 老虎好似好大嘅貓 (lou5 fu2 hou2 ci5 hou2 daai6 ge3 maau1): it's like a very big cat |
-| 9 | 森林 (forest) | 森林係有好多樹嘅地方 (sam1 lam4 hai6 jau5 hou2 do1 syu6 ge3 dei6 fong1): it's a place with many trees |
-| 11 | 外賣 (takeaway) | 外賣即係買嘢返屋企食 (ngoi6 maai6 zik1 hai6 maai5 je5 faan1 uk1 kei2 sik6): it means buying something to eat at home |
-| 12 | 早餐 (breakfast) | 早餐即係朝早食嘅嘢 (zou2 caan1 zik1 hai6 ziu1 zou2 sik6 ge3 je5): it means what you eat in the morning |
-
-After the core, the AI chooses the next words from the theme, what is useful, and what can be explained in known words.
+| New word | How it is explained |
+|---|---|
+| 肚餓 (hungry) | 肚餓即係想食嘢 (tou5 ngo6 zik1 hai6 soeng2 sik6 je5): it means you want to eat something |
+| 奶茶 (milk tea) | 奶茶係茶同牛奶 (naai5 caa4 hai6 caa4 tung4 ngau4 naai5): it's tea and milk |
+| 餐廳 (restaurant) | 餐廳係食飯嘅地方 (caan1 teng1 hai6 sik6 faan6 ge3 dei6 fong1): it's a place to eat |
+| 一對 (a pair) | 一對即係兩個 (jat1 deoi3 zik1 hai6 loeng5 go3): it means two |
+| 埋單 (get the bill) | 埋單即係俾錢 (maai4 daan1 zik1 hai6 bei2 cin2): it means paying |
+| 老虎 (tiger) | 老虎好似好大嘅貓 (lou5 fu2 hou2 ci5 hou2 daai6 ge3 maau1): it's like a very big cat |
+| 森林 (forest) | 森林係有好多樹嘅地方 (sam1 lam4 hai6 jau5 hou2 do1 syu6 ge3 dei6 fong1): it's a place with many trees |
+| 外賣 (takeaway) | 外賣即係買嘢返屋企食 (ngoi6 maai6 zik1 hai6 maai5 je5 faan1 uk1 kei2 sik6): it means buying something to eat at home |
+| 早餐 (breakfast) | 早餐即係朝早食嘅嘢 (zou2 caan1 zik1 hai6 ziu1 zou2 sik6 ge3 je5): it means what you eat in the morning |
 
 ## Conversations
 
-4 to 6 lines. The learner says every line, for both people.
+Every pack ends in one, from the first pack on. About 4 to 8 lines. The learner says every line, for both people.
 
 1. The app shows whose turn it is and a cue for what to get across, such as "Ask for two cups of tea".
 2. Said right: the line plays in that person's voice, and the cue for the other person's reply comes up.
 3. First miss: another try from the same cue. Second miss: the line plays and its words show.
 
-Most conversations only practice known words. About one in three adds a new one:
+Most conversations only practice known words, and the pack's own. Some add a new one, such as thirsty in pack 7:
 
 1. At most one new word in a conversation. Everything else is already known.
 2. Cues never show characters, since the learner would read the line instead of making it.
@@ -136,9 +119,9 @@ Most conversations only practice known words. About one in three adds a new one:
 | Man | Say you're thirsty too, and ask if she has water | 我都口渴。你有冇水？ (ngo5 dou1 hau2 hot3. nei5 jau5 mou5 seoi2) |
 | Woman | Say you have water | 我有水。 (ngo5 jau5 seoi2) |
 
-## Preparing exercises in batches
+## Extra practice in batches
 
-The AI writes exercises ahead of time, many at once, and the phone keeps them. Practice itself makes no calls, so it starts instantly and works offline.
+Later, and on top of the packs: fresh sentences and conversations for the words a learner finds shaky. The AI writes exercises ahead of time, many at once, and the phone keeps them. Practice itself makes no calls, so it starts instantly and works offline.
 
 | | Where | How often |
 |---|---|---|
@@ -146,7 +129,7 @@ The AI writes exercises ahead of time, many at once, and the phone keeps them. P
 | Choosing what to practice next | Phone | Every question, with no calls |
 | Updating the word list | Phone | Every answer, with no calls |
 
-A batch is prepared by word, not by session, since a fixed session would be out of date after the first miss. It covers the next 10 or so words. For each: a way to introduce it, several sentences at different difficulties, and a few conversations that use it, some with shaky words.
+A batch is prepared by word, not by session, since a fixed session would be out of date after the first miss. It covers 10 or so words: several sentences for each at different difficulties, and a few conversations that use them.
 
 1. The phone sends the word list and the theme.
 2. The AI writes the batch by the rules above.
@@ -154,7 +137,7 @@ A batch is prepared by word, not by session, since a fixed session would be out 
 4. The lines are recorded, in two voices for conversations.
 5. Each exercise lists the words it needs, and the phone only shows it once those are known.
 
-- The phone asks for another batch when its supply runs low and the computer can be reached, or when the theme changes.
+- The phone asks for another batch when its supply runs low and the computer can be reached.
 - Exercises can be reused for review, but older words still need fresh sentences now and then.
 - Picture exercises use artwork the app already has. Other new words come in through sentences and conversations.
 - The server keeps the keys off the public page. Its address is entered in the app and never kept in this repository.
@@ -162,25 +145,23 @@ A batch is prepared by word, not by session, since a fixed session would be out 
 
 ### The biggest risk
 
-Whether the lines sound natural, and whether a new word's meaning is really clear. Test that before building the server: write a batch by these rules, and have a Cantonese speaker check it.
+Whether the lines sound natural, and whether a new word's meaning is really clear. Have a Cantonese speaker check packs 1 to 10 before writing more in the same style.
 
-## Moving from packs to words
+## The sentences already in the app
 
-- Saved results are kept by sentence. They are turned into a starting point for each word, so nobody begins from zero.
-- The 50 sentences and three conversations become exercises, with their ids, recordings and pictures. Sentences that repeat each other can go.
-- The home screen changes from the list of packs to the word list, and the timer replaces stopping at the end of a pack.
+Of the first 50 sentences, 27 are used in packs 1 to 10. The other 23 stay as extra review, with their results. Results are kept by sentence id, so a sentence can move to a new pack without losing them.
 
 ## Order of work
 
-1. Build the word list from the results already saved, and show it in the app.
-2. Let the word list choose what to practice, with the timer and single-word questions. Packs go at this point.
-3. Write a test batch and have a speaker check it.
-4. Add the rest of the first words by hand, with pictures and recordings, and the first themes.
-5. Build the server that prepares batches.
+1. Have a speaker check packs 1 to 10.
+2. Build packs 2 to 10, with pictures, recordings and conversations.
+3. Let the word list choose what to review, with the timer and single-word questions.
+4. Write and build the rest of the packs, 10 at a time.
+5. Build the server that prepares extra practice, if the packs don't give enough.
 
 ## Decided against
 
-- Packs.
+- Dropping packs and choosing every word on the fly. Packs can be prepared, checked and recorded ahead of time.
 - Saying lines from memory, with no cue. A cue is enough.
 - Cues in Cantonese.
 - Dictation for single words.
