@@ -169,13 +169,13 @@ In a conversation the learner says both sides, from the cue alone.
 | 8 | 個女人食緊香蕉。 • | go3 neoi5 jan2 sik6 gan2 hoeng1 ziu1. | The woman is eating a banana. |
 | 9 | 隻貓食緊魚。 • | zek3 maau1 sik6 gan2 jyu2. | The cat is eating fish. |
 | 10 | 隻狗飲緊水。 • | zek3 gau2 jam2 gan2 seoi2. | The dog is drinking water. |
-| 11 | 邊個食緊魚？ | bin1 go3 sik6 gan2 jyu2? | Who is eating fish? |
-| 12 | 邊個飲緊牛奶？ | bin1 go3 jam2 gan2 ngau4 naai5? | Who is drinking milk? |
-| 13 | 呢個人係邊個？ | ni1 go3 jan4 hai6 bin1 go3? | Who is this person? |
-| 14 | 呢個男人係邊個？ | ni1 go3 naam4 jan2 hai6 bin1 go3? | Who is this man? |
-| 15 | 我唔鍾意呢個人。 | ngo5 m4 zung1 ji3 ni1 go3 jan4. | I don't like this person. |
-| 16 | 個女人有隻狗。 | go3 neoi5 jan2 jau5 zek3 gau2. | The woman has a dog. |
-| 17 | 個男仔唔鍾意飲牛奶。 | go3 naam4 zai2 m4 zung1 ji3 jam2 ngau4 naai5. | The boy doesn't like drinking milk. |
+| 11 | 邊個食緊魚？ • | bin1 go3 sik6 gan2 jyu2? | Who is eating fish? |
+| 12 | 邊個飲緊牛奶？ • | bin1 go3 jam2 gan2 ngau4 naai5? | Who is drinking milk? |
+| 13 | 呢個人係邊個？ • | ni1 go3 jan4 hai6 bin1 go3? | Who is this person? |
+| 14 | 呢個男人係邊個？ • | ni1 go3 naam4 jan2 hai6 bin1 go3? | Who is this man? |
+| 15 | 我唔鍾意呢個人。 • | ngo5 m4 zung1 ji3 ni1 go3 jan4. | I don't like this person. |
+| 16 | 個女人有隻狗。 • | go3 neoi5 jan2 jau5 zek3 gau2. | The woman has a dog. |
+| 17 | 個男仔唔鍾意飲牛奶。 • | go3 naam4 zai2 m4 zung1 ji3 jam2 ngau4 naai5. | The boy doesn't like drinking milk. |
 
 **Conversation:** Ask who is doing something
 
@@ -200,19 +200,19 @@ In a conversation the learner says both sides, from the cue alone.
 | 2 | 個男仔瞓緊覺。 • | go3 naam4 zai2 fan3 gan2 gaau3. | The boy is sleeping. |
 | 3 | 個女仔睇緊書。 • | go3 neoi5 zai2 tai2 gan2 syu1. | The girl is reading. |
 | 4 | 個女人睇緊書。 • | go3 neoi5 jan2 tai2 gan2 syu1. | The woman is reading. |
-| 5 | 個男人睇緊電視。 | go3 naam4 jan2 tai2 gan2 din6 si6. | The man is watching TV. |
-| 6 | 我睇緊電視。 | ngo5 tai2 gan2 din6 si6. | I'm watching TV. |
+| 5 | 個男人睇緊電視。 • | go3 naam4 jan2 tai2 gan2 din6 si6. | The man is watching TV. |
+| 6 | 我睇緊電視。 • | ngo5 tai2 gan2 din6 si6. | I'm watching TV. |
 | 7 | 個男仔跑緊步。 • | go3 naam4 zai2 paau2 gan2 bou6. | The boy is running. |
 | 8 | 隻狗跑緊步。 • | zek3 gau2 paau2 gan2 bou6. | The dog is running. |
-| 9 | 個女人行緊。 | go3 neoi5 jan2 haang4 gan2. | The woman is walking. |
-| 10 | 隻貓行緊。 | zek3 maau1 haang4 gan2. | The cat is walking. |
-| 11 | 你做緊咩？ | nei5 zou6 gan2 me1? | What are you doing? |
-| 12 | 佢做緊咩？ | keoi5 zou6 gan2 me1? | What is he doing? |
-| 13 | 佢鍾意睇書。 | keoi5 zung1 ji3 tai2 syu1. | She likes reading. |
-| 14 | 你鍾唔鍾意睇電視？ | nei5 zung1 m4 zung1 ji3 tai2 din6 si6? | Do you like watching TV? |
-| 15 | 我唔鍾意跑步。 | ngo5 m4 zung1 ji3 paau2 bou6. | I don't like running. |
-| 16 | 我而家想瞓覺。 | ngo5 ji4 gaa1 soeng2 fan3 gaau3. | I want to sleep now. |
-| 17 | 我而家睇緊書。 | ngo5 ji4 gaa1 tai2 gan2 syu1. | I'm reading now. |
+| 9 | 個女人行緊。 • | go3 neoi5 jan2 haang4 gan2. | The woman is walking. |
+| 10 | 隻貓行緊。 • | zek3 maau1 haang4 gan2. | The cat is walking. |
+| 11 | 你做緊咩？ • | nei5 zou6 gan2 me1? | What are you doing? |
+| 12 | 佢做緊咩？ • | keoi5 zou6 gan2 me1? | What is he doing? |
+| 13 | 佢鍾意睇書。 • | keoi5 zung1 ji3 tai2 syu1. | She likes reading. |
+| 14 | 你鍾唔鍾意睇電視？ • | nei5 zung1 m4 zung1 ji3 tai2 din6 si6? | Do you like watching TV? |
+| 15 | 我唔鍾意跑步。 • | ngo5 m4 zung1 ji3 paau2 bou6. | I don't like running. |
+| 16 | 我而家想瞓覺。 • | ngo5 ji4 gaa1 soeng2 fan3 gaau3. | I want to sleep now. |
+| 17 | 我而家睇緊書。 • | ngo5 ji4 gaa1 tai2 gan2 syu1. | I'm reading now. |
 
 **Conversation:** Say what you are doing now
 
@@ -233,21 +233,21 @@ In a conversation the learner says both sides, from the cue alone.
 
 | | Sentence | Jyutping | Meaning |
 |---|---|---|---|
-| 1 | 我明。 | ngo5 ming4. | I understand. |
-| 2 | 我唔明。 | ngo5 m4 ming4. | I don't understand. |
-| 3 | 你明唔明？ | nei5 ming4 m4 ming4? | Do you understand? |
-| 4 | 對唔住，我唔明。 | deoi3 m4 zyu6, ngo5 m4 ming4. | Sorry, I don't understand. |
-| 5 | 呢個係咩意思？ | ni1 go3 hai6 me1 ji3 si1? | What does this mean? |
-| 6 | 即係咩意思？ | zik1 hai6 me1 ji3 si1? | What does that mean? |
-| 7 | 我唔明你意思。 | ngo5 m4 ming4 nei5 ji3 si1. | I don't understand what you mean. |
-| 8 | 即係你唔鍾意？ | zik1 hai6 nei5 m4 zung1 ji3? | So you mean you don't like it? |
-| 9 | 唔該你再講。 | m4 goi1 nei5 zoi3 gong2. | Please say it again. |
-| 10 | 唔該講慢啲。 | m4 goi1 gong2 maan6 di1. | Please speak more slowly. |
-| 11 | 佢講緊咩？ | keoi5 gong2 gan2 me1? | What is he saying? |
-| 12 | 行慢啲。 | haang4 maan6 di1. | Walk more slowly. |
-| 13 | 食慢啲。 | sik6 maan6 di1. | Eat more slowly. |
-| 14 | 我想再睇。 | ngo5 soeng2 zoi3 tai2. | I want to look again. |
-| 15 | 對唔住，我冇水。 | deoi3 m4 zyu6, ngo5 mou5 seoi2. | Sorry, I don't have any water. |
+| 1 | 我明。 • | ngo5 ming4. | I understand. |
+| 2 | 我唔明。 • | ngo5 m4 ming4. | I don't understand. |
+| 3 | 你明唔明？ • | nei5 ming4 m4 ming4? | Do you understand? |
+| 4 | 對唔住，我唔明。 • | deoi3 m4 zyu6, ngo5 m4 ming4. | Sorry, I don't understand. |
+| 5 | 呢個係咩意思？ • | ni1 go3 hai6 me1 ji3 si1? | What does this mean? |
+| 6 | 即係咩意思？ • | zik1 hai6 me1 ji3 si1? | What does that mean? |
+| 7 | 我唔明你意思。 • | ngo5 m4 ming4 nei5 ji3 si1. | I don't understand what you mean. |
+| 8 | 即係你唔鍾意？ • | zik1 hai6 nei5 m4 zung1 ji3? | So you mean you don't like it? |
+| 9 | 唔該你再講。 • | m4 goi1 nei5 zoi3 gong2. | Please say it again. |
+| 10 | 唔該講慢啲。 • | m4 goi1 gong2 maan6 di1. | Please speak more slowly. |
+| 11 | 佢講緊咩？ • | keoi5 gong2 gan2 me1? | What is he saying? |
+| 12 | 行慢啲。 • | haang4 maan6 di1. | Walk more slowly. |
+| 13 | 食慢啲。 • | sik6 maan6 di1. | Eat more slowly. |
+| 14 | 我想再睇。 • | ngo5 soeng2 zoi3 tai2. | I want to look again. |
+| 15 | 對唔住，我冇水。 • | deoi3 m4 zyu6, ngo5 mou5 seoi2. | Sorry, I don't have any water. |
 
 **Conversation:** Ask what a word means
 

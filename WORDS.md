@@ -205,13 +205,13 @@ Written without a Cantonese speaker, who should check it before anything is reco
 
 | Word | Jyutping | Meaning |
 |---|---|---|
-| 人 | jan4 | person |
+| 人 • | jan4 | person |
 | 男人 • | naam4 jan2 | man |
 | 女人 • | neoi5 jan2 | woman |
 | 男仔 • | naam4 zai2 | boy |
 | 女仔 • | neoi5 zai2 | girl |
 | 緊 | gan2 | -ing |
-| 邊個 | bin1 go3 | who |
+| 邊個 • | bin1 go3 | who |
 
 ### 6. What are you doing?
 
@@ -221,13 +221,13 @@ Written without a Cantonese speaker, who should check it before anything is reco
 
 | Word | Jyutping | Meaning |
 |---|---|---|
-| 做 | zou6 | do |
+| 做 • | zou6 | do |
 | 瞓覺 • | fan3 gaau3 | sleep |
 | 睇 • | tai2 | look at, watch, read |
 | 跑步 • | paau2 bou6 | run |
-| 行 | haang4 | walk |
-| 電視 | din6 si6 | TV |
-| 而家 | ji4 gaa1 | now |
+| 行 • | haang4 | walk |
+| 電視 • | din6 si6 | TV |
+| 而家 • | ji4 gaa1 | now |
 
 ### 7. I don't understand
 
@@ -237,15 +237,15 @@ Written without a Cantonese speaker, who should check it before anything is reco
 
 | Word | Jyutping | Meaning |
 |---|---|---|
-| 即係 | zik1 hai6 | it means |
-| 意思 | ji3 si1 | meaning |
-| 明 | ming4 | understand |
-| 講 | gong2 | say, speak |
-| 慢 | maan6 | slow |
-| 啲 | di1 | some, a bit more |
-| 再 | zoi3 | again |
-| 對唔住 | deoi3 m4 zyu6 | sorry |
-| 口渴 | hau2 hot3 | thirsty |
+| 即係 • | zik1 hai6 | it means |
+| 意思 • | ji3 si1 | meaning |
+| 明 • | ming4 | understand |
+| 講 • | gong2 | say, speak |
+| 慢 • | maan6 | slow |
+| 啲 • | di1 | some, a bit more |
+| 再 • | zoi3 | again |
+| 對唔住 • | deoi3 m4 zyu6 | sorry |
+| 口渴 • | hau2 hot3 | thirsty |
 
 ### 8. Drinks
 
